@@ -1,0 +1,213 @@
+{
+  "id": "sargasso-sea",
+  "title": "Sargasso Sea: a high-seas hotspot and the new High Seas Treaty",
+  "question": "The Sargasso Sea lies mostly beyond any country's waters. What does the High Seas Treaty change for protecting it?",
+  "case_type": "High seas EBSA under the BBNJ Agreement",
+  "place": {
+    "place_ids": [
+      "highseas:north-atlantic-ocean"
+    ],
+    "site_ids": [
+      "ebsa:WC_13"
+    ],
+    "map": {
+      "place": "highseas:north-atlantic-ocean",
+      "site": "ebsa:WC_13",
+      "lens": "gaps"
+    }
+  },
+  "summary": "The Sargasso Sea EBSA covers {num:ebsa_area}, and only {num:ebsa_protected} of it lies inside designated MPAs. Since 17 January 2026 the BBNJ Agreement lets its Parties propose MPAs beyond national jurisdiction, which is where most of this ecosystem lies. Since 2014 the Sargasso Sea Commission has coordinated voluntary conservation under the non-binding Hamilton Declaration.",
+  "researched_on": "2026-12-12",
+  "checked_release": "2026-12-15.2",
+  "review": {
+    "status": "human_review_required",
+    "reviewed_by": null,
+    "reviewed_on": null
+  },
+  "method": "An agent called this app's MCP tools (get_site, get_indicators) for the numbers and read the treaty text and government sources for the findings. Every number is re-checked against the release in our tests; every quote is checked against its page by scripts/check_brief_sources.py.",
+  "numbers": [
+    {
+      "id": "ebsa_area",
+      "label": "Area of the Sargasso Sea EBSA",
+      "unit": "km2",
+      "tool": "get_site",
+      "args": {
+        "dataset": "ebsa",
+        "site_id": "ebsa:WC_13"
+      },
+      "path": "area_km2",
+      "value": 4163460.0,
+      "tolerance": 41.634600000000006
+    },
+    {
+      "id": "ebsa_protected",
+      "label": "Share of the EBSA inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_site",
+      "args": {
+        "dataset": "ebsa",
+        "site_id": "ebsa:WC_13"
+      },
+      "path": "protected_share",
+      "value": 0.037554,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "ebsa_highly",
+      "label": "Share MPAtlas rates fully or highly protected",
+      "unit": "share",
+      "tool": "get_site",
+      "args": {
+        "dataset": "ebsa",
+        "site_id": "ebsa:WC_13"
+      },
+      "path": "highly_protected_share",
+      "value": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "ebsa_mpatlas_coverage",
+      "label": "Share of the EBSA whose MPAtlas level is known (unprotected water counts as known)",
+      "unit": "share",
+      "tool": "get_site",
+      "args": {
+        "dataset": "ebsa",
+        "site_id": "ebsa:WC_13"
+      },
+      "path": "mpatlas_coverage",
+      "value": 0.962446,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "ebsa_fishing_intensity",
+      "label": "AIS fishing intensity in the EBSA",
+      "unit": "hours_per_km2_per_year",
+      "tool": "get_site",
+      "args": {
+        "dataset": "ebsa",
+        "site_id": "ebsa:WC_13"
+      },
+      "path": "fishing_intensity",
+      "value": 0.00477264,
+      "tolerance": 4.77264e-08
+    },
+    {
+      "id": "nahs_protected",
+      "label": "High seas of the North Atlantic inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "highseas:north-atlantic-ocean"
+        ]
+      },
+      "path": "indicators[indicator=pct_protected].value",
+      "value": 0.071945,
+      "tolerance": 1e-06
+    }
+  ],
+  "findings": [
+    {
+      "id": "bbnj-in-force",
+      "kind": "policy",
+      "text": "The BBNJ Agreement (the High Seas Treaty) entered into force on 17 January 2026, 120 days after the 60th ratification.",
+      "evidence": [
+        {
+          "source": "untc-bbnj",
+          "quote": "17 January 2026, in accordance with article 68(1) of the Agreement"
+        }
+      ]
+    },
+    {
+      "id": "bbnj-mpas",
+      "kind": "policy",
+      "text": "The treaty's Part III aims at networks of MPAs beyond national jurisdiction, and Parties, alone or together, submit the proposals. A Sargasso Sea MPA therefore needs one or more Parties to propose it.",
+      "evidence": [
+        {
+          "source": "bbnj-text",
+          "quote": "the establishment of a comprehensive system of area-based management tools, with ecologically representative and well-connected networks of marine protected areas"
+        },
+        {
+          "source": "bbnj-text",
+          "quote": "marine protected areas, under this Part shall be submitted by Parties, individually or collectively, to the secretariat."
+        }
+      ]
+    },
+    {
+      "id": "hamilton",
+      "kind": "governance",
+      "text": "The Hamilton Declaration, signed in Bermuda on 11 March 2014, set up voluntary collaboration through the Sargasso Sea Commission. It is not legally binding.",
+      "evidence": [
+        {
+          "source": "gov-bm-2024",
+          "quote": "the Hamilton Declaration was signed on March 11th, 2014 at a meeting hosted by the Government of Bermuda."
+        },
+        {
+          "source": "gov-bm-2024",
+          "quote": "The Hamilton Declaration is a non-binding political statement."
+        },
+        {
+          "source": "gov-bm-2024",
+          "quote": "The Sargasso Sea Commission offers a structure to achieve voluntary collaboration for conservation in the region."
+        }
+      ]
+    },
+    {
+      "id": "high-seas",
+      "kind": "context",
+      "text": "Most of the Sargasso Sea ecosystem lies beyond national jurisdiction.",
+      "evidence": [
+        {
+          "source": "dfo-2016",
+          "quote": "The Sargasso Sea, located near Bermuda, is a unique, high-seas marine ecosystem."
+        },
+        {
+          "source": "dfo-2016",
+          "quote": "The majority of the ecosystem lies beyond national jurisdictions."
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Which Parties to the BBNJ Agreement are preparing a Sargasso Sea proposal, and are the Hamilton Declaration signatories among them?",
+    "How would a BBNJ MPA work with the shipping and fisheries bodies (IMO, ICCAT) that already regulate activities there?",
+    "AIS shows little industrial fishing in the EBSA. Is the main pressure elsewhere (shipping, sargassum harvesting, pollution)?"
+  ],
+  "sources": [
+    {
+      "id": "untc-bbnj",
+      "title": "Agreement under the United Nations Convention on the Law of the Sea on the Conservation and Sustainable Use of Marine Biological Diversity of Areas beyond National Jurisdiction (status)",
+      "publisher": "United Nations Treaty Collection",
+      "date": "2026-12-12",
+      "accessed": "2026-12-12",
+      "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en"
+    },
+    {
+      "id": "bbnj-text",
+      "title": "Agreement under the United Nations Convention on the Law of the Sea on the Conservation and Sustainable Use of Marine Biological Diversity of Areas beyond National Jurisdiction (certified text, Articles 17 and 19)",
+      "publisher": "United Nations Treaty Collection",
+      "date": "2023-06-19",
+      "accessed": "2026-12-12",
+      "url": "https://treaties.un.org/doc/Treaties/2023/06/20230620%2004-28%20PM/Ch_XXI_10.pdf"
+    },
+    {
+      "id": "gov-bm-2024",
+      "title": "Sargasso Sea Commission Celebrates the 10th Anniversary of the Signing of the Hamilton Declaration",
+      "publisher": "Government of Bermuda, Ministry of Home Affairs",
+      "date": "2024-03-14",
+      "accessed": "2026-12-12",
+      "url": "https://www.gov.bm/news/sargasso-sea-commission-celebrates-10th-anniversary-signing-hamilton-declaration"
+    },
+    {
+      "id": "dfo-2016",
+      "title": "Canada signs the Hamilton Declaration on Collaboration for the Conservation of the Sargasso Sea",
+      "publisher": "Fisheries and Oceans Canada",
+      "date": "2016-12-05",
+      "accessed": "2026-12-12",
+      "url": "https://www.canada.ca/en/fisheries-oceans/news/2016/12/canada-signs-hamilton-declaration-collaboration-conservation-sargasso.html"
+    }
+  ],
+  "attribution": [
+    "Fishing data: Powered by Global Fishing Watch (AIS industrial fleets only; small vessels and vessels without AIS are missing)."
+  ]
+}

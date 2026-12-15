@@ -1,0 +1,5 @@
+# Ocean Protection Gap Intelligence Tool
+# Agents and LLMs: start with /llms.txt (quick start, endpoints, how to read results).
+# API docs: /api/docs  OpenAPI: /api/openapi.json  MCP: POST /mcp
+User-agent: *
+Allow: /

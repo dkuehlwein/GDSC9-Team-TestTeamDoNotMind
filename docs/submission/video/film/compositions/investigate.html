@@ -1,0 +1,96 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-page); }
+    .card { position: absolute; background: #ffffff; border: 2px solid var(--color-line); border-radius: 16px;
+      box-shadow: 0 18px 48px rgba(20,36,51,0.14); }
+    #inv-q { left: 192px; top: 150px; width: 980px; height: 300px; padding: 36px 44px; }
+    .inv-kicker { font-weight: 700; font-size: 28px; letter-spacing: 0.06em; color: var(--color-accent); }
+    #inv-qtext { margin-top: 18px; font-weight: 500; font-size: 40px; line-height: 1.3; color: var(--color-ink); }
+    #inv-draft { left: 192px; top: 490px; width: 980px; height: 300px; padding: 30px 44px; }
+    #inv-draft .inv-kicker { color: var(--color-warn); }
+    .inv-line { font-size: 32px; line-height: 1.38; color: var(--color-ink); margin-top: 12px; min-height: 44px; }
+    .caret { display: inline-block; width: 3px; height: 38px; background: var(--color-ink); vertical-align: -6px; margin-left: 4px; }
+    #inv-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    .lbl { font: 500 30px var(--font-display), sans-serif; fill: var(--color-ink); }
+    .lbl-b { font: 700 32px var(--font-display), sans-serif; fill: var(--color-heading); }
+    .lbl-s { font: 400 28px var(--font-display), sans-serif; fill: #44566a; }
+  </style>
+  <div id="root" data-composition-id="investigate" data-width="1920" data-height="1080">
+    <svg id="inv-svg" viewBox="0 0 1920 1080">
+      <!-- question -> agent, agent <-> open data (MCP), agent -> draft -->
+      <path id="inv-l1" d="M1172 300 C1300 300 1330 280 1420 280" fill="none" stroke="#0b5f8f" stroke-width="5" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" stroke-linecap="round" />
+      <path id="inv-l2" d="M1500 360 L1500 560" fill="none" stroke="#0b5f8f" stroke-width="5" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" stroke-linecap="round" />
+      <path id="inv-l3" d="M1420 300 C1330 330 1300 640 1172 640" fill="none" stroke="#0b5f8f" stroke-width="5" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" stroke-linecap="round" />
+      <g id="inv-agent">
+        <circle cx="1500" cy="280" r="80" fill="#0d3e60" />
+        <text x="1500" y="296" text-anchor="middle" style="font: 700 46px Roboto, sans-serif; fill: #ffffff">AI</text>
+        <text class="lbl-b" x="1600" y="270">Your AI agent</text>
+        <text class="lbl-s" x="1600" y="308">Claude, Cursor, …</text>
+      </g>
+      <text id="inv-mcp" class="lbl-b" x="1524" y="470">MCP</text>
+      <g id="inv-data">
+        <rect x="1380" y="640" width="300" height="56" rx="12" fill="#ffffff" stroke="#b9c6d2" stroke-width="2" />
+        <rect x="1380" y="604" width="300" height="56" rx="12" fill="#ffffff" stroke="#b9c6d2" stroke-width="2" />
+        <rect x="1380" y="568" width="300" height="56" rx="12" fill="#e3f0f8" stroke="#0b5f8f" stroke-width="2" />
+        <text class="lbl-b" x="1530" y="606" text-anchor="middle">Open data</text>
+        <text class="lbl-s" x="1530" y="736" text-anchor="middle" id="inv-data-sub"></text>
+      </g>
+      <circle id="inv-dot1" cx="1500" cy="560" r="9" fill="#e2562b" />
+      <circle id="inv-dot2" cx="1500" cy="560" r="9" fill="#e2562b" />
+    </svg>
+    <div class="card" id="inv-q">
+      <div class="inv-kicker">OPEN QUESTION · FIJI</div>
+      <div id="inv-qtext"></div>
+    </div>
+    <div class="card" id="inv-draft">
+      <div class="inv-kicker">DRAFT FINDING · FOR YOUR REVIEW</div>
+      <div class="inv-line"><span id="inv-t1"></span><span class="caret" id="inv-c1"></span></div>
+      <div class="inv-line"><span id="inv-t2"></span><span class="caret" id="inv-c2"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const D = window.FILM_DATA;
+      document.getElementById("inv-qtext").textContent = D.question.text;
+      document.getElementById("inv-data-sub").textContent = `${D.sourceCount} sources · ${D.datasetCount} datasets`;
+      const L1 = `Fiji has designated ${(D.fiji.protected * 100).toFixed(1)}% of its waters as protected areas.`;
+      const L2 = "Still open: which offshore areas the 30% commitment covers.";
+      const tl = gsap.timeline({ paused: true });
+      // The card from the last scene fills with the real question.
+      tl.fromTo("#inv-q .inv-kicker", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.05);
+      tl.fromTo("#inv-qtext", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.1);
+      gsap.set(["#inv-agent", "#inv-mcp", "#inv-data", "#inv-draft", "#inv-dot1", "#inv-dot2"], { opacity: 0 });
+      // The question goes to your agent.
+      tl.fromTo("#inv-l1", { strokeDashoffset: 101 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 2.0);
+      tl.fromTo("#inv-agent", { opacity: 0, scale: 0.7, transformOrigin: "1500px 280px" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 2.4);
+      // The agent reads the open data through MCP: two reads travel down and back.
+      tl.fromTo("#inv-data", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 3.4);
+      tl.fromTo("#inv-l2", { strokeDashoffset: 101 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, 3.7);
+      tl.fromTo("#inv-mcp", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 3.9);
+      [["#inv-dot1", 4.3], ["#inv-dot2", 4.9]].forEach(([d, t]) => {
+        tl.set(d, { attr: { cy: 360 }, opacity: 1 }, t);
+        tl.to(d, { attr: { cy: 560 }, duration: 0.45, ease: "power1.inOut" }, t);
+        tl.to(d, { attr: { cy: 360 }, duration: 0.45, ease: "power1.inOut" }, t + 0.5);
+        tl.to(d, { opacity: 0, duration: 0.1 }, t + 0.9);
+      });
+      // It drafts a finding for a person to review; the text types out.
+      tl.fromTo("#inv-l3", { strokeDashoffset: 101 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 6.0);
+      tl.fromTo("#inv-draft", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 6.3);
+      const type = (el, caret, text, t0, cps) => {
+        const o = { n: 0 };
+        const node = document.getElementById(el);
+        tl.set(node, { textContent: "" }, 0);
+        tl.set(`#${caret}`, { opacity: 0 }, 0);
+        tl.set(`#${caret}`, { opacity: 1 }, t0);
+        tl.to(o, { n: text.length, duration: text.length / cps, ease: "none", onUpdate: () => (node.textContent = text.slice(0, Math.round(o.n))) }, t0);
+        tl.set(`#${caret}`, { opacity: 0 }, t0 + text.length / cps + 0.1);
+      };
+      type("inv-t1", "inv-c1", L1, 6.9, 45);
+      type("inv-t2", "inv-c2", L2, 9.4, 45);
+      // Hand-off: the agent and lines step back; the draft is handed on to be checked.
+      tl.to(["#inv-agent", "#inv-mcp", "#inv-data", "#inv-l1", "#inv-l2", "#inv-l3"], { opacity: 0, duration: 0.4, ease: "power3.in" }, 11.3);
+      tl.to("#inv-q", { opacity: 0, y: -40, duration: 0.45, ease: "power3.in" }, 11.4);
+      window.__timelines["investigate"] = tl;
+    })();
+  </script>
+</template>

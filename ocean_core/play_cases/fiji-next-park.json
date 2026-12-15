@@ -1,0 +1,316 @@
+{
+  "id": "fiji-next-park",
+  "order": 1,
+  "title": "Fiji's next marine park",
+  "teaser": "Fiji protects only a tiny part of its sea. Find the best spot for a new marine park.",
+  "place": {
+    "place_id": "country:FJI",
+    "name": "Fiji",
+    "map": {
+      "place": "country:FJI",
+      "layers": [
+        "kba",
+        "wdpa-mpa",
+        "wdpa-oecm",
+        "gfw"
+      ]
+    }
+  },
+  "minutes": 5,
+  "story": "Fiji is a country of more than 300 islands in the South Pacific. Its sea is huge, and only {num:fiji_protected} of it is protected today. A village council and Fiji's ocean office have asked you to choose where the next marine park should go.",
+  "goal": "Protect an important wildlife area that has almost no protection yet, without closing the places where most fishing happens.",
+  "steps": [
+    "Look at the four candidate places below. Use \"Fly to\" to see each one on the map.",
+    "Ask up to 2 questions. Choose carefully: you can't ask them all.",
+    "Open \"Full context\" under the map and add one clue to each of the three evidence slots.",
+    "Use \"Draw area\" on the map to draw your park, then press Submit."
+  ],
+  "candidates": [
+    {
+      "site_id": "kba:31011",
+      "name": "Ringgold Islands Marine",
+      "hint": "Reefs and open water around a group of small islands in the north-east."
+    },
+    {
+      "site_id": "kba:30103",
+      "name": "East Kadavu Passage",
+      "hint": "A deep channel south of Fiji's main islands, where currents bring food for fish and whales."
+    },
+    {
+      "site_id": "kba:31042",
+      "name": "Vanua Masi Marine",
+      "hint": "A small reef area around one island in the Lau group, far to the east."
+    },
+    {
+      "site_id": "kba:31007",
+      "name": "Vatu-i-Ra Marine",
+      "hint": "A famous coral reef area in the middle of Fiji, loved by divers."
+    }
+  ],
+  "slots": {
+    "wildlife": {
+      "question": "Why here?",
+      "help": "Add a clue from the Wildlife value card that shows nature here needs protection.",
+      "good": [
+        "seamounts.protected_share",
+        "vents.protected_count",
+        "coral.protected_share",
+        "bioregions.under_10pct"
+      ],
+      "good_feedback": "Good clue: it shows that wildlife here has very little protection.",
+      "weak_feedback": "This clue doesn't show that wildlife here needs protection. Look for a clue about how much is protected."
+    },
+    "human": {
+      "question": "What's the trade-off?",
+      "help": "Add a clue from the Human use card that shows who uses this sea and how much.",
+      "good": [
+        "pressure_level",
+        "ohi.ao",
+        "dark.fish_supply_kg_capita",
+        "wdi.capture_fisheries_t"
+      ],
+      "good_feedback": "Good clue: it shows how much people here depend on fishing.",
+      "weak_feedback": "This clue doesn't tell you much about the people who fish here. Look for a clue about fishing."
+    },
+    "governance": {
+      "question": "Will it actually work?",
+      "help": "Add a clue from the Governance card that shows whether rules can be enforced.",
+      "good": [
+        "wgi.rl",
+        "wgi.ge",
+        "iuu.response",
+        "iuu.overall"
+      ],
+      "good_feedback": "Good clue: it shows how well rules can be enforced at sea.",
+      "weak_feedback": "This clue doesn't say much about enforcing the park's rules. Look for rule of law or illegal fishing."
+    }
+  },
+  "pings": {
+    "budget": 2,
+    "questions": [
+      {
+        "id": "biologist",
+        "character": "Mere, marine biologist",
+        "question": "Which of these places have almost no protection?",
+        "answer": "Ringgold Islands Marine ({num:ringgold_area}) and East Kadavu Passage ({num:kadavu_area}) are both important wildlife areas, and almost none of either is protected. Vanua Masi Marine is unprotected too, but much smaller. About {num:vatu_protected} of Vatu-i-Ra Marine is already protected."
+      },
+      {
+        "id": "fisher",
+        "character": "Jone, fisher",
+        "question": "Where do the fishing boats go?",
+        "answer": "Big boats with trackers fish about {num:fiji_fishing} in all of Fiji's waters. Around the Ringgold Islands it's about {num:ringgold_fishing}, and in East Kadavu Passage about {num:kadavu_fishing}. Our small village boats have no trackers, so they don't show up on any map."
+      },
+      {
+        "id": "coastguard",
+        "character": "Litia, coast guard officer",
+        "question": "Can your boats reach a new park?",
+        "answer": "Fiji's sea is so big that a typical spot in it is about {num:port_km} km from the nearest port. A park near the main islands is much easier for us to patrol than one far out at sea."
+      },
+      {
+        "id": "diver",
+        "character": "Sam, dive guide",
+        "question": "What lives in the deep sea here?",
+        "answer": "Fiji has {num:seamounts} underwater mountains (seamounts). Fish and sharks gather around them, but {num:seamounts_protected} of their area is protected so far."
+      },
+      {
+        "id": "elder",
+        "character": "Ratu Seru, village elder",
+        "question": "What does the sea mean for your village?",
+        "answer": "Here, each person eats about {num:fish_kg} kg of fish a year. A park helps fish grow back, and that helps us too, as long as we can still fish nearby."
+      }
+    ]
+  },
+  "rules": {
+    "target_sites": [
+      "kba:31011",
+      "kba:30103",
+      "kba:31042"
+    ],
+    "min_target_sites": 1,
+    "min_share_of_site_inside": 0.5,
+    "min_new_share": 0.6,
+    "max_fishing_hours_per_year": 2600,
+    "place_fishing_number": "fiji_fishing"
+  },
+  "expert": {
+    "title": "What an ocean planner might choose",
+    "explanation": "East Kadavu Passage. It is an important wildlife area with almost no protection, it is close to Fiji's main islands so patrols can reach it, and the tracked fishing there ({num:kadavu_fishing}) is a small part of Fiji's total. Protecting the whole passage would add about {num:kadavu_area} of protected sea. The Ringgold Islands would also be a good choice, but they are farther away and harder to patrol.",
+    "site_ids": [
+      "kba:30103"
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            178.6,
+            -19.3
+          ],
+          [
+            179.9,
+            -19.3
+          ],
+          [
+            179.9,
+            -18.0
+          ],
+          [
+            178.6,
+            -18.0
+          ],
+          [
+            178.6,
+            -19.3
+          ]
+        ]
+      ]
+    }
+  },
+  "checked_release": "2026-12-15.2",
+  "attribution": [
+    "Fishing figures: Powered by Global Fishing Watch (AIS-tracked vessels only; small boats without trackers are not counted)."
+  ],
+  "numbers": [
+    {
+      "id": "fiji_protected",
+      "label": "Share of Fiji's waters inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "country:FJI"
+        ]
+      },
+      "path": "indicators[indicator=pct_protected].value",
+      "value": 0.009436,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "fiji_fishing",
+      "label": "Tracked fishing in Fiji's waters per year (2020-2024 mean)",
+      "unit": "hours_per_year",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "country:FJI"
+        ]
+      },
+      "path": "indicators[indicator=pressure_level].fishing_hours_per_year",
+      "value": 86038.3,
+      "tolerance": 0.8603830000000001
+    },
+    {
+      "id": "ringgold_area",
+      "label": "Area of Ringgold Islands Marine",
+      "unit": "km2",
+      "tool": "get_site",
+      "args": {
+        "dataset": "kba",
+        "site_id": "kba:31011"
+      },
+      "path": "area_km2",
+      "value": 18308.4,
+      "tolerance": 0.18308400000000002
+    },
+    {
+      "id": "ringgold_fishing",
+      "label": "Tracked fishing in Ringgold Islands Marine per year",
+      "unit": "hours_per_year",
+      "tool": "get_site",
+      "args": {
+        "dataset": "kba",
+        "site_id": "kba:31011"
+      },
+      "path": "fishing_hours",
+      "value": 1011.69,
+      "tolerance": 0.010116900000000002
+    },
+    {
+      "id": "kadavu_area",
+      "label": "Area of East Kadavu Passage",
+      "unit": "km2",
+      "tool": "get_site",
+      "args": {
+        "dataset": "kba",
+        "site_id": "kba:30103"
+      },
+      "path": "area_km2",
+      "value": 12635.1,
+      "tolerance": 0.12635100000000002
+    },
+    {
+      "id": "kadavu_fishing",
+      "label": "Tracked fishing in East Kadavu Passage per year",
+      "unit": "hours_per_year",
+      "tool": "get_site",
+      "args": {
+        "dataset": "kba",
+        "site_id": "kba:30103"
+      },
+      "path": "fishing_hours",
+      "value": 637.38,
+      "tolerance": 0.006373800000000001
+    },
+    {
+      "id": "vatu_protected",
+      "label": "Share of Vatu-i-Ra Marine inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_site",
+      "args": {
+        "dataset": "kba",
+        "site_id": "kba:31007"
+      },
+      "path": "protected_share",
+      "value": 0.326183,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "port_km",
+      "label": "Median distance to the nearest port over Fiji's waters",
+      "unit": "km",
+      "tool": "get_place_context",
+      "args": {
+        "place_id": "country:FJI"
+      },
+      "path": "cards.use_pressure.metrics[metric_id=ports.distance_km_median].value",
+      "value": 381.5,
+      "tolerance": 0.0038150000000000002
+    },
+    {
+      "id": "seamounts",
+      "label": "Seamounts in Fiji's waters",
+      "unit": "count",
+      "tool": "get_place_context",
+      "args": {
+        "place_id": "country:FJI"
+      },
+      "path": "cards.ecological_value.metrics[metric_id=seamounts.count].value",
+      "value": 62,
+      "tolerance": 0
+    },
+    {
+      "id": "seamounts_protected",
+      "label": "Share of Fiji's seamount area inside protected areas",
+      "unit": "share",
+      "tool": "get_place_context",
+      "args": {
+        "place_id": "country:FJI"
+      },
+      "path": "cards.ecological_value.metrics[metric_id=seamounts.protected_share].value",
+      "value": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "fish_kg",
+      "label": "Fish and seafood supply per person per year (FAO, mean 2017-2025)",
+      "unit": "kg",
+      "tool": "get_place_context",
+      "args": {
+        "place_id": "country:FJI"
+      },
+      "path": "cards.use_pressure.metrics[metric_id=dark.fish_supply_kg_capita].value",
+      "value": 29.7986,
+      "tolerance": 0.00029798600000000003
+    }
+  ]
+}

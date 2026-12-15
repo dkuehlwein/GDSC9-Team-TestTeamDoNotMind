@@ -1,0 +1,81 @@
+# Server runtime, exact pins (uv pip compile --universal --python-version 3.12, 2026-11-13).
+# Top level: fastapi, pydantic, fastmcp, uvicorn[standard], pyarrow, shapely, python-multipart, boto3 (chat, 2026-11-18).
+# No geopandas/pyogrio/pandas in the server (memory budget); the pipeline has its own pyproject.
+aiofile==3.12.3
+annotated-doc==0.0.6
+annotated-types==0.8.0
+anyio==4.16.0
+attrs==26.1.0
+authlib==1.9.5
+beartype==0.23.1
+boto3==1.44.5
+botocore==1.44.5
+cachetools==8.0.0
+caio==0.12.10
+certifi==2026.10.23
+cffi==2.1.1 ; platform_python_implementation != 'PyPy'
+click==8.5.1
+cryptography==50.0.2
+cyclopts==5.4.2
+dnspython==2.9.2
+docstring-parser==0.18.0
+email-validator==2.3.0
+exceptiongroup==1.3.1
+fastapi==0.162.5
+fastmcp==4.1.8
+fastmcp-slim==4.1.8
+griffelib==2.4.1
+h11==0.16.0
+httpcore2==2.16.0 ; sys_platform != 'emscripten'
+httptools==0.9.0
+httpx2==2.16.0
+httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
+idna==3.20
+jmespath==1.1.0
+joserfc==1.8.0
+jsonref==1.1.0
+jsonschema==4.26.0
+jsonschema-path==0.5.0
+jsonschema-specifications==2025.9.1
+markdown-it-py==4.3.0
+mcp==2.3.0
+mcp-types==2.3.0
+mdurl==0.1.2
+numpy==2.5.4
+openapi-pydantic==0.6.0
+opentelemetry-api==1.45.2
+packaging==26.3
+pathable==0.6.0
+platformdirs==4.14.5
+py-key-value-aio==0.4.6
+pyarrow==26.0.1
+pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+pydantic==2.14.3
+pydantic-core==2.50.4
+pydantic-settings==2.16.3
+pygments==2.21.0
+pyjwt==2.15.1
+pyperclip==1.11.0
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.4
+python-multipart==0.0.33
+pywin32==312 ; sys_platform == 'win32'
+pyyaml==6.0.3
+referencing==0.37.0
+rich==15.0.0
+rich-rst==2.2.0
+rpds-py==2026.9.1
+s3transfer==0.19.3
+shapely==2.2.0
+six==1.17.0
+sse-starlette==3.7.0
+starlette==1.10.0
+truststore==0.10.5 ; sys_platform != 'emscripten'
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+uncalled-for==0.6.1
+urllib3==2.8.0
+uvicorn==0.54.0
+uvloop==0.23.0 ; platform_python_implementation != 'PyPy' and sys_platform != 'cygwin' and sys_platform != 'win32'
+watchfiles==1.3.0
+websockets==17.4

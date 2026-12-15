@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground); }
+    /* The globe sits right of centre so the words have the left column (globe centre 1220,540). */
+    .open-stage { position: absolute; left: 260px; top: 0; width: 1920px; height: 1080px; }
+    .open-plate { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #open-ring { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #open-words { position: absolute; left: 192px; top: 372px; width: 600px; }
+    #open-title { font-weight: 700; font-size: 104px; line-height: 1; letter-spacing: -0.02em; color: var(--color-heading); }
+    #open-title .accent { color: var(--color-gap); }
+    #open-sub { margin-top: 28px; font-weight: 500; font-size: 38px; line-height: 1.25; color: var(--color-ink-2); }
+    .ring-label { font: 700 34px var(--font-display), sans-serif; fill: var(--color-heading); }
+    .open-credit { position: absolute; right: 24px; bottom: 16px; font-size: 20px; color: #44566a;
+      background: rgba(255,255,255,0.75); padding: 2px 8px; border-radius: 4px; }
+  </style>
+  <div id="root" data-composition-id="open" data-width="1920" data-height="1080">
+    <div class="open-stage">
+      <img id="open-still" class="clip open-plate" src="assets/map/globe-base.png" data-start="0" data-duration="8" data-track-index="0" alt="" />
+      <!-- The lit 3D globe (Three.js, wrapped in the app's own map) turns from the Atlantic to
+           Fiji, then flattens into the app's own globe plate under it before the cut. -->
+      <canvas id="open-3d" class="open-plate" width="1920" height="1080"></canvas>
+      <svg id="open-ring" viewBox="0 0 1920 1080" data-layout-allow-overflow>
+        <circle id="open-limb" cx="960" cy="540" r="404" fill="none" stroke="rgba(13,53,80,0.22)" stroke-width="2" />
+        <g transform="rotate(-90 960 540)">
+          <circle id="open-track" cx="960" cy="540" r="440" fill="none" stroke="#b9c6d2" stroke-width="12"
+                  pathLength="100" stroke-dasharray="0 100" stroke-linecap="butt" />
+        </g>
+        <!-- 30 % of the way round, clockwise from 12 o'clock: 108 degrees -->
+        <g id="open-tick">
+          <line x1="1363.2" y1="671.0" x2="1408.9" y2="685.8" stroke="#0d3550" stroke-width="5" stroke-linecap="round" />
+          <text class="ring-label" x="1432" y="712">30%</text>
+        </g>
+      </svg>
+    </div>
+    <div id="open-words">
+      <div id="open-title"><span class="accent">30%</span> by 2030</div>
+      <div id="open-sub">A global benchmark for the ocean</div>
+    </div>
+    <div class="open-credit" data-layout-ignore>Map: Ocean Protection Gaps · basemap © OpenStreetMap</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Same path as the old 2D bake (tools/camera.mjs): Atlantic -> Fiji, cubic in-out, 0-7.5 s.
+      const A = [-28, 15], P = [178.249, -17.602];
+      const cubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const clamp = (x) => Math.min(1, Math.max(0, x));
+      const io = gsap.parseEase("power2.inOut");
+      const g = window.Globe3D(document.getElementById("open-3d"), {
+        texture: "assets/globe/world-base.jpg",
+        cx: 946, cy: 539, radius: 406, // the app plate's globe, measured
+        ringPx: 440, ringTubePx: 6, ringOffsetPx: [14, 1], // lands on the SVG ring at 960,540
+      });
+      const at = (t) => {
+        const e = cubic(clamp(t / 7.5));
+        // The ring swings up from a tilted orbit to face us, then hands over to the flat SVG ring.
+        const r = io(clamp((t - 0.3) / 2.5));
+        return {
+          lng: A[0] + (P[0] - A[0]) * e,
+          lat: A[1] + (P[1] - A[1]) * e,
+          light: 1 - io(clamp((t - 6.4) / 1.0)), // flatten to the app map before the hand-off
+          ring: { visible: t < 2.8, tilt: 72 * (1 - r), spin: -18 * (1 - r), scale: 0.92 + 0.08 * r },
+        };
+      };
+      const clock = { t: 0 };
+      const draw = () => g.draw(at(clock.t));
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["open-globe"] = g.ready.then(draw);
+      tl.fromTo(clock, { t: 0 }, { t: 8, duration: 8, ease: "none", onUpdate: draw }, 0);
+      // The 3D globe gives way to the app's own globe plate underneath (same view, flat light).
+      tl.fromTo("#open-3d", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power1.inOut" }, 7.35);
+
+      // Frame 0 already reads (the thumbnail): title set, globe there.
+      tl.fromTo("#open-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 0.9);
+      // The ring is the whole ocean: the 3D ring swings up to face us, the flat ring takes over.
+      tl.fromTo("#open-track", { strokeDasharray: "0 100" }, { strokeDasharray: "100 0", duration: 0.01 }, 2.8);
+      tl.fromTo("#open-limb", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.inOut" }, 6.9);
+      tl.fromTo("#open-tick", { opacity: 0, scale: 0.6, transformOrigin: "1386px 678px" },
+        { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 2.9);
+      // The words leave before the next step; the ring and globe carry on.
+      tl.to("#open-title", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 7.25);
+      tl.to("#open-sub", { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, 7.15);
+      window.__timelines["open"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,3002 @@
+{
+  "_meta": {
+    "source": "WoRMS (World Register of Marine Species)",
+    "licence": "CC BY 4.0",
+    "generated_from": [
+      "features_imma.parquet",
+      "features_isra.parquet"
+    ]
+  },
+  "species": {
+    "Acroteriobatus andysabini": {
+      "common": null,
+      "aphia_id": 1536535,
+      "group": "sharks_rays"
+    },
+    "Acroteriobatus leucospilus": {
+      "common": null,
+      "aphia_id": 1016293,
+      "group": "sharks_rays"
+    },
+    "Acroteriobatus variegatus": {
+      "common": null,
+      "aphia_id": 1012968,
+      "group": "sharks_rays"
+    },
+    "Acroteriobatus zanzibarensis": {
+      "common": null,
+      "aphia_id": 1016263,
+      "group": "sharks_rays"
+    },
+    "Aculeola nigra": {
+      "common": null,
+      "aphia_id": 279502,
+      "group": "sharks_rays"
+    },
+    "Aethalodelphis obliquidens": {
+      "common": null,
+      "aphia_id": null,
+      "group": "mammals"
+    },
+    "Aethalodelphis obscurus": {
+      "common": null,
+      "aphia_id": null,
+      "group": "mammals"
+    },
+    "Aetobatus flagellum": {
+      "common": null,
+      "aphia_id": 278241,
+      "group": "sharks_rays"
+    },
+    "Aetobatus laticeps": {
+      "common": null,
+      "aphia_id": 712980,
+      "group": "sharks_rays"
+    },
+    "Aetobatus narinari": {
+      "common": "spotted eagle ray",
+      "aphia_id": 217426,
+      "group": "sharks_rays"
+    },
+    "Aetobatus narutobiei": {
+      "common": null,
+      "aphia_id": 835222,
+      "group": "sharks_rays"
+    },
+    "Aetobatus ocellatus": {
+      "common": null,
+      "aphia_id": 278243,
+      "group": "sharks_rays"
+    },
+    "Aetomylaeus bovinus": {
+      "common": null,
+      "aphia_id": 871951,
+      "group": "sharks_rays"
+    },
+    "Aetomylaeus vespertilio": {
+      "common": "ornate eagle ray",
+      "aphia_id": 217427,
+      "group": "sharks_rays"
+    },
+    "Aetomylaeus wafickii": {
+      "common": null,
+      "aphia_id": 1878060,
+      "group": "sharks_rays"
+    },
+    "Alopias pelagicus": {
+      "common": "fox shark",
+      "aphia_id": 220019,
+      "group": "sharks_rays"
+    },
+    "Alopias superciliosus": {
+      "common": "bigeye thresher",
+      "aphia_id": 105835,
+      "group": "sharks_rays"
+    },
+    "Alopias vulpinus": {
+      "common": "common thresher",
+      "aphia_id": 105836,
+      "group": "sharks_rays"
+    },
+    "Amblyraja doellojuradoi": {
+      "common": null,
+      "aphia_id": 271500,
+      "group": "sharks_rays"
+    },
+    "Amblyraja georgiana": {
+      "common": null,
+      "aphia_id": 234607,
+      "group": "sharks_rays"
+    },
+    "Amblyraja hyperborea": {
+      "common": "arctic skate",
+      "aphia_id": 105863,
+      "group": "sharks_rays"
+    },
+    "Amblyraja radiata": {
+      "common": "starry ray",
+      "aphia_id": 105865,
+      "group": "sharks_rays"
+    },
+    "Amblyraja taaf": {
+      "common": null,
+      "aphia_id": 234766,
+      "group": "sharks_rays"
+    },
+    "Anoxypristis cuspidata": {
+      "common": null,
+      "aphia_id": 217374,
+      "group": "sharks_rays"
+    },
+    "Apristurus exsanguis": {
+      "common": null,
+      "aphia_id": 271335,
+      "group": "sharks_rays"
+    },
+    "Apristurus garricki": {
+      "common": null,
+      "aphia_id": 834881,
+      "group": "sharks_rays"
+    },
+    "Apristurus nasutus": {
+      "common": null,
+      "aphia_id": 105810,
+      "group": "sharks_rays"
+    },
+    "Aptychotrema rostrata": {
+      "common": null,
+      "aphia_id": 279673,
+      "group": "sharks_rays"
+    },
+    "Aptychotrema timorensis": {
+      "common": null,
+      "aphia_id": 279674,
+      "group": "sharks_rays"
+    },
+    "Arctocephalus australis": {
+      "common": null,
+      "aphia_id": 231435,
+      "group": "mammals"
+    },
+    "Arctocephalus forsteri": {
+      "common": null,
+      "aphia_id": 477318,
+      "group": "mammals"
+    },
+    "Arctocephalus galapagoensis": {
+      "common": null,
+      "aphia_id": 255008,
+      "group": "mammals"
+    },
+    "Arctocephalus gazella": {
+      "common": null,
+      "aphia_id": 231404,
+      "group": "mammals"
+    },
+    "Arctocephalus philippii": {
+      "common": null,
+      "aphia_id": 255006,
+      "group": "mammals"
+    },
+    "Arctocephalus philippii townsendi": {
+      "common": null,
+      "aphia_id": 477319,
+      "group": "mammals"
+    },
+    "Arctocephalus pusillus": {
+      "common": null,
+      "aphia_id": 231410,
+      "group": "mammals"
+    },
+    "Arctocephalus pusillus doriferus": {
+      "common": null,
+      "aphia_id": 255013,
+      "group": "mammals"
+    },
+    "Arctocephalus townsendi": {
+      "common": null,
+      "aphia_id": 477319,
+      "group": "mammals"
+    },
+    "Arctocephalus tropicalis": {
+      "common": null,
+      "aphia_id": 231432,
+      "group": "mammals"
+    },
+    "Arctoraja sexoculata": {
+      "common": null,
+      "aphia_id": 1908818,
+      "group": "sharks_rays"
+    },
+    "Asymbolus pallidus": {
+      "common": null,
+      "aphia_id": 279782,
+      "group": "sharks_rays"
+    },
+    "Asymbolus rubiginosus": {
+      "common": null,
+      "aphia_id": 279784,
+      "group": "sharks_rays"
+    },
+    "Atelomycterus erdmanni": {
+      "common": null,
+      "aphia_id": 1006964,
+      "group": "sharks_rays"
+    },
+    "Atelomycterus fasciatus": {
+      "common": null,
+      "aphia_id": 279788,
+      "group": "sharks_rays"
+    },
+    "Atelomycterus marmoratus": {
+      "common": null,
+      "aphia_id": 279790,
+      "group": "sharks_rays"
+    },
+    "Atlantoraja castelnaui": {
+      "common": null,
+      "aphia_id": 279816,
+      "group": "sharks_rays"
+    },
+    "Atlantoraja cyclophora": {
+      "common": null,
+      "aphia_id": 279817,
+      "group": "sharks_rays"
+    },
+    "Atlantoraja platana": {
+      "common": null,
+      "aphia_id": 279818,
+      "group": "sharks_rays"
+    },
+    "Aulohalaelurus labiosus": {
+      "common": null,
+      "aphia_id": 279835,
+      "group": "sharks_rays"
+    },
+    "Balaenoptera acutorostrata": {
+      "common": "bagwhale",
+      "aphia_id": 137087,
+      "group": "mammals"
+    },
+    "Balaenoptera bonaerensis": {
+      "common": null,
+      "aphia_id": 231405,
+      "group": "mammals"
+    },
+    "Balaenoptera borealis": {
+      "common": "dike whale",
+      "aphia_id": 137088,
+      "group": "mammals"
+    },
+    "Balaenoptera edeni": {
+      "common": "coastal form Bryde's whale",
+      "aphia_id": 137089,
+      "group": "mammals"
+    },
+    "Balaenoptera edeni brydei": {
+      "common": null,
+      "aphia_id": null,
+      "group": "mammals"
+    },
+    "Balaenoptera musculus": {
+      "common": "blue rorqual",
+      "aphia_id": 137090,
+      "group": "mammals"
+    },
+    "Balaenoptera musculus brevicauda": {
+      "common": null,
+      "aphia_id": 242604,
+      "group": "mammals"
+    },
+    "Balaenoptera musculus intermedia": {
+      "common": null,
+      "aphia_id": 254995,
+      "group": "mammals"
+    },
+    "Balaenoptera omurai": {
+      "common": null,
+      "aphia_id": 343896,
+      "group": "mammals"
+    },
+    "Balaenoptera physalus": {
+      "common": "big finner",
+      "aphia_id": 137091,
+      "group": "mammals"
+    },
+    "Balaenoptera ricei": {
+      "common": null,
+      "aphia_id": 1576133,
+      "group": "mammals"
+    },
+    "Bathyraja albomaculata": {
+      "common": null,
+      "aphia_id": 271505,
+      "group": "sharks_rays"
+    },
+    "Bathyraja aleutica": {
+      "common": null,
+      "aphia_id": 271506,
+      "group": "sharks_rays"
+    },
+    "Bathyraja bergi": {
+      "common": null,
+      "aphia_id": 271508,
+      "group": "sharks_rays"
+    },
+    "Bathyraja brachyurops": {
+      "common": null,
+      "aphia_id": 271509,
+      "group": "sharks_rays"
+    },
+    "Bathyraja cousseauae": {
+      "common": null,
+      "aphia_id": 388675,
+      "group": "sharks_rays"
+    },
+    "Bathyraja eatonii": {
+      "common": null,
+      "aphia_id": 234813,
+      "group": "sharks_rays"
+    },
+    "Bathyraja griseocauda": {
+      "common": null,
+      "aphia_id": 234586,
+      "group": "sharks_rays"
+    },
+    "Bathyraja irrasa": {
+      "common": null,
+      "aphia_id": 234785,
+      "group": "sharks_rays"
+    },
+    "Bathyraja isotrachys": {
+      "common": null,
+      "aphia_id": 271516,
+      "group": "sharks_rays"
+    },
+    "Bathyraja macloviana": {
+      "common": null,
+      "aphia_id": 271519,
+      "group": "sharks_rays"
+    },
+    "Bathyraja maculata": {
+      "common": null,
+      "aphia_id": 271520,
+      "group": "sharks_rays"
+    },
+    "Bathyraja magellanica": {
+      "common": null,
+      "aphia_id": 271521,
+      "group": "sharks_rays"
+    },
+    "Bathyraja matsubarai": {
+      "common": null,
+      "aphia_id": 271523,
+      "group": "sharks_rays"
+    },
+    "Bathyraja minispinosa": {
+      "common": null,
+      "aphia_id": 271524,
+      "group": "sharks_rays"
+    },
+    "Bathyraja murrayi": {
+      "common": null,
+      "aphia_id": 234763,
+      "group": "sharks_rays"
+    },
+    "Bathyraja parmifera": {
+      "common": null,
+      "aphia_id": 1577324,
+      "group": "sharks_rays"
+    },
+    "Bathyraja scaphiops": {
+      "common": null,
+      "aphia_id": 271531,
+      "group": "sharks_rays"
+    },
+    "Bathyraja shuntovi": {
+      "common": null,
+      "aphia_id": 271533,
+      "group": "sharks_rays"
+    },
+    "Bathyraja spinosissima": {
+      "common": null,
+      "aphia_id": 271536,
+      "group": "sharks_rays"
+    },
+    "Bathyraja taranetzi": {
+      "common": null,
+      "aphia_id": 298834,
+      "group": "sharks_rays"
+    },
+    "Bathyraja trachura": {
+      "common": null,
+      "aphia_id": 271538,
+      "group": "sharks_rays"
+    },
+    "Bathyraja violacea": {
+      "common": null,
+      "aphia_id": 271540,
+      "group": "sharks_rays"
+    },
+    "Bathytoshia brevicaudata": {
+      "common": null,
+      "aphia_id": 316573,
+      "group": "sharks_rays"
+    },
+    "Bathytoshia lata": {
+      "common": null,
+      "aphia_id": 1018707,
+      "group": "sharks_rays"
+    },
+    "Berardius arnuxii": {
+      "common": null,
+      "aphia_id": 242606,
+      "group": "mammals"
+    },
+    "Berardius bairdii": {
+      "common": null,
+      "aphia_id": 242608,
+      "group": "mammals"
+    },
+    "Beringraja cortezensis": {
+      "common": null,
+      "aphia_id": 1803739,
+      "group": "sharks_rays"
+    },
+    "Brachaelurus colcloughi": {
+      "common": null,
+      "aphia_id": 313932,
+      "group": "sharks_rays"
+    },
+    "Brachaelurus waddi": {
+      "common": null,
+      "aphia_id": 279950,
+      "group": "sharks_rays"
+    },
+    "Brevitrygon heterura": {
+      "common": null,
+      "aphia_id": 1042822,
+      "group": "sharks_rays"
+    },
+    "Brevitrygon imbricata": {
+      "common": null,
+      "aphia_id": 1042823,
+      "group": "sharks_rays"
+    },
+    "Brochiraja asperula": {
+      "common": null,
+      "aphia_id": 279994,
+      "group": "sharks_rays"
+    },
+    "Brochiraja spinifera": {
+      "common": null,
+      "aphia_id": 279997,
+      "group": "sharks_rays"
+    },
+    "Bythaelurus bachi": {
+      "common": null,
+      "aphia_id": 1006774,
+      "group": "sharks_rays"
+    },
+    "Bythaelurus canescens": {
+      "common": null,
+      "aphia_id": 316762,
+      "group": "sharks_rays"
+    },
+    "Bythaelurus dawsoni": {
+      "common": null,
+      "aphia_id": 316764,
+      "group": "sharks_rays"
+    },
+    "Bythaelurus giddingsi": {
+      "common": null,
+      "aphia_id": 596347,
+      "group": "sharks_rays"
+    },
+    "Bythaelurus hispidus": {
+      "common": null,
+      "aphia_id": 316765,
+      "group": "sharks_rays"
+    },
+    "Caliraja inornata": {
+      "common": null,
+      "aphia_id": 1909033,
+      "group": "sharks_rays"
+    },
+    "Callorhinchus callorynchus": {
+      "common": null,
+      "aphia_id": 278468,
+      "group": "sharks_rays"
+    },
+    "Callorhinchus milii": {
+      "common": null,
+      "aphia_id": 278469,
+      "group": "sharks_rays"
+    },
+    "Caperea marginata": {
+      "common": null,
+      "aphia_id": 231424,
+      "group": "mammals"
+    },
+    "Carc": {
+      "common": null,
+      "aphia_id": null,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus acronotus": {
+      "common": "blacknose shark",
+      "aphia_id": 158508,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus albimarginatus": {
+      "common": "silvertip shark",
+      "aphia_id": 217352,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus amblyrhynchos": {
+      "common": "grey reef shark",
+      "aphia_id": 217337,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus amboinensis": {
+      "common": "pigeye shark",
+      "aphia_id": 217340,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus brachyurus": {
+      "common": "bronze whaler",
+      "aphia_id": 217341,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus brevipinna": {
+      "common": "spinner shark",
+      "aphia_id": 105788,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus cautus": {
+      "common": null,
+      "aphia_id": 271320,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus cerdale": {
+      "common": null,
+      "aphia_id": 298424,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus dussumieri": {
+      "common": "whitecheek shark",
+      "aphia_id": 217347,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus falciformis": {
+      "common": "silky shark",
+      "aphia_id": 105789,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus fitzroyensis": {
+      "common": null,
+      "aphia_id": 271321,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus galapagensis": {
+      "common": "dusky shark",
+      "aphia_id": 105790,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus humani": {
+      "common": null,
+      "aphia_id": 834879,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus leucas": {
+      "common": "bull shark",
+      "aphia_id": 105792,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus limbatus": {
+      "common": "blacktip shark",
+      "aphia_id": 105793,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus longimanus": {
+      "common": "oceanic whitetip shark",
+      "aphia_id": 105794,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus melanopterus": {
+      "common": "blacktip reef shark",
+      "aphia_id": 105795,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus obscurus": {
+      "common": "dusky shark",
+      "aphia_id": 105796,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus perezii": {
+      "common": null,
+      "aphia_id": 271324,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus plumbeus": {
+      "common": "sandbar shark",
+      "aphia_id": 105797,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus porosus": {
+      "common": "smalltail shark",
+      "aphia_id": 217342,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus signatus": {
+      "common": "night shark",
+      "aphia_id": 105798,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus sorrah": {
+      "common": "spottail shark",
+      "aphia_id": 217339,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus tilstoni": {
+      "common": null,
+      "aphia_id": 271325,
+      "group": "sharks_rays"
+    },
+    "Carcharhinus tjutjot": {
+      "common": null,
+      "aphia_id": 217348,
+      "group": "sharks_rays"
+    },
+    "Carcharias taurus": {
+      "common": "blue nurse shark",
+      "aphia_id": 105843,
+      "group": "sharks_rays"
+    },
+    "Carcharodon carcharias": {
+      "common": "anchovy-eater",
+      "aphia_id": 105838,
+      "group": "sharks_rays"
+    },
+    "Centrophorus atromarginatus": {
+      "common": null,
+      "aphia_id": 271616,
+      "group": "sharks_rays"
+    },
+    "Centrophorus granulosus": {
+      "common": "gulper shark",
+      "aphia_id": 105899,
+      "group": "sharks_rays"
+    },
+    "Centrophorus squamosus": {
+      "common": "leafscale gulper shark",
+      "aphia_id": 105901,
+      "group": "sharks_rays"
+    },
+    "Centrophorus uyato": {
+      "common": "little gulper shark",
+      "aphia_id": 105902,
+      "group": "sharks_rays"
+    },
+    "Centroscyllium fabricii": {
+      "common": "black dogfish",
+      "aphia_id": 105906,
+      "group": "sharks_rays"
+    },
+    "Centroscymnus coelolepis": {
+      "common": "Portuguese dogfish",
+      "aphia_id": 105907,
+      "group": "sharks_rays"
+    },
+    "Centroscymnus owstonii": {
+      "common": null,
+      "aphia_id": 299089,
+      "group": "sharks_rays"
+    },
+    "Centroselachus crepidater": {
+      "common": null,
+      "aphia_id": 280071,
+      "group": "sharks_rays"
+    },
+    "Cephalorhynchus australis": {
+      "common": null,
+      "aphia_id": null,
+      "group": "mammals"
+    },
+    "Cephalorhynchus commersonii": {
+      "common": null,
+      "aphia_id": 254976,
+      "group": "mammals"
+    },
+    "Cephalorhynchus commersonii kerguelenensi": {
+      "common": null,
+      "aphia_id": null,
+      "group": "mammals"
+    },
+    "Cephalorhynchus cruciger": {
+      "common": null,
+      "aphia_id": null,
+      "group": "mammals"
+    },
+    "Cephalorhynchus eutropia": {
+      "common": null,
+      "aphia_id": 254977,
+      "group": "mammals"
+    },
+    "Cephalorhynchus hectori": {
+      "common": null,
+      "aphia_id": 254979,
+      "group": "mammals"
+    },
+    "Cephalorhynchus hectori maui": {
+      "common": null,
+      "aphia_id": 368869,
+      "group": "mammals"
+    },
+    "Cephaloscyllium isabellum": {
+      "common": null,
+      "aphia_id": 298238,
+      "group": "sharks_rays"
+    },
+    "Cephaloscyllium sarawakensis": {
+      "common": null,
+      "aphia_id": 398246,
+      "group": "sharks_rays"
+    },
+    "Cephaloscyllium silasi": {
+      "common": null,
+      "aphia_id": 277103,
+      "group": "sharks_rays"
+    },
+    "Cephalurus cephalus": {
+      "common": null,
+      "aphia_id": 280077,
+      "group": "sharks_rays"
+    },
+    "Cetorhinus maximus": {
+      "common": "basking shark",
+      "aphia_id": 105837,
+      "group": "sharks_rays"
+    },
+    "Chiloscyllium arabicum": {
+      "common": null,
+      "aphia_id": 277827,
+      "group": "sharks_rays"
+    },
+    "Chiloscyllium griseum": {
+      "common": null,
+      "aphia_id": 277829,
+      "group": "sharks_rays"
+    },
+    "Chiloscyllium hasselti": {
+      "common": null,
+      "aphia_id": 277830,
+      "group": "sharks_rays"
+    },
+    "Chiloscyllium plagiosum": {
+      "common": null,
+      "aphia_id": 277832,
+      "group": "sharks_rays"
+    },
+    "Chiloscyllium punctatum": {
+      "common": null,
+      "aphia_id": 277833,
+      "group": "sharks_rays"
+    },
+    "Chimaera carophila": {
+      "common": null,
+      "aphia_id": 835215,
+      "group": "sharks_rays"
+    },
+    "Chimaera lignaria": {
+      "common": null,
+      "aphia_id": 271398,
+      "group": "sharks_rays"
+    },
+    "Chimaera monstrosa": {
+      "common": "rabbit fish",
+      "aphia_id": 105824,
+      "group": "sharks_rays"
+    },
+    "Chimaera willwatchi": {
+      "common": null,
+      "aphia_id": 1042811,
+      "group": "sharks_rays"
+    },
+    "Cystophora cristata": {
+      "common": "hooded seal",
+      "aphia_id": 137078,
+      "group": "mammals"
+    },
+    "Dalatias licha": {
+      "common": "Darkie Charlie",
+      "aphia_id": 105910,
+      "group": "sharks_rays"
+    },
+    "Dasyatis hypostigma": {
+      "common": null,
+      "aphia_id": 271436,
+      "group": "sharks_rays"
+    },
+    "Dasyatis marmorata": {
+      "common": null,
+      "aphia_id": 271445,
+      "group": "sharks_rays"
+    },
+    "Dasyatis pastinaca": {
+      "common": "common stingray",
+      "aphia_id": 105851,
+      "group": "sharks_rays"
+    },
+    "Deania calceus": {
+      "common": null,
+      "aphia_id": 298167,
+      "group": "sharks_rays"
+    },
+    "Delphinapterus leucas": {
+      "common": "beluga",
+      "aphia_id": 137115,
+      "group": "mammals"
+    },
+    "Delphinus delphis": {
+      "common": "common dolphin",
+      "aphia_id": 137094,
+      "group": "mammals"
+    },
+    "Delphinus delphis delphis": {
+      "common": null,
+      "aphia_id": 383558,
+      "group": "mammals"
+    },
+    "Delphinus delphis ponticus": {
+      "common": null,
+      "aphia_id": 368870,
+      "group": "mammals"
+    },
+    "Delphinus delphis tropicalis": {
+      "common": null,
+      "aphia_id": null,
+      "group": "mammals"
+    },
+    "Dentiraja flindersi": {
+      "common": null,
+      "aphia_id": 398286,
+      "group": "sharks_rays"
+    },
+    "Dentiraja polyommata": {
+      "common": null,
+      "aphia_id": 1017854,
+      "group": "sharks_rays"
+    },
+    "Diplobatis picta": {
+      "common": null,
+      "aphia_id": 399668,
+      "group": "sharks_rays"
+    },
+    "Dipturus batis": {
+      "common": "blue skate",
+      "aphia_id": 105869,
+      "group": "sharks_rays"
+    },
+    "Dipturus chilensis": {
+      "common": null,
+      "aphia_id": 271542,
+      "group": "sharks_rays"
+    },
+    "Dipturus chinensis": {
+      "common": null,
+      "aphia_id": 1419311,
+      "group": "sharks_rays"
+    },
+    "Dipturus innominatus": {
+      "common": null,
+      "aphia_id": 271549,
+      "group": "sharks_rays"
+    },
+    "Dipturus intermedius": {
+      "common": null,
+      "aphia_id": 711846,
+      "group": "sharks_rays"
+    },
+    "Dipturus kwangtungensis": {
+      "common": null,
+      "aphia_id": 271551,
+      "group": "sharks_rays"
+    },
+    "Dipturus nidarosiensis": {
+      "common": "black skate",
+      "aphia_id": 105871,
+      "group": "sharks_rays"
+    },
+    "Dipturus oxyrinchus": {
+      "common": "longnosed skate",
+      "aphia_id": 105872,
+      "group": "sharks_rays"
+    },
+    "Dipturus trachydermus": {
+      "common": null,
+      "aphia_id": 271562,
+      "group": "sharks_rays"
+    },
+    "Discopyge tschudii": {
+      "common": null,
+      "aphia_id": 280568,
+      "group": "sharks_rays"
+    },
+    "Dugong dugon": {
+      "common": null,
+      "aphia_id": 220227,
+      "group": "mammals"
+    },
+    "Echinorhinus brucus": {
+      "common": "bramble shark",
+      "aphia_id": 105922,
+      "group": "sharks_rays"
+    },
+    "Eridacnis radcliffei": {
+      "common": null,
+      "aphia_id": 220034,
+      "group": "sharks_rays"
+    },
+    "Eschrichtius robustus": {
+      "common": "California gray whale",
+      "aphia_id": 137112,
+      "group": "mammals"
+    },
+    "Etmopterus granulosus": {
+      "common": "southern lanternshark",
+      "aphia_id": 215607,
+      "group": "sharks_rays"
+    },
+    "Etmopterus pusillus": {
+      "common": "Slender lanternshark",
+      "aphia_id": 105912,
+      "group": "sharks_rays"
+    },
+    "Etmopterus spinax": {
+      "common": "velvet belly",
+      "aphia_id": 105913,
+      "group": "sharks_rays"
+    },
+    "Etmopterus viator": {
+      "common": null,
+      "aphia_id": 712382,
+      "group": "sharks_rays"
+    },
+    "Eubalaena australis": {
+      "common": null,
+      "aphia_id": 220222,
+      "group": "mammals"
+    },
+    "Eubalaena glacialis": {
+      "common": "Biscayan right whale",
+      "aphia_id": 159023,
+      "group": "mammals"
+    },
+    "Eubalaena japonica": {
+      "common": null,
+      "aphia_id": 254974,
+      "group": "mammals"
+    },
+    "Eusphyra blochii": {
+      "common": null,
+      "aphia_id": 280757,
+      "group": "sharks_rays"
+    },
+    "Feresa attenuata": {
+      "common": "blackfish",
+      "aphia_id": 137095,
+      "group": "mammals"
+    },
+    "Fluvitrygon kittipongi": {
+      "common": null,
+      "aphia_id": 1525297,
+      "group": "sharks_rays"
+    },
+    "Fluvitrygon oxyrhynchus": {
+      "common": null,
+      "aphia_id": 1423356,
+      "group": "sharks_rays"
+    },
+    "Fluvitrygon signifer": {
+      "common": null,
+      "aphia_id": 1524177,
+      "group": "sharks_rays"
+    },
+    "Galeocerdo cuvier": {
+      "common": "tiger shark",
+      "aphia_id": 105799,
+      "group": "sharks_rays"
+    },
+    "Galeorhinus galeus": {
+      "common": "sweet william",
+      "aphia_id": 105820,
+      "group": "sharks_rays"
+    },
+    "Galeus atlanticus": {
+      "common": "Atlantic sawtail catshark",
+      "aphia_id": 105811,
+      "group": "sharks_rays"
+    },
+    "Galeus melastomus": {
+      "common": "blackmouth catshark",
+      "aphia_id": 105812,
+      "group": "sharks_rays"
+    },
+    "Galeus mincaronei": {
+      "common": null,
+      "aphia_id": 271361,
+      "group": "sharks_rays"
+    },
+    "Galeus piperatus": {
+      "common": null,
+      "aphia_id": 271363,
+      "group": "sharks_rays"
+    },
+    "Galeus sauteri": {
+      "common": null,
+      "aphia_id": 271365,
+      "group": "sharks_rays"
+    },
+    "Ginglymostoma cirratum": {
+      "common": "nurse shark",
+      "aphia_id": 105846,
+      "group": "sharks_rays"
+    },
+    "Ginglymostoma unami": {
+      "common": null,
+      "aphia_id": 1006832,
+      "group": "sharks_rays"
+    },
+    "Glaucostegus cemiculus": {
+      "common": null,
+      "aphia_id": 1016062,
+      "group": "sharks_rays"
+    },
+    "Glaucostegus granulatus": {
+      "common": null,
+      "aphia_id": 280873,
+      "group": "sharks_rays"
+    },
+    "Glaucostegus halavi": {
+      "common": null,
+      "aphia_id": 280874,
+      "group": "sharks_rays"
+    },
+    "Glaucostegus obtusus": {
+      "common": null,
+      "aphia_id": 1022265,
+      "group": "sharks_rays"
+    },
+    "Glaucostegus typus": {
+      "common": null,
+      "aphia_id": 280875,
+      "group": "sharks_rays"
+    },
+    "Globicephala macrorhynchus": {
+      "common": "blackfish",
+      "aphia_id": 137096,
+      "group": "mammals"
+    },
+    "Globicephala melas": {
+      "common": "American black-fish",
+      "aphia_id": 137097,
+      "group": "mammals"
+    },
+    "Globicephala melas edwardii": {
+      "common": null,
+      "aphia_id": 380421,
+      "group": "mammals"
+    },
+    "Glyphis gangeticus": {
+      "common": null,
+      "aphia_id": 277183,
+      "group": "sharks_rays"
+    },
+    "Glyphis garricki": {
+      "common": null,
+      "aphia_id": 398263,
+      "group": "sharks_rays"
+    },
+    "Glyphis glyphis": {
+      "common": null,
+      "aphia_id": 277184,
+      "group": "sharks_rays"
+    },
+    "Gogolia filewoodi": {
+      "common": null,
+      "aphia_id": 280911,
+      "group": "sharks_rays"
+    },
+    "Gollum attenuatus": {
+      "common": null,
+      "aphia_id": 280912,
+      "group": "sharks_rays"
+    },
+    "Grampus griseus": {
+      "common": "gray grampus",
+      "aphia_id": 137098,
+      "group": "mammals"
+    },
+    "Gurgesiella furvescens": {
+      "common": null,
+      "aphia_id": 280951,
+      "group": "sharks_rays"
+    },
+    "Gymnura altavela": {
+      "common": "spiny butterfly ray",
+      "aphia_id": 105856,
+      "group": "sharks_rays"
+    },
+    "Gymnura crebripunctata": {
+      "common": null,
+      "aphia_id": 271476,
+      "group": "sharks_rays"
+    },
+    "Gymnura marmorata": {
+      "common": null,
+      "aphia_id": 271479,
+      "group": "sharks_rays"
+    },
+    "Gymnura micrura": {
+      "common": "smooth butterfly ray",
+      "aphia_id": 158529,
+      "group": "sharks_rays"
+    },
+    "Gymnura natalensis": {
+      "common": null,
+      "aphia_id": 215610,
+      "group": "sharks_rays"
+    },
+    "Gymnura tentaculata": {
+      "common": null,
+      "aphia_id": 298791,
+      "group": "sharks_rays"
+    },
+    "Gymnura zonura": {
+      "common": null,
+      "aphia_id": 298793,
+      "group": "sharks_rays"
+    },
+    "Halaelurus boesemani": {
+      "common": "speckled catshark",
+      "aphia_id": 217638,
+      "group": "sharks_rays"
+    },
+    "Halaelurus maculosus": {
+      "common": null,
+      "aphia_id": 398253,
+      "group": "sharks_rays"
+    },
+    "Halaelurus quagga": {
+      "common": "Quagga catshark",
+      "aphia_id": 217640,
+      "group": "sharks_rays"
+    },
+    "Halichoerus grypus": {
+      "common": "gray seal",
+      "aphia_id": 137080,
+      "group": "mammals"
+    },
+    "Harriotta avia": {
+      "common": null,
+      "aphia_id": 1804815,
+      "group": "sharks_rays"
+    },
+    "Hemigaleus microstoma": {
+      "common": null,
+      "aphia_id": 281024,
+      "group": "sharks_rays"
+    },
+    "Hemipristis elongata": {
+      "common": null,
+      "aphia_id": 277427,
+      "group": "sharks_rays"
+    },
+    "Hemiscyllium freycineti": {
+      "common": null,
+      "aphia_id": 281035,
+      "group": "sharks_rays"
+    },
+    "Hemiscyllium galei": {
+      "common": null,
+      "aphia_id": 398233,
+      "group": "sharks_rays"
+    },
+    "Hemiscyllium hallstromi": {
+      "common": null,
+      "aphia_id": 281036,
+      "group": "sharks_rays"
+    },
+    "Hemiscyllium halmahera": {
+      "common": null,
+      "aphia_id": 739293,
+      "group": "sharks_rays"
+    },
+    "Hemiscyllium henryi": {
+      "common": null,
+      "aphia_id": 398234,
+      "group": "sharks_rays"
+    },
+    "Hemiscyllium michaeli": {
+      "common": null,
+      "aphia_id": 474888,
+      "group": "sharks_rays"
+    },
+    "Hemiscyllium ocellatum": {
+      "common": null,
+      "aphia_id": 281037,
+      "group": "sharks_rays"
+    },
+    "Hemiscyllium strahani": {
+      "common": null,
+      "aphia_id": 281038,
+      "group": "sharks_rays"
+    },
+    "Hemitriakis indroyonoi": {
+      "common": null,
+      "aphia_id": 712377,
+      "group": "sharks_rays"
+    },
+    "Hemitrygon akajei": {
+      "common": null,
+      "aphia_id": 1042845,
+      "group": "sharks_rays"
+    },
+    "Hemitrygon fluviorum": {
+      "common": null,
+      "aphia_id": 1042847,
+      "group": "sharks_rays"
+    },
+    "Heterodontus galeatus": {
+      "common": null,
+      "aphia_id": 276695,
+      "group": "sharks_rays"
+    },
+    "Heterodontus omanensis": {
+      "common": null,
+      "aphia_id": 276698,
+      "group": "sharks_rays"
+    },
+    "Heterodontus portusjacksoni": {
+      "common": null,
+      "aphia_id": 276699,
+      "group": "sharks_rays"
+    },
+    "Heterodontus quoyi": {
+      "common": null,
+      "aphia_id": 276700,
+      "group": "sharks_rays"
+    },
+    "Hexanchus griseus": {
+      "common": "bluntnose sixgill shark",
+      "aphia_id": 105833,
+      "group": "sharks_rays"
+    },
+    "Himantura australis": {
+      "common": null,
+      "aphia_id": 1006795,
+      "group": "sharks_rays"
+    },
+    "Himantura leoparda": {
+      "common": null,
+      "aphia_id": 398328,
+      "group": "sharks_rays"
+    },
+    "Himantura uarnak": {
+      "common": "honeycomb stingray",
+      "aphia_id": 105854,
+      "group": "sharks_rays"
+    },
+    "Himantura undulata": {
+      "common": null,
+      "aphia_id": 217413,
+      "group": "sharks_rays"
+    },
+    "Holohalaelurus grennian": {
+      "common": null,
+      "aphia_id": 390078,
+      "group": "sharks_rays"
+    },
+    "Hydrolagus alphus": {
+      "common": null,
+      "aphia_id": 271403,
+      "group": "sharks_rays"
+    },
+    "Hydrolagus bemisi": {
+      "common": null,
+      "aphia_id": 271405,
+      "group": "sharks_rays"
+    },
+    "Hydrolagus homonycteris": {
+      "common": null,
+      "aphia_id": 398339,
+      "group": "sharks_rays"
+    },
+    "Hydrolagus mccoskeri": {
+      "common": null,
+      "aphia_id": 271413,
+      "group": "sharks_rays"
+    },
+    "Hydrolagus mitsukurii": {
+      "common": null,
+      "aphia_id": 271414,
+      "group": "sharks_rays"
+    },
+    "Hydrolagus novaezealandiae": {
+      "common": null,
+      "aphia_id": 271415,
+      "group": "sharks_rays"
+    },
+    "Hydrurga leptonyx": {
+      "common": null,
+      "aphia_id": 231417,
+      "group": "mammals"
+    },
+    "Hypanus americanus": {
+      "common": null,
+      "aphia_id": 1042856,
+      "group": "sharks_rays"
+    },
+    "Hypanus berthalutzae": {
+      "common": null,
+      "aphia_id": 1493649,
+      "group": "sharks_rays"
+    },
+    "Hypanus dipterurus": {
+      "common": null,
+      "aphia_id": 1042857,
+      "group": "sharks_rays"
+    },
+    "Hypanus geijskesi": {
+      "common": null,
+      "aphia_id": null,
+      "group": "sharks_rays"
+    },
+    "Hypanus guttatus": {
+      "common": null,
+      "aphia_id": 1042858,
+      "group": "sharks_rays"
+    },
+    "Hypanus longus": {
+      "common": null,
+      "aphia_id": 1042860,
+      "group": "sharks_rays"
+    },
+    "Hypanus marianae": {
+      "common": null,
+      "aphia_id": 1042862,
+      "group": "sharks_rays"
+    },
+    "Hyperoodon ampullatus": {
+      "common": null,
+      "aphia_id": 343899,
+      "group": "mammals"
+    },
+    "Hyperoodon planifrons": {
+      "common": null,
+      "aphia_id": 343900,
+      "group": "mammals"
+    },
+    "Iago omanensis": {
+      "common": "bigeye houndshark",
+      "aphia_id": 220021,
+      "group": "sharks_rays"
+    },
+    "Indopacetus pacificus": {
+      "common": null,
+      "aphia_id": 231418,
+      "group": "mammals"
+    },
+    "Inia geoffrensis": {
+      "common": null,
+      "aphia_id": 254960,
+      "group": "mammals"
+    },
+    "Isistius brasiliensis": {
+      "common": "Cookie cutter shark",
+      "aphia_id": 215612,
+      "group": "sharks_rays"
+    },
+    "Isogomphodon oxyrhynchus": {
+      "common": null,
+      "aphia_id": 298437,
+      "group": "sharks_rays"
+    },
+    "Isurus oxyrinchus": {
+      "common": "Atlantic mako shark",
+      "aphia_id": 105839,
+      "group": "sharks_rays"
+    },
+    "Kogia": {
+      "common": null,
+      "aphia_id": 159024,
+      "group": "mammals"
+    },
+    "Kogia breviceps": {
+      "common": "lesser cachalot",
+      "aphia_id": 137113,
+      "group": "mammals"
+    },
+    "Kogia sima": {
+      "common": "cachalote anão",
+      "aphia_id": 159025,
+      "group": "mammals"
+    },
+    "Lagenodelphis hosei": {
+      "common": "Bornean dolphin",
+      "aphia_id": 137099,
+      "group": "mammals"
+    },
+    "Lagenorhynchus albirostris": {
+      "common": "white-beaked bottlenose",
+      "aphia_id": 137101,
+      "group": "mammals"
+    },
+    "Lamna nasus": {
+      "common": "American porbeagle",
+      "aphia_id": 105841,
+      "group": "sharks_rays"
+    },
+    "Leptonychotes weddellii": {
+      "common": "Weddell seal",
+      "aphia_id": 195932,
+      "group": "mammals"
+    },
+    "Leucopleurus acutus": {
+      "common": null,
+      "aphia_id": 1571853,
+      "group": "mammals"
+    },
+    "Leucoraja circularis": {
+      "common": "sandy ray",
+      "aphia_id": 105873,
+      "group": "sharks_rays"
+    },
+    "Leucoraja elaineae": {
+      "common": null,
+      "aphia_id": 1523884,
+      "group": "sharks_rays"
+    },
+    "Leucoraja fullonica": {
+      "common": "shagreen ray",
+      "aphia_id": 105874,
+      "group": "sharks_rays"
+    },
+    "Leucoraja melitensis": {
+      "common": "Maltese ray",
+      "aphia_id": 105875,
+      "group": "sharks_rays"
+    },
+    "Leucoraja naevus": {
+      "common": "cuckoo ray",
+      "aphia_id": 105876,
+      "group": "sharks_rays"
+    },
+    "Lissodelphis peronii": {
+      "common": null,
+      "aphia_id": 231414,
+      "group": "mammals"
+    },
+    "Lobodon carcinophaga": {
+      "common": null,
+      "aphia_id": 344008,
+      "group": "mammals"
+    },
+    "Lontra felina": {
+      "common": null,
+      "aphia_id": 477316,
+      "group": "mammals"
+    },
+    "Lontra longicaudis": {
+      "common": null,
+      "aphia_id": 1425031,
+      "group": "mammals"
+    },
+    "Maculabatis arabica": {
+      "common": null,
+      "aphia_id": 1042747,
+      "group": "sharks_rays"
+    },
+    "Maculabatis bineeshi": {
+      "common": null,
+      "aphia_id": 1042748,
+      "group": "sharks_rays"
+    },
+    "Maculabatis gerrardi": {
+      "common": null,
+      "aphia_id": 1042867,
+      "group": "sharks_rays"
+    },
+    "Maculabatis randalli": {
+      "common": null,
+      "aphia_id": 1468727,
+      "group": "sharks_rays"
+    },
+    "Megachasma pelagios": {
+      "common": null,
+      "aphia_id": 281542,
+      "group": "sharks_rays"
+    },
+    "Megaptera novaeangliae": {
+      "common": "bunch whale",
+      "aphia_id": 137092,
+      "group": "mammals"
+    },
+    "Megaptera novaeangliae australis": {
+      "common": null,
+      "aphia_id": 853378,
+      "group": "mammals"
+    },
+    "Megaptera novaeangliae kuzira": {
+      "common": null,
+      "aphia_id": 853267,
+      "group": "mammals"
+    },
+    "Megatrygon microps": {
+      "common": null,
+      "aphia_id": 1042870,
+      "group": "sharks_rays"
+    },
+    "Mesoplodon bidens": {
+      "common": "North Atlantic beaked whale",
+      "aphia_id": 137121,
+      "group": "mammals"
+    },
+    "Mesoplodon bowdoini": {
+      "common": null,
+      "aphia_id": 231430,
+      "group": "mammals"
+    },
+    "Mesoplodon densirostris": {
+      "common": "Blainville's beaked whale",
+      "aphia_id": 137122,
+      "group": "mammals"
+    },
+    "Mesoplodon europaeus": {
+      "common": "European beaked whale",
+      "aphia_id": 137123,
+      "group": "mammals"
+    },
+    "Mesoplodon ginkgodens": {
+      "common": null,
+      "aphia_id": 231407,
+      "group": "mammals"
+    },
+    "Mesoplodon grayi": {
+      "common": "Gray's beaked whale",
+      "aphia_id": 137124,
+      "group": "mammals"
+    },
+    "Mesoplodon hectori": {
+      "common": "Hector's beaked whale",
+      "aphia_id": 137125,
+      "group": "mammals"
+    },
+    "Mesoplodon hotaula": {
+      "common": null,
+      "aphia_id": 384422,
+      "group": "mammals"
+    },
+    "Mesoplodon layardii": {
+      "common": null,
+      "aphia_id": 231429,
+      "group": "mammals"
+    },
+    "Mesoplodon mirus": {
+      "common": "True's beaked whale",
+      "aphia_id": 137126,
+      "group": "mammals"
+    },
+    "Mesoplodon peruvianus": {
+      "common": null,
+      "aphia_id": 231409,
+      "group": "mammals"
+    },
+    "Mirounga angustirostris": {
+      "common": null,
+      "aphia_id": 255018,
+      "group": "mammals"
+    },
+    "Mirounga leonina": {
+      "common": null,
+      "aphia_id": 231413,
+      "group": "mammals"
+    },
+    "Mobula alfredi": {
+      "common": null,
+      "aphia_id": 1042871,
+      "group": "sharks_rays"
+    },
+    "Mobula birostris": {
+      "common": null,
+      "aphia_id": 1026118,
+      "group": "sharks_rays"
+    },
+    "Mobula eregoodoo": {
+      "common": null,
+      "aphia_id": 217434,
+      "group": "sharks_rays"
+    },
+    "Mobula hypostoma": {
+      "common": "devil ray",
+      "aphia_id": 158530,
+      "group": "sharks_rays"
+    },
+    "Mobula kuhlii": {
+      "common": null,
+      "aphia_id": 217436,
+      "group": "sharks_rays"
+    },
+    "Mobula mobular": {
+      "common": "devil ray",
+      "aphia_id": 105858,
+      "group": "sharks_rays"
+    },
+    "Mobula munkiana": {
+      "common": null,
+      "aphia_id": 271482,
+      "group": "sharks_rays"
+    },
+    "Mobula tarapacana": {
+      "common": "sicklefin devil ray",
+      "aphia_id": 105859,
+      "group": "sharks_rays"
+    },
+    "Mobula thurstoni": {
+      "common": "smoothtail mobula",
+      "aphia_id": 217430,
+      "group": "sharks_rays"
+    },
+    "Monachus monachus": {
+      "common": "Mediterranean monk seal",
+      "aphia_id": 137081,
+      "group": "mammals"
+    },
+    "Mustelus albipinnis": {
+      "common": null,
+      "aphia_id": 398259,
+      "group": "sharks_rays"
+    },
+    "Mustelus antarcticus": {
+      "common": null,
+      "aphia_id": 271380,
+      "group": "sharks_rays"
+    },
+    "Mustelus asterias": {
+      "common": "starry smooth hound",
+      "aphia_id": 105821,
+      "group": "sharks_rays"
+    },
+    "Mustelus californicus": {
+      "common": null,
+      "aphia_id": 271381,
+      "group": "sharks_rays"
+    },
+    "Mustelus dorsalis": {
+      "common": null,
+      "aphia_id": 271382,
+      "group": "sharks_rays"
+    },
+    "Mustelus fasciatus": {
+      "common": null,
+      "aphia_id": 271383,
+      "group": "sharks_rays"
+    },
+    "Mustelus henlei": {
+      "common": null,
+      "aphia_id": 271386,
+      "group": "sharks_rays"
+    },
+    "Mustelus higmani": {
+      "common": null,
+      "aphia_id": 271387,
+      "group": "sharks_rays"
+    },
+    "Mustelus lenticulatus": {
+      "common": null,
+      "aphia_id": 271388,
+      "group": "sharks_rays"
+    },
+    "Mustelus lunulatus": {
+      "common": null,
+      "aphia_id": 271389,
+      "group": "sharks_rays"
+    },
+    "Mustelus mento": {
+      "common": null,
+      "aphia_id": 271390,
+      "group": "sharks_rays"
+    },
+    "Mustelus minicanis": {
+      "common": null,
+      "aphia_id": 271391,
+      "group": "sharks_rays"
+    },
+    "Mustelus mustelus": {
+      "common": "smooth hound",
+      "aphia_id": 105822,
+      "group": "sharks_rays"
+    },
+    "Mustelus punctulatus": {
+      "common": "blackspotted smoothhound",
+      "aphia_id": 105823,
+      "group": "sharks_rays"
+    },
+    "Mustelus schmitti": {
+      "common": null,
+      "aphia_id": 271393,
+      "group": "sharks_rays"
+    },
+    "Mustelus whitneyi": {
+      "common": null,
+      "aphia_id": 271395,
+      "group": "sharks_rays"
+    },
+    "Myliobatis aquila": {
+      "common": "common eagle ray",
+      "aphia_id": 105860,
+      "group": "sharks_rays"
+    },
+    "Myliobatis californica": {
+      "common": null,
+      "aphia_id": 271485,
+      "group": "sharks_rays"
+    },
+    "Myliobatis chilensis": {
+      "common": null,
+      "aphia_id": 271486,
+      "group": "sharks_rays"
+    },
+    "Myliobatis freminvillei": {
+      "common": null,
+      "aphia_id": 399783,
+      "group": "sharks_rays"
+    },
+    "Myliobatis goodei": {
+      "common": null,
+      "aphia_id": 271487,
+      "group": "sharks_rays"
+    },
+    "Myliobatis longirostris": {
+      "common": null,
+      "aphia_id": 271489,
+      "group": "sharks_rays"
+    },
+    "Myliobatis peruvianus": {
+      "common": null,
+      "aphia_id": 1841067,
+      "group": "sharks_rays"
+    },
+    "Myliobatis ridens": {
+      "common": null,
+      "aphia_id": 835027,
+      "group": "sharks_rays"
+    },
+    "Myliobatis tenuicaudatus": {
+      "common": null,
+      "aphia_id": 271491,
+      "group": "sharks_rays"
+    },
+    "Narcine baliensis": {
+      "common": null,
+      "aphia_id": 1385174,
+      "group": "sharks_rays"
+    },
+    "Narcine bancroftii": {
+      "common": null,
+      "aphia_id": 275386,
+      "group": "sharks_rays"
+    },
+    "Narcine brasiliensis": {
+      "common": "lesser electric ray",
+      "aphia_id": 157866,
+      "group": "sharks_rays"
+    },
+    "Narcine entemedor": {
+      "common": null,
+      "aphia_id": 275389,
+      "group": "sharks_rays"
+    },
+    "Narcine leoparda": {
+      "common": null,
+      "aphia_id": 275393,
+      "group": "sharks_rays"
+    },
+    "Narcine timlei": {
+      "common": null,
+      "aphia_id": 275399,
+      "group": "sharks_rays"
+    },
+    "Narcine vermiculata": {
+      "common": null,
+      "aphia_id": 1486845,
+      "group": "sharks_rays"
+    },
+    "Narke japonica": {
+      "common": null,
+      "aphia_id": 278822,
+      "group": "sharks_rays"
+    },
+    "Nasolamia velox": {
+      "common": null,
+      "aphia_id": 281637,
+      "group": "sharks_rays"
+    },
+    "Nebrius ferrugineus": {
+      "common": "giant sleepy shark",
+      "aphia_id": 220030,
+      "group": "sharks_rays"
+    },
+    "Negaprion acutidens": {
+      "common": "sicklefin lemon shark",
+      "aphia_id": 217356,
+      "group": "sharks_rays"
+    },
+    "Negaprion brevirostris": {
+      "common": "lemon shark",
+      "aphia_id": 105800,
+      "group": "sharks_rays"
+    },
+    "Neomonachus schauinslandi": {
+      "common": null,
+      "aphia_id": 1663107,
+      "group": "mammals"
+    },
+    "Neophoca cinerea": {
+      "common": null,
+      "aphia_id": 255001,
+      "group": "mammals"
+    },
+    "Neophocaena phocaenoides": {
+      "common": null,
+      "aphia_id": 254985,
+      "group": "mammals"
+    },
+    "Neoraja iberica": {
+      "common": null,
+      "aphia_id": 398306,
+      "group": "sharks_rays"
+    },
+    "Neotrygon australiae": {
+      "common": null,
+      "aphia_id": 1382142,
+      "group": "sharks_rays"
+    },
+    "Neotrygon caeruleopunctata": {
+      "common": null,
+      "aphia_id": 1382143,
+      "group": "sharks_rays"
+    },
+    "Neotrygon kuhlii": {
+      "common": null,
+      "aphia_id": 398330,
+      "group": "sharks_rays"
+    },
+    "Neotrygon trigonoides": {
+      "common": null,
+      "aphia_id": 1338682,
+      "group": "sharks_rays"
+    },
+    "Notorynchus cepedianus": {
+      "common": "broadnose sevengill shark",
+      "aphia_id": 217628,
+      "group": "sharks_rays"
+    },
+    "Odontaspis ferox": {
+      "common": "bumpytail ragged-tooth shark",
+      "aphia_id": 105844,
+      "group": "sharks_rays"
+    },
+    "Okamejei acutispina": {
+      "common": null,
+      "aphia_id": 279178,
+      "group": "sharks_rays"
+    },
+    "Okamejei meerdervoortii": {
+      "common": null,
+      "aphia_id": 279185,
+      "group": "sharks_rays"
+    },
+    "Ommatophoca rossii": {
+      "common": null,
+      "aphia_id": 231412,
+      "group": "mammals"
+    },
+    "Orbiraja powelli": {
+      "common": null,
+      "aphia_id": 1042877,
+      "group": "sharks_rays"
+    },
+    "Orcaella brevirostris": {
+      "common": "dolphin of the Irawadi",
+      "aphia_id": 148732,
+      "group": "mammals"
+    },
+    "Orcaella heinsohni": {
+      "common": null,
+      "aphia_id": 343990,
+      "group": "mammals"
+    },
+    "Orcinus orca": {
+      "common": "grampus",
+      "aphia_id": 137102,
+      "group": "mammals"
+    },
+    "Orectolobus hutchinsi": {
+      "common": null,
+      "aphia_id": 281929,
+      "group": "sharks_rays"
+    },
+    "Orectolobus leptolineatus": {
+      "common": null,
+      "aphia_id": 712374,
+      "group": "sharks_rays"
+    },
+    "Orectolobus maculatus": {
+      "common": null,
+      "aphia_id": 281931,
+      "group": "sharks_rays"
+    },
+    "Orectolobus ornatus": {
+      "common": null,
+      "aphia_id": 281932,
+      "group": "sharks_rays"
+    },
+    "Orectolobus reticulatus": {
+      "common": null,
+      "aphia_id": 398231,
+      "group": "sharks_rays"
+    },
+    "Otaria byronia": {
+      "common": null,
+      "aphia_id": 344630,
+      "group": "mammals"
+    },
+    "Oxynotus centrina": {
+      "common": "angular rough-shark",
+      "aphia_id": 105914,
+      "group": "sharks_rays"
+    },
+    "Oxynotus paradoxus": {
+      "common": "sailfin rough-shark",
+      "aphia_id": 105915,
+      "group": "sharks_rays"
+    },
+    "Pagophilus groenlandicus": {
+      "common": "harp seal",
+      "aphia_id": 159019,
+      "group": "mammals"
+    },
+    "Paragaleus longicaudatus": {
+      "common": null,
+      "aphia_id": 1577342,
+      "group": "sharks_rays"
+    },
+    "Paragaleus pectoralis": {
+      "common": "Atlantic weasel shark",
+      "aphia_id": 105803,
+      "group": "sharks_rays"
+    },
+    "Parascyllium ferrugineum": {
+      "common": null,
+      "aphia_id": 282109,
+      "group": "sharks_rays"
+    },
+    "Pastinachus ater": {
+      "common": null,
+      "aphia_id": 1019891,
+      "group": "sharks_rays"
+    },
+    "Pastinachus sephen": {
+      "common": null,
+      "aphia_id": 217419,
+      "group": "sharks_rays"
+    },
+    "Pateobatis bleekeri": {
+      "common": null,
+      "aphia_id": 1043413,
+      "group": "sharks_rays"
+    },
+    "Pateobatis fai": {
+      "common": null,
+      "aphia_id": 1043416,
+      "group": "sharks_rays"
+    },
+    "Pateobatis jenkinsii": {
+      "common": null,
+      "aphia_id": 1043418,
+      "group": "sharks_rays"
+    },
+    "Peponocephala electra": {
+      "common": "blackfish",
+      "aphia_id": 137103,
+      "group": "mammals"
+    },
+    "Phoca vitulina": {
+      "common": "common seal",
+      "aphia_id": 137084,
+      "group": "mammals"
+    },
+    "Phoca vitulinarichardii": {
+      "common": null,
+      "aphia_id": null,
+      "group": "mammals"
+    },
+    "Phocarctos hookeri": {
+      "common": null,
+      "aphia_id": 231422,
+      "group": "mammals"
+    },
+    "Phocoena dioptrica": {
+      "common": null,
+      "aphia_id": 254971,
+      "group": "mammals"
+    },
+    "Phocoena phocoena": {
+      "common": "bay porpoise",
+      "aphia_id": 137117,
+      "group": "mammals"
+    },
+    "Phocoena phocoena relicta": {
+      "common": null,
+      "aphia_id": 368868,
+      "group": "mammals"
+    },
+    "Phocoena sinus": {
+      "common": null,
+      "aphia_id": 343897,
+      "group": "mammals"
+    },
+    "Phocoena spinipinnis": {
+      "common": null,
+      "aphia_id": 343898,
+      "group": "mammals"
+    },
+    "Physeter macrocephalus": {
+      "common": "chocolate whale",
+      "aphia_id": 137119,
+      "group": "mammals"
+    },
+    "Planonasus indicus": {
+      "common": null,
+      "aphia_id": 1385432,
+      "group": "sharks_rays"
+    },
+    "Platanista gangetica": {
+      "common": null,
+      "aphia_id": 254967,
+      "group": "mammals"
+    },
+    "Platyrhina tangi": {
+      "common": null,
+      "aphia_id": 712387,
+      "group": "sharks_rays"
+    },
+    "Plesiotrygon iwamae": {
+      "common": null,
+      "aphia_id": 1011629,
+      "group": "sharks_rays"
+    },
+    "Pontoporia blainvillei": {
+      "common": null,
+      "aphia_id": 254964,
+      "group": "mammals"
+    },
+    "Potamotrygon boesemani": {
+      "common": null,
+      "aphia_id": 835228,
+      "group": "sharks_rays"
+    },
+    "Potamotrygon brachyura": {
+      "common": null,
+      "aphia_id": 1014676,
+      "group": "sharks_rays"
+    },
+    "Potamotrygon leopoldi": {
+      "common": null,
+      "aphia_id": 1011768,
+      "group": "sharks_rays"
+    },
+    "Potamotrygon marquesi": {
+      "common": null,
+      "aphia_id": 1494024,
+      "group": "sharks_rays"
+    },
+    "Potamotrygon motoro": {
+      "common": null,
+      "aphia_id": 882142,
+      "group": "sharks_rays"
+    },
+    "Potamotrygon orbignyi": {
+      "common": null,
+      "aphia_id": 882205,
+      "group": "sharks_rays"
+    },
+    "Potamotrygon scobina": {
+      "common": null,
+      "aphia_id": 1017360,
+      "group": "sharks_rays"
+    },
+    "Prionace glauca": {
+      "common": "blue shark",
+      "aphia_id": 105801,
+      "group": "sharks_rays"
+    },
+    "Pristis clavata": {
+      "common": null,
+      "aphia_id": 271422,
+      "group": "sharks_rays"
+    },
+    "Pristis pristis": {
+      "common": "common sawfish",
+      "aphia_id": 105849,
+      "group": "sharks_rays"
+    },
+    "Pristis zijsron": {
+      "common": "longcomb sawfish",
+      "aphia_id": 217375,
+      "group": "sharks_rays"
+    },
+    "Psammobatis normani": {
+      "common": null,
+      "aphia_id": 282390,
+      "group": "sharks_rays"
+    },
+    "Psammobatis rudis": {
+      "common": null,
+      "aphia_id": 282392,
+      "group": "sharks_rays"
+    },
+    "Psammobatis rutrum": {
+      "common": null,
+      "aphia_id": 282393,
+      "group": "sharks_rays"
+    },
+    "Pseudobatos buthi": {
+      "common": null,
+      "aphia_id": 1374498,
+      "group": "sharks_rays"
+    },
+    "Pseudobatos glaucostigmus": {
+      "common": null,
+      "aphia_id": 1577351,
+      "group": "sharks_rays"
+    },
+    "Pseudobatos horkelii": {
+      "common": null,
+      "aphia_id": 1043490,
+      "group": "sharks_rays"
+    },
+    "Pseudobatos leucorhynchus": {
+      "common": null,
+      "aphia_id": 1043484,
+      "group": "sharks_rays"
+    },
+    "Pseudobatos percellens": {
+      "common": null,
+      "aphia_id": 1043607,
+      "group": "sharks_rays"
+    },
+    "Pseudobatos planiceps": {
+      "common": null,
+      "aphia_id": 1043480,
+      "group": "sharks_rays"
+    },
+    "Pseudobatos prahli": {
+      "common": null,
+      "aphia_id": 1043465,
+      "group": "sharks_rays"
+    },
+    "Pseudobatos productus": {
+      "common": null,
+      "aphia_id": 1043469,
+      "group": "sharks_rays"
+    },
+    "Pseudoginglymostoma brevicaudatum": {
+      "common": "nurse shark",
+      "aphia_id": 220031,
+      "group": "sharks_rays"
+    },
+    "Pseudorca crassidens": {
+      "common": "blackfish",
+      "aphia_id": 137104,
+      "group": "mammals"
+    },
+    "Pteronura brasiliensis": {
+      "common": null,
+      "aphia_id": 1494883,
+      "group": "mammals"
+    },
+    "Pusa caspica": {
+      "common": null,
+      "aphia_id": 255022,
+      "group": "mammals"
+    },
+    "Pusa hispida botnica": {
+      "common": null,
+      "aphia_id": 255029,
+      "group": "mammals"
+    },
+    "Pusa hispida ladogensis": {
+      "common": null,
+      "aphia_id": null,
+      "group": "mammals"
+    },
+    "Pusa saimensis": {
+      "common": null,
+      "aphia_id": null,
+      "group": "mammals"
+    },
+    "Raja asterias": {
+      "common": "Mediterranean starry ray",
+      "aphia_id": 105881,
+      "group": "sharks_rays"
+    },
+    "Raja brachyura": {
+      "common": null,
+      "aphia_id": 367297,
+      "group": "sharks_rays"
+    },
+    "Raja clavata": {
+      "common": "roker",
+      "aphia_id": 105883,
+      "group": "sharks_rays"
+    },
+    "Raja herwigi": {
+      "common": null,
+      "aphia_id": 271577,
+      "group": "sharks_rays"
+    },
+    "Raja microocellata": {
+      "common": "painted ray",
+      "aphia_id": 105885,
+      "group": "sharks_rays"
+    },
+    "Raja montagui": {
+      "common": "homelyn ray",
+      "aphia_id": 105887,
+      "group": "sharks_rays"
+    },
+    "Raja ocellifera": {
+      "common": null,
+      "aphia_id": 1470546,
+      "group": "sharks_rays"
+    },
+    "Raja polystigma": {
+      "common": "speckled ray",
+      "aphia_id": 105888,
+      "group": "sharks_rays"
+    },
+    "Raja radula": {
+      "common": "rough ray",
+      "aphia_id": 105889,
+      "group": "sharks_rays"
+    },
+    "Raja undulata": {
+      "common": "undulate ray",
+      "aphia_id": 105891,
+      "group": "sharks_rays"
+    },
+    "Rhina ancylostomus": {
+      "common": null,
+      "aphia_id": 148846,
+      "group": "sharks_rays"
+    },
+    "Rhincodon typus": {
+      "common": "basking shark",
+      "aphia_id": 105847,
+      "group": "sharks_rays"
+    },
+    "Rhinobatos annandalei": {
+      "common": null,
+      "aphia_id": 271594,
+      "group": "sharks_rays"
+    },
+    "Rhinobatos austini": {
+      "common": null,
+      "aphia_id": 1042796,
+      "group": "sharks_rays"
+    },
+    "Rhinobatos hynnicephalus": {
+      "common": null,
+      "aphia_id": 271598,
+      "group": "sharks_rays"
+    },
+    "Rhinobatos jimbaranensis": {
+      "common": null,
+      "aphia_id": 390098,
+      "group": "sharks_rays"
+    },
+    "Rhinobatos lionotus": {
+      "common": null,
+      "aphia_id": 271601,
+      "group": "sharks_rays"
+    },
+    "Rhinobatos ranongensis": {
+      "common": null,
+      "aphia_id": 1494072,
+      "group": "sharks_rays"
+    },
+    "Rhinobatos rhinobatos": {
+      "common": "common guitarfish",
+      "aphia_id": 105898,
+      "group": "sharks_rays"
+    },
+    "Rhinobatos schlegelii": {
+      "common": null,
+      "aphia_id": 213640,
+      "group": "sharks_rays"
+    },
+    "Rhinoptera bonasus": {
+      "common": "cownose ray",
+      "aphia_id": 158544,
+      "group": "sharks_rays"
+    },
+    "Rhinoptera brasiliensis": {
+      "common": null,
+      "aphia_id": 271495,
+      "group": "sharks_rays"
+    },
+    "Rhinoptera javanica": {
+      "common": "flapnose ray",
+      "aphia_id": 217429,
+      "group": "sharks_rays"
+    },
+    "Rhinoptera jayakari": {
+      "common": null,
+      "aphia_id": 271496,
+      "group": "sharks_rays"
+    },
+    "Rhinoptera marginata": {
+      "common": "Lusitanian cownose ray",
+      "aphia_id": 105862,
+      "group": "sharks_rays"
+    },
+    "Rhinoptera neglecta": {
+      "common": null,
+      "aphia_id": 271497,
+      "group": "sharks_rays"
+    },
+    "Rhinoptera steindachneri": {
+      "common": null,
+      "aphia_id": 271498,
+      "group": "sharks_rays"
+    },
+    "Rhizoprionodon acutus": {
+      "common": "milk shark",
+      "aphia_id": 105802,
+      "group": "sharks_rays"
+    },
+    "Rhizoprionodon lalandii": {
+      "common": null,
+      "aphia_id": 271326,
+      "group": "sharks_rays"
+    },
+    "Rhizoprionodon longurio": {
+      "common": null,
+      "aphia_id": 271327,
+      "group": "sharks_rays"
+    },
+    "Rhizoprionodon oligolinx": {
+      "common": "grey sharpnose shark",
+      "aphia_id": 217359,
+      "group": "sharks_rays"
+    },
+    "Rhizoprionodon porosus": {
+      "common": null,
+      "aphia_id": 271328,
+      "group": "sharks_rays"
+    },
+    "Rhynchobatus australiae": {
+      "common": null,
+      "aphia_id": 278217,
+      "group": "sharks_rays"
+    },
+    "Rhynchobatus cooki": {
+      "common": null,
+      "aphia_id": 1022441,
+      "group": "sharks_rays"
+    },
+    "Rhynchobatus djiddensis": {
+      "common": "whitespotted wedgefish",
+      "aphia_id": 217378,
+      "group": "sharks_rays"
+    },
+    "Rhynchobatus laevis": {
+      "common": null,
+      "aphia_id": 278218,
+      "group": "sharks_rays"
+    },
+    "Rhynchobatus springeri": {
+      "common": null,
+      "aphia_id": 712388,
+      "group": "sharks_rays"
+    },
+    "Rioraja agassizii": {
+      "common": null,
+      "aphia_id": 282619,
+      "group": "sharks_rays"
+    },
+    "Rostroraja alba": {
+      "common": "white skate",
+      "aphia_id": 105896,
+      "group": "sharks_rays"
+    },
+    "Rostroraja equatorialis": {
+      "common": null,
+      "aphia_id": 1670924,
+      "group": "sharks_rays"
+    },
+    "Rostroraja velezi": {
+      "common": null,
+      "aphia_id": 1605277,
+      "group": "sharks_rays"
+    },
+    "Schroederichthys bivius": {
+      "common": null,
+      "aphia_id": 282684,
+      "group": "sharks_rays"
+    },
+    "Schroederichthys chilensis": {
+      "common": null,
+      "aphia_id": 282685,
+      "group": "sharks_rays"
+    },
+    "Scyliorhinus canicula": {
+      "common": "dogfish",
+      "aphia_id": 105814,
+      "group": "sharks_rays"
+    },
+    "Scyliorhinus stellaris": {
+      "common": "greater spotted dogfish",
+      "aphia_id": 105815,
+      "group": "sharks_rays"
+    },
+    "Scylliogaleus quecketti": {
+      "common": null,
+      "aphia_id": 220022,
+      "group": "sharks_rays"
+    },
+    "Scymnodon macracanthus": {
+      "common": null,
+      "aphia_id": 299100,
+      "group": "sharks_rays"
+    },
+    "Scymnodon ringens": {
+      "common": "knifetooth dogfish",
+      "aphia_id": 105918,
+      "group": "sharks_rays"
+    },
+    "Somniosus microcephalus": {
+      "common": "Greenland shark",
+      "aphia_id": 105919,
+      "group": "sharks_rays"
+    },
+    "Somniosus rostratus": {
+      "common": "little sleeper shark",
+      "aphia_id": 105920,
+      "group": "sharks_rays"
+    },
+    "Sotalia guianensis": {
+      "common": null,
+      "aphia_id": 344009,
+      "group": "mammals"
+    },
+    "Sousa chinensis": {
+      "common": null,
+      "aphia_id": 220226,
+      "group": "mammals"
+    },
+    "Sousa plumbea": {
+      "common": null,
+      "aphia_id": 383586,
+      "group": "mammals"
+    },
+    "Sousa sahulensis": {
+      "common": null,
+      "aphia_id": 816452,
+      "group": "mammals"
+    },
+    "Sousa teuszii": {
+      "common": null,
+      "aphia_id": 254970,
+      "group": "mammals"
+    },
+    "Sphyrna alleni": {
+      "common": null,
+      "aphia_id": 1845494,
+      "group": "sharks_rays"
+    },
+    "Sphyrna corona": {
+      "common": null,
+      "aphia_id": 271377,
+      "group": "sharks_rays"
+    },
+    "Sphyrna lewini": {
+      "common": "scalloped hammerhead",
+      "aphia_id": 105816,
+      "group": "sharks_rays"
+    },
+    "Sphyrna media": {
+      "common": null,
+      "aphia_id": 271379,
+      "group": "sharks_rays"
+    },
+    "Sphyrna mokarran": {
+      "common": "great hammerhead",
+      "aphia_id": 105817,
+      "group": "sharks_rays"
+    },
+    "Sphyrna tiburo": {
+      "common": "bonnethead",
+      "aphia_id": 158517,
+      "group": "sharks_rays"
+    },
+    "Sphyrna tudes": {
+      "common": "smalleye hammerhead",
+      "aphia_id": 105818,
+      "group": "sharks_rays"
+    },
+    "Sphyrna zygaena": {
+      "common": "hammerhead",
+      "aphia_id": 105819,
+      "group": "sharks_rays"
+    },
+    "Squalus acanthias": {
+      "common": "picked dogfish",
+      "aphia_id": 105923,
+      "group": "sharks_rays"
+    },
+    "Squalus blainville": {
+      "common": "Longnose spurdog",
+      "aphia_id": 105924,
+      "group": "sharks_rays"
+    },
+    "Squalus brevirostris": {
+      "common": null,
+      "aphia_id": 271658,
+      "group": "sharks_rays"
+    },
+    "Squalus griffini": {
+      "common": null,
+      "aphia_id": 299159,
+      "group": "sharks_rays"
+    },
+    "Squalus hawaiiensis": {
+      "common": null,
+      "aphia_id": 1320613,
+      "group": "sharks_rays"
+    },
+    "Squalus hemipinnis": {
+      "common": null,
+      "aphia_id": 398272,
+      "group": "sharks_rays"
+    },
+    "Squalus rancureli": {
+      "common": null,
+      "aphia_id": 271663,
+      "group": "sharks_rays"
+    },
+    "Squalus shiraii": {
+      "common": null,
+      "aphia_id": 1447975,
+      "group": "sharks_rays"
+    },
+    "Squalus suckleyi": {
+      "common": null,
+      "aphia_id": 299224,
+      "group": "sharks_rays"
+    },
+    "Squatina aculeata": {
+      "common": "sawback angelshark",
+      "aphia_id": 105926,
+      "group": "sharks_rays"
+    },
+    "Squatina africana": {
+      "common": "African angelshark",
+      "aphia_id": 217373,
+      "group": "sharks_rays"
+    },
+    "Squatina armata": {
+      "common": null,
+      "aphia_id": 271665,
+      "group": "sharks_rays"
+    },
+    "Squatina californica": {
+      "common": null,
+      "aphia_id": 271667,
+      "group": "sharks_rays"
+    },
+    "Squatina david": {
+      "common": null,
+      "aphia_id": 1043608,
+      "group": "sharks_rays"
+    },
+    "Squatina guggenheim": {
+      "common": null,
+      "aphia_id": 271669,
+      "group": "sharks_rays"
+    },
+    "Squatina occulta": {
+      "common": null,
+      "aphia_id": 271672,
+      "group": "sharks_rays"
+    },
+    "Squatina oculata": {
+      "common": "smoothback angelshark",
+      "aphia_id": 105927,
+      "group": "sharks_rays"
+    },
+    "Squatina squatina": {
+      "common": "angelshark",
+      "aphia_id": 105928,
+      "group": "sharks_rays"
+    },
+    "Stegostoma tigrinum": {
+      "common": null,
+      "aphia_id": 313100,
+      "group": "sharks_rays"
+    },
+    "Stenella attenuata": {
+      "common": "Cape dolphin",
+      "aphia_id": 137105,
+      "group": "mammals"
+    },
+    "Stenella attenuata attenuata": {
+      "common": null,
+      "aphia_id": 383572,
+      "group": "mammals"
+    },
+    "Stenella attenuata graffmani": {
+      "common": null,
+      "aphia_id": 383573,
+      "group": "mammals"
+    },
+    "Stenella clymene": {
+      "common": "Clymene dolphin",
+      "aphia_id": 137106,
+      "group": "mammals"
+    },
+    "Stenella coeruleoalba": {
+      "common": "blue dolphin",
+      "aphia_id": 137107,
+      "group": "mammals"
+    },
+    "Stenella frontalis": {
+      "common": "Atlantic spotted dolphin",
+      "aphia_id": 137108,
+      "group": "mammals"
+    },
+    "Stenella longirostris": {
+      "common": "Central American spinner",
+      "aphia_id": 137109,
+      "group": "mammals"
+    },
+    "Stenella longirostris centroamericana": {
+      "common": null,
+      "aphia_id": 383574,
+      "group": "mammals"
+    },
+    "Stenella longirostris orientalis": {
+      "common": null,
+      "aphia_id": 368867,
+      "group": "mammals"
+    },
+    "Steno bredanensis": {
+      "common": "black porpoise",
+      "aphia_id": 137110,
+      "group": "mammals"
+    },
+    "Styracura pacifica": {
+      "common": null,
+      "aphia_id": 1297576,
+      "group": "sharks_rays"
+    },
+    "Sutorectus tentaculatus": {
+      "common": null,
+      "aphia_id": 282913,
+      "group": "sharks_rays"
+    },
+    "Sympterygia acuta": {
+      "common": null,
+      "aphia_id": 282916,
+      "group": "sharks_rays"
+    },
+    "Sympterygia bonapartii": {
+      "common": null,
+      "aphia_id": 282917,
+      "group": "sharks_rays"
+    },
+    "Sympterygia brevicaudata": {
+      "common": null,
+      "aphia_id": 315723,
+      "group": "sharks_rays"
+    },
+    "Taeniura lessoni": {
+      "common": null,
+      "aphia_id": 1043629,
+      "group": "sharks_rays"
+    },
+    "Taeniura lymma": {
+      "common": "reef stingray",
+      "aphia_id": 217422,
+      "group": "sharks_rays"
+    },
+    "Taeniurops grabatus": {
+      "common": null,
+      "aphia_id": 1605275,
+      "group": "sharks_rays"
+    },
+    "Taeniurops meyeni": {
+      "common": null,
+      "aphia_id": 712972,
+      "group": "sharks_rays"
+    },
+    "Tasmacetus shepherdi": {
+      "common": null,
+      "aphia_id": 231433,
+      "group": "mammals"
+    },
+    "Telatrygon acutirostra": {
+      "common": null,
+      "aphia_id": 1011795,
+      "group": "sharks_rays"
+    },
+    "Telatrygon biasa": {
+      "common": null,
+      "aphia_id": 1043626,
+      "group": "sharks_rays"
+    },
+    "Tetronarce tremens": {
+      "common": null,
+      "aphia_id": 845709,
+      "group": "sharks_rays"
+    },
+    "Torpedo marmorata": {
+      "common": null,
+      "aphia_id": 271684,
+      "group": "sharks_rays"
+    },
+    "Torpedo torpedo": {
+      "common": null,
+      "aphia_id": 271691,
+      "group": "sharks_rays"
+    },
+    "Triaenodon obesus": {
+      "common": "whitetip reef shark",
+      "aphia_id": 214557,
+      "group": "sharks_rays"
+    },
+    "Triakis maculata": {
+      "common": null,
+      "aphia_id": 279058,
+      "group": "sharks_rays"
+    },
+    "Trichechus inunguis": {
+      "common": null,
+      "aphia_id": 255026,
+      "group": "mammals"
+    },
+    "Trichechus manatus": {
+      "common": "West Indian manatee",
+      "aphia_id": 159509,
+      "group": "mammals"
+    },
+    "Trichechus manatus latirostris": {
+      "common": "Florida manatee",
+      "aphia_id": 159510,
+      "group": "mammals"
+    },
+    "Trichechus manatus manatus": {
+      "common": null,
+      "aphia_id": 450780,
+      "group": "mammals"
+    },
+    "Trygonoptera imitata": {
+      "common": null,
+      "aphia_id": 398334,
+      "group": "sharks_rays"
+    },
+    "Trygonoptera mucosa": {
+      "common": null,
+      "aphia_id": 283060,
+      "group": "sharks_rays"
+    },
+    "Trygonoptera ovalis": {
+      "common": null,
+      "aphia_id": 283061,
+      "group": "sharks_rays"
+    },
+    "Trygonoptera personata": {
+      "common": null,
+      "aphia_id": 283062,
+      "group": "sharks_rays"
+    },
+    "Trygonoptera testacea": {
+      "common": null,
+      "aphia_id": 283063,
+      "group": "sharks_rays"
+    },
+    "Trygonorrhina fasciata": {
+      "common": null,
+      "aphia_id": 283064,
+      "group": "sharks_rays"
+    },
+    "Tursiops aduncus": {
+      "common": null,
+      "aphia_id": 254983,
+      "group": "mammals"
+    },
+    "Tursiops erebennus": {
+      "common": null,
+      "aphia_id": 1806367,
+      "group": "mammals"
+    },
+    "Tursiops truncatus": {
+      "common": "black porpoise",
+      "aphia_id": 137111,
+      "group": "mammals"
+    },
+    "Tursiops truncatus gephyreus": {
+      "common": null,
+      "aphia_id": 1468696,
+      "group": "mammals"
+    },
+    "Tursiops truncatus ponticus": {
+      "common": null,
+      "aphia_id": 368871,
+      "group": "mammals"
+    },
+    "Tursiops truncatus truncatus": {
+      "common": null,
+      "aphia_id": 384565,
+      "group": "mammals"
+    },
+    "Urobatis halleri": {
+      "common": null,
+      "aphia_id": 283085,
+      "group": "sharks_rays"
+    },
+    "Urobatis maculatus": {
+      "common": null,
+      "aphia_id": 283087,
+      "group": "sharks_rays"
+    },
+    "Urobatis pardalis": {
+      "common": null,
+      "aphia_id": 1006825,
+      "group": "sharks_rays"
+    },
+    "Urogymnus asperrimus": {
+      "common": "porcupine ray",
+      "aphia_id": 217424,
+      "group": "sharks_rays"
+    },
+    "Urogymnus dalyensis": {
+      "common": null,
+      "aphia_id": 1043415,
+      "group": "sharks_rays"
+    },
+    "Urogymnus granulatus": {
+      "common": null,
+      "aphia_id": 989371,
+      "group": "sharks_rays"
+    },
+    "Urogymnus polylepis": {
+      "common": null,
+      "aphia_id": 1011468,
+      "group": "sharks_rays"
+    },
+    "Urolophus circularis": {
+      "common": null,
+      "aphia_id": 283095,
+      "group": "sharks_rays"
+    },
+    "Urolophus cruciatus": {
+      "common": null,
+      "aphia_id": 283096,
+      "group": "sharks_rays"
+    },
+    "Urolophus gigas": {
+      "common": null,
+      "aphia_id": 283100,
+      "group": "sharks_rays"
+    },
+    "Urolophus orarius": {
+      "common": null,
+      "aphia_id": 283106,
+      "group": "sharks_rays"
+    },
+    "Urotrygon aspidura": {
+      "common": null,
+      "aphia_id": 283113,
+      "group": "sharks_rays"
+    },
+    "Urotrygon chilensis": {
+      "common": null,
+      "aphia_id": 283115,
+      "group": "sharks_rays"
+    },
+    "Urotrygon cimar": {
+      "common": null,
+      "aphia_id": 283116,
+      "group": "sharks_rays"
+    },
+    "Urotrygon microphthalmum": {
+      "common": null,
+      "aphia_id": 283117,
+      "group": "sharks_rays"
+    },
+    "Urotrygon munda": {
+      "common": null,
+      "aphia_id": 283118,
+      "group": "sharks_rays"
+    },
+    "Urotrygon nana": {
+      "common": null,
+      "aphia_id": 283119,
+      "group": "sharks_rays"
+    },
+    "Urotrygon rogersi": {
+      "common": null,
+      "aphia_id": 283122,
+      "group": "sharks_rays"
+    },
+    "Urotrygon venezuelae": {
+      "common": null,
+      "aphia_id": 283125,
+      "group": "sharks_rays"
+    },
+    "Ursus maritimus": {
+      "common": "polar bear",
+      "aphia_id": 137085,
+      "group": "mammals"
+    },
+    "Zalophus californianus": {
+      "common": null,
+      "aphia_id": 255003,
+      "group": "mammals"
+    },
+    "Zalophus wollebaeki": {
+      "common": null,
+      "aphia_id": 255005,
+      "group": "mammals"
+    },
+    "Zapteryx brevirostris": {
+      "common": null,
+      "aphia_id": 283212,
+      "group": "sharks_rays"
+    },
+    "Zapteryx exasperata": {
+      "common": null,
+      "aphia_id": 283213,
+      "group": "sharks_rays"
+    },
+    "Zapteryx xyster": {
+      "common": null,
+      "aphia_id": 283214,
+      "group": "sharks_rays"
+    },
+    "Zearaja brevicaudata": {
+      "common": null,
+      "aphia_id": 1865513,
+      "group": "sharks_rays"
+    },
+    "Zearaja maugeana": {
+      "common": null,
+      "aphia_id": 1592597,
+      "group": "sharks_rays"
+    },
+    "Zearaja nasuta": {
+      "common": null,
+      "aphia_id": 271555,
+      "group": "sharks_rays"
+    },
+    "Ziphius cavirostris": {
+      "common": "Cuvier's beaked whale",
+      "aphia_id": 137127,
+      "group": "mammals"
+    }
+  }
+}

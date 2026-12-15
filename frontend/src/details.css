@@ -1,0 +1,247 @@
+/* v1 detail panel (the results strip under the map). Tokens only: css-guard.test.ts fails on a
+   raw size, gap or radius here. Layout rules: docs/wiki/visual-identity.md "Detail panel".
+   v1 is the graded link: ids, labels and the order of controls stay; only spacing, type and
+   card shape change here. */
+
+/* ---------- strip */
+.details {
+  grid-area: details; background: var(--card); border-top: 1px solid var(--line); padding: 0 var(--sp-3) var(--sp-3);
+  max-height: var(--details-max-h, 36vh); overflow-y: auto; box-shadow: 0 -2px 6px var(--shadow-soft); min-width: 0;
+}
+.details.is-sized { height: var(--details-h); max-height: var(--details-h); }
+.details .hint { margin: 0; font-size: var(--fs-2); color: var(--ink-2); }
+.details .error { font-size: var(--fs-2); }
+/* One note style in the strip (clicked EEZ, own region). */
+.details .note {
+  margin: var(--sp-2) 0 0; padding: var(--sp-2) var(--sp-3); border-radius: 6px; font-size: var(--fs-2);
+  background: var(--accent-soft);
+}
+
+/* ---------- 1. header: kicker, name + kind, actions grouped on the right */
+.details-bar {
+  position: sticky; top: 0; z-index: 2; background: var(--panel);
+  margin: 0 calc(-1 * var(--sp-3)) var(--sp-3); padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 2px var(--shadow-soft);
+  display: flex; align-items: center; gap: var(--sp-1) var(--sp-3);
+}
+/* The one kicker style: "Country details" here, "Selected area" on a site. */
+.details-kind, #site-details > h3 {
+  font-size: var(--fs-1); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-2); font-weight: 700;
+  white-space: nowrap;
+}
+.selection-block { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); }
+.place-name { font-size: var(--fs-5); font-weight: 700; color: var(--heading); line-height: 1.2; }
+.selection-block > .badge { font-size: var(--fs-1); padding: 0 var(--sp-2); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); margin-left: auto; }
+.actions .icon-btn { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-2); }
+.export-group {
+  display: inline-flex; align-items: center; gap: var(--sp-1); padding-left: var(--sp-2); margin-left: var(--sp-1);
+  border-left: 1px solid var(--line);
+}
+.export-label { font-size: var(--fs-1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-2); }
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.chip {
+  display: inline-flex; align-items: center; gap: var(--sp-1); background: var(--card); border: 1px solid var(--accent-line);
+  border-radius: 999px; padding: 0 2px 0 var(--sp-3); font-size: var(--fs-2); min-height: var(--target);
+}
+.chip-x { border: 0; background: transparent; font-size: var(--fs-5); line-height: 1; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+.chip-x:hover { background: var(--accent-soft); }
+
+/* ---------- scope + sources: one muted meta line under the header */
+.stats-meta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-1) var(--sp-4);
+  margin: 0 0 var(--sp-2);
+}
+.sources-line { font-size: var(--fs-1); color: var(--ink-2); margin: 0; }
+.sources-line strong { font-weight: 600; }
+.scope-line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-3); }
+.scope-line:empty { display: none; }
+.scope-summary { margin: 0; font-size: var(--fs-2); color: var(--ink-2); display: flex; align-items: center; gap: var(--sp-1); }
+.scope-summary .scope-sep { color: var(--line); }
+.scope-terr { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-2); min-height: var(--target); cursor: pointer; }
+
+/* ---------- 2. key figures: one grid of equal cards; title, value, at most two muted lines */
+.stats { margin: 0; }
+.stat-list {
+  list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+.stat {
+  position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
+  padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  display: flex; flex-direction: column; justify-content: flex-start; gap: var(--sp-1); min-width: 0;
+}
+.stat-pct::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: linear-gradient(to right, var(--accent) var(--pct, 0%), transparent var(--pct, 0%));
+}
+.stat-top { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+/* One line where it fits; it wraps rather than cut the words off on a narrow card. */
+.stat-label {
+  font-size: var(--fs-1); font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.03em;
+  display: flex; align-items: center; gap: var(--sp-1); min-width: 0;
+}
+.stat-value {
+  font-size: var(--fs-6); font-weight: 700; color: var(--accent); line-height: 1.15; font-variant-numeric: tabular-nums;
+  white-space: nowrap; display: flex; align-items: center; gap: var(--sp-2); min-width: 0;
+}
+/* A level word ("High") is a pill beside the number, not part of it. */
+.stat-level {
+  font-size: var(--fs-1); font-weight: 700; line-height: 1.4; padding: 0 var(--sp-2); border-radius: 999px;
+  background: var(--accent-soft); color: var(--heading); border: 1px solid var(--accent-line); flex: none;
+}
+.stat-muted .stat-value { font-size: var(--fs-3); font-weight: 600; color: var(--ink-2); }
+.stat-foot {
+  font-size: var(--fs-1); color: var(--ink-2); line-height: 1.3;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.stat-km2 { font-variant-numeric: tabular-nums; }
+.stat-km2 + .stat-sub::before { content: "·"; margin: 0 var(--sp-1); color: var(--field-line); }
+
+/* ---------- the muted lines under the figures (MPAtlas well protected, types overlap, neighbours) */
+.site-levels-box { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-4); margin: var(--sp-2) 0 0; }
+.site-levels-box:empty { display: none; }
+.site-levels { display: inline-flex; align-items: center; gap: var(--sp-1); margin: 0; font-size: var(--fs-2); color: var(--ink-2); }
+.site-levels .inline-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- 4 + 7. sections: a pill row when closed; an open one is a card with the section heading */
+.details-lists { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2); margin-top: var(--sp-3); }
+.details-lists > div { flex: 0 0 auto; min-width: 0; max-width: 100%; }
+.details-lists > div:empty { display: none; }
+.details-lists > div:has(> details[open]) { flex: 1 0 100%; order: 10; }
+.details-lists details { margin: 0; }
+.details-lists details > summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: var(--sp-2);
+  min-height: var(--target); padding: var(--sp-1) var(--sp-3); border: 1px solid var(--line); border-radius: 999px;
+  background: var(--panel); color: var(--heading); font-size: var(--fs-2); font-weight: 700;
+  white-space: nowrap; transition: background 0.12s, border-color 0.12s;
+}
+.details-lists details > summary::-webkit-details-marker { display: none; }
+.details-lists details > summary::before { content: "▸"; color: var(--ink-2); font-size: var(--fs-1); }
+.details-lists details[open] > summary::before { content: "▾"; color: var(--accent); }
+.details-lists details > summary:hover,
+.details-lists details > summary:focus-visible { background: var(--accent-soft); border-color: var(--accent-line); }
+.details-lists details[open] {
+  border: 1px solid var(--line); border-radius: var(--r); background: var(--card);
+  padding: var(--sp-2) var(--sp-3) var(--sp-3); box-shadow: 0 1px 2px var(--shadow-soft);
+}
+/* The one section heading style (--fs-4, --heading). */
+.details-lists details[open] > summary {
+  border: 0; border-radius: 0; background: transparent; padding: 0 0 var(--sp-2); margin-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--line); width: 100%; font-size: var(--fs-4);
+}
+.summary-note { font-weight: 400; font-size: var(--fs-2); color: var(--ink-2); }
+
+/* ---------- 6. one row card for gaps and sites in view */
+.row-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--sp-2); align-content: start;
+}
+.gap-row, .siv-row { min-width: 0; }
+.gap-link, .siv-btn {
+  width: 100%; height: 100%; text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: 6px;
+  padding: var(--sp-1) var(--sp-2); cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-2); min-height: var(--target); color: var(--ink); font-size: var(--fs-2);
+  transition: background 0.12s, border-color 0.12s;
+}
+.gap-link:hover, .gap-link:focus-visible,
+.siv-btn:hover, .siv-btn:focus-visible { background: var(--accent-soft); border-color: var(--accent-line); }
+.gap-name, .siv-name { display: inline-flex; align-items: center; gap: var(--sp-2); font-weight: 600; min-width: 0; }
+.gap-title, .siv-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gap-meta, .siv-meta { font-size: var(--fs-1); color: var(--ink-2); white-space: nowrap; flex: none; }
+.row-swatch { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.gaps-export { margin: var(--sp-3) 0 0; }
+
+/* ---------- compare table (several places) */
+.compare-wrap { overflow-x: auto; }
+.compare-table { width: 100%; border-collapse: collapse; margin: 0; font-size: var(--fs-2); font-variant-numeric: tabular-nums; }
+.compare-table th, .compare-table td { text-align: left; padding: var(--sp-1) var(--sp-2); border-bottom: 1px solid var(--line); }
+.compare-table tbody tr:last-child td { border-bottom: 0; }
+.compare-table tbody tr:hover { background: var(--panel); }
+.compare-table th { color: var(--ink-2); font-size: var(--fs-1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.compare-table th:nth-child(n + 3), .compare-table td:nth-child(n + 3) { text-align: right; }
+.compare-table th:nth-child(n + 3) span { justify-content: flex-end; }
+.compare-table th span { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.compare-rank { width: 2.2em; color: var(--ink-2); }
+.compare-place { font-weight: 600; color: var(--heading); }
+.compare-bar-cell {
+  background: linear-gradient(to left, var(--accent-soft) var(--bar, 0%), transparent var(--bar, 0%));
+  font-weight: 700; color: var(--heading);
+}
+
+/* ---------- definitions and caveats */
+.more { font-size: var(--fs-2); }
+.more h4 { font-size: var(--fs-3); margin: var(--sp-3) 0 var(--sp-1); color: var(--heading); }
+.more summary + h4 { margin-top: 0; }
+.defs, .caveats { margin: 0; padding-left: var(--sp-4); }
+.defs li + li, .caveats li + li { margin-top: 2px; }
+.caveats { color: var(--warn-ink); }
+.caveat-high { font-weight: 600; }
+
+/* ---------- selected site: kicker + actions in one header row, then one card per site.
+   #site-body is display: contents so the actions (after the cards in the DOM, so the tab order
+   is unchanged) sit on the right of the "Selected area" row. */
+#site-details {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-3);
+  margin: 0 0 var(--sp-3); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line);
+}
+#site-details > h3 { grid-column: 1; grid-row: 1; }
+#site-body { display: contents; }
+.site-actions { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-2); margin: 0; }
+.site-cards { grid-column: 1 / -1; grid-row: 2; display: flex; flex-direction: column; gap: var(--sp-2); margin: 0; }
+.site-card { border: 1px solid var(--line); border-radius: var(--r); padding: var(--sp-2) var(--sp-3) var(--sp-3); background: var(--bg); }
+.site-card h4 { font-size: var(--fs-4); color: var(--heading); }
+.fact-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: var(--sp-2) var(--sp-4);
+  margin: var(--sp-2) 0 0; font-size: var(--fs-2);
+}
+.fact { min-width: 0; }
+.fact-wide { grid-column: span 2; }
+.fact dt { font-size: var(--fs-1); font-weight: 600; color: var(--ink-2); }
+.fact dd { margin: 0; overflow-wrap: anywhere; }
+.gap-text dd, dd.gap-text, .gap-text { color: var(--gap-ink); font-weight: 700; }
+
+/* Only a site is selected: the "search a country" hint and its label add nothing. */
+.details:has(#site-details:not([hidden])) .details-bar:has(#details-empty) .details-kind,
+.details:has(#site-details:not([hidden])) #details-empty { display: none; }
+.details:has(#site-details:not([hidden])) .details-bar:has(#details-empty) { justify-content: flex-end; }
+
+/* ---------- wide-but-not-huge screens: figures in two columns */
+@media (max-width: 1180px) and (min-width: 900px) {
+  .stat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- phones: the Results tab of the bottom sheet. Headline numbers stay above the fold. */
+@media (max-width: 899px) {
+  .details.is-sized { height: auto; max-height: none; }
+  /* Same as style.css's ".tabpanel, .details" phone rule; repeated here because this file loads
+     later and its base .details rule would otherwise win. */
+  .details { grid-area: sheet; overflow-y: auto; border-top: 1px solid var(--line); max-height: none; box-shadow: none; }
+  .details { position: relative; padding: 0 var(--sp-2) var(--sp-2); }
+  .details-bar { flex-wrap: wrap; top: 0; margin: 0 calc(-1 * var(--sp-2)) var(--sp-1); padding: var(--sp-1) var(--sp-2); }
+  .details-kind { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .actions { margin-left: 0; }
+  .actions .btn { min-height: 34px; padding: var(--sp-1) var(--sp-2); }
+  .actions .icon-btn { font-size: var(--fs-1); }
+  .export-group { padding-left: var(--sp-1); margin-left: 0; }
+  .stats-meta { margin: 2px 0; }
+  .sources-line { display: none; }
+  .scope-line { gap: 2px var(--sp-2); margin: 0; }
+  .scope-summary { font-size: var(--fs-1); }
+  .scope-terr { min-height: 28px; font-size: var(--fs-1); }
+  .stat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-1); }
+  .stat { padding: var(--sp-1) var(--sp-2) var(--sp-2); gap: 2px; }
+  .stat-value { font-size: var(--fs-4); }
+  .stat-km2 { display: none; }
+  .stat-km2 + .stat-sub::before { display: none; }
+  .stat-foot { line-height: 1.2; }
+  .fact-wide { grid-column: auto; }
+}
+
+/* ---------- print (the rest of the page is hidden by style.css's print block) */
+@media print {
+  .details { position: static; max-height: none; overflow: visible; box-shadow: none; border: 0; }
+  .details-kind, .details-bar h2 { color: var(--ink); }
+  .stat-list { grid-template-columns: repeat(4, 1fr); }
+  .stat, .gap-link, .siv-btn, .compare-table th, .compare-table td { border-color: var(--field-line); }
+}

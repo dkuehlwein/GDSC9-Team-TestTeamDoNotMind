@@ -1,0 +1,154 @@
+{
+  "dataset_id": "wdpa-oecm",
+  "checked": 288,
+  "generated_at": "2026-12-15T02:09:17+00:00",
+  "adapter_version": "1.0.0",
+  "categories": {
+    "uniqueness": {
+      "count": 6,
+      "by_check": {
+        "duplicate_feature_id": 0,
+        "exact_duplicate": 0,
+        "near_duplicate": 0,
+        "shared_geometry": 6
+      },
+      "fixed": 0,
+      "flagged": 6,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "wdpa:555651682",
+          "defect_type": "shared_geometry",
+          "action": "flagged",
+          "detail": "same geometry as wdpa:555744670"
+        },
+        {
+          "feature_id": "wdpa:555651685",
+          "defect_type": "shared_geometry",
+          "action": "flagged",
+          "detail": "same geometry as wdpa:555744497"
+        },
+        {
+          "feature_id": "wdpa:555651711",
+          "defect_type": "shared_geometry",
+          "action": "flagged",
+          "detail": "same geometry as wdpa:555744499"
+        },
+        {
+          "feature_id": "wdpa:555651715",
+          "defect_type": "shared_geometry",
+          "action": "flagged",
+          "detail": "same geometry as wdpa:555744496"
+        },
+        {
+          "feature_id": "wdpa:555651716",
+          "defect_type": "shared_geometry",
+          "action": "flagged",
+          "detail": "same geometry as wdpa:555744498"
+        }
+      ],
+      "by_type": {
+        "shared_geometry": {
+          "count": 6,
+          "fixed": 0,
+          "flagged": 6,
+          "quarantined": 0
+        }
+      }
+    },
+    "completeness": {
+      "count": 113,
+      "by_check": {
+        "missing_geometry": 0,
+        "missing_name": 0,
+        "point_without_reported_area": 22,
+        "status_year_not_reported": 91
+      },
+      "fixed": 0,
+      "flagged": 113,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "wdpa:555716226",
+          "defect_type": "status_year_not_reported",
+          "action": "flagged",
+          "detail": "STATUS_YR=0"
+        },
+        {
+          "feature_id": "wdpa:555716269",
+          "defect_type": "point_without_reported_area",
+          "action": "flagged",
+          "detail": "kept as point, out of area maths"
+        },
+        {
+          "feature_id": "wdpa:555716230",
+          "defect_type": "status_year_not_reported",
+          "action": "flagged",
+          "detail": "STATUS_YR=0"
+        },
+        {
+          "feature_id": "wdpa:555716231",
+          "defect_type": "status_year_not_reported",
+          "action": "flagged",
+          "detail": "STATUS_YR=0"
+        },
+        {
+          "feature_id": "wdpa:555716232",
+          "defect_type": "status_year_not_reported",
+          "action": "flagged",
+          "detail": "STATUS_YR=0"
+        }
+      ],
+      "by_type": {
+        "status_year_not_reported": {
+          "count": 91,
+          "fixed": 0,
+          "flagged": 91,
+          "quarantined": 0
+        },
+        "point_without_reported_area": {
+          "count": 22,
+          "fixed": 0,
+          "flagged": 22,
+          "quarantined": 0
+        }
+      }
+    },
+    "referential_consistency": {
+      "count": 0,
+      "by_check": {
+        "invalid_iso3": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "outliers": {
+      "count": 0,
+      "by_check": {
+        "coordinates_out_of_range": 0,
+        "invalid_geometry": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    }
+  },
+  "notes": [
+    "source: WDPA_WDOECM_Dec2026_Public_marine.gdb, layers WDPA_WDOECM_poly_Dec2026_marine / WDPA_WDOECM_point_Dec2026_marine (discovered)",
+    "raw rows: 181 polygons, 107 points",
+    "land parts: GIS_AREA 1,057,923 km2 vs GIS_M_AREA (marine) 1,029,203 km2 (2.7% of polygon area is on land); not clipped here, the unit overlay in pipeline/build clips to the EEZ x IHO sea pieces",
+    "SITE_ID repeated on 20 rows (1 sites): parcels of one site, not duplicates; SITE_PID is the key",
+    "multi-country ISO3 (e.g. 'FRA;ITA;MCO'): 0 rows, split to lists",
+    "ISO3 'ABNJ' (areas beyond national jurisdiction): 50 rows; kept out of iso3, attrs.jurisdiction='ABNJ'",
+    "UNESCO-MAB / biosphere reserve rows: 4; attrs.coverage_exclusion='unesco_mab'"
+  ],
+  "raw_count": 288,
+  "kept_count": 288,
+  "quarantined_count": 0,
+  "quarantine_file": null
+}

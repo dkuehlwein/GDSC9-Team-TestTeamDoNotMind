@@ -1,0 +1,14 @@
+dist/
+public/
+node_modules/
+package-lock.json
+mock/fixtures/
+mock/geo/
+mock/*.json
+# CSS, HTML and Markdown keep their hand-written compact layout (ADR 0007).
+*.css
+*.html
+*.md
+# Language files: one entry per line, so a diff shows one text (docs/wiki/language-packs.md).
+src/locales/*.json
+src/i18n-golden.*.json

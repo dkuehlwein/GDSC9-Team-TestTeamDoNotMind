@@ -1,0 +1,201 @@
+{
+  "dataset_id": "wdpa-mpa",
+  "checked": 17716,
+  "generated_at": "2026-12-15T01:51:24+00:00",
+  "adapter_version": "1.0.0",
+  "categories": {
+    "uniqueness": {
+      "count": 887,
+      "by_check": {
+        "duplicate_feature_id": 0,
+        "exact_duplicate": 0,
+        "near_duplicate": 0,
+        "possible_duplicate_distinct_site": 10,
+        "shared_geometry": 877
+      },
+      "fixed": 0,
+      "flagged": 887,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "wdpa:127849",
+          "defect_type": "possible_duplicate_distinct_site",
+          "action": "flagged",
+          "detail": "same record and geometry as wdpa:95301, different site id"
+        },
+        {
+          "feature_id": "wdpa:46",
+          "defect_type": "shared_geometry",
+          "action": "flagged",
+          "detail": "same geometry as wdpa:555624190"
+        },
+        {
+          "feature_id": "wdpa:555583014",
+          "defect_type": "possible_duplicate_distinct_site",
+          "action": "flagged",
+          "detail": "same record and geometry as wdpa:555557075, different site id"
+        },
+        {
+          "feature_id": "wdpa:555583033",
+          "defect_type": "possible_duplicate_distinct_site",
+          "action": "flagged",
+          "detail": "same record and geometry as wdpa:555556976, different site id"
+        },
+        {
+          "feature_id": "wdpa:555583035",
+          "defect_type": "possible_duplicate_distinct_site",
+          "action": "flagged",
+          "detail": "same record and geometry as wdpa:555557065, different site id"
+        }
+      ],
+      "by_type": {
+        "possible_duplicate_distinct_site": {
+          "count": 10,
+          "fixed": 0,
+          "flagged": 10,
+          "quarantined": 0
+        },
+        "shared_geometry": {
+          "count": 877,
+          "fixed": 0,
+          "flagged": 877,
+          "quarantined": 0
+        }
+      }
+    },
+    "completeness": {
+      "count": 1427,
+      "by_check": {
+        "missing_geometry": 0,
+        "missing_name": 0,
+        "point_without_reported_area": 49,
+        "status_year_not_reported": 1378
+      },
+      "fixed": 0,
+      "flagged": 1427,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "wdpa:869",
+          "defect_type": "status_year_not_reported",
+          "action": "flagged",
+          "detail": "STATUS_YR=0"
+        },
+        {
+          "feature_id": "wdpa:12805",
+          "defect_type": "point_without_reported_area",
+          "action": "flagged",
+          "detail": "kept as point, out of area maths"
+        },
+        {
+          "feature_id": "wdpa:870",
+          "defect_type": "status_year_not_reported",
+          "action": "flagged",
+          "detail": "STATUS_YR=0"
+        },
+        {
+          "feature_id": "wdpa:1268",
+          "defect_type": "status_year_not_reported",
+          "action": "flagged",
+          "detail": "STATUS_YR=0"
+        },
+        {
+          "feature_id": "wdpa:1273",
+          "defect_type": "status_year_not_reported",
+          "action": "flagged",
+          "detail": "STATUS_YR=0"
+        }
+      ],
+      "by_type": {
+        "status_year_not_reported": {
+          "count": 1378,
+          "fixed": 0,
+          "flagged": 1378,
+          "quarantined": 0
+        },
+        "point_without_reported_area": {
+          "count": 49,
+          "fixed": 0,
+          "flagged": 49,
+          "quarantined": 0
+        }
+      }
+    },
+    "referential_consistency": {
+      "count": 0,
+      "by_check": {
+        "invalid_iso3": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "outliers": {
+      "count": 131,
+      "by_check": {
+        "coordinates_out_of_range": 0,
+        "invalid_geometry": 0,
+        "reported_area_mismatch": 131
+      },
+      "fixed": 0,
+      "flagged": 131,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "wdpa:27",
+          "defect_type": "reported_area_mismatch",
+          "action": "flagged",
+          "detail": "REP_AREA/GIS_AREA=0.0691"
+        },
+        {
+          "feature_id": "wdpa:3217",
+          "defect_type": "reported_area_mismatch",
+          "action": "flagged",
+          "detail": "REP_AREA/GIS_AREA=0.0743"
+        },
+        {
+          "feature_id": "wdpa:6717",
+          "defect_type": "reported_area_mismatch",
+          "action": "flagged",
+          "detail": "REP_AREA/GIS_AREA=0.00244"
+        },
+        {
+          "feature_id": "wdpa:8770",
+          "defect_type": "reported_area_mismatch",
+          "action": "flagged",
+          "detail": "REP_AREA/GIS_AREA=346"
+        },
+        {
+          "feature_id": "wdpa:10339",
+          "defect_type": "reported_area_mismatch",
+          "action": "flagged",
+          "detail": "REP_AREA/GIS_AREA=0.0483"
+        }
+      ],
+      "by_type": {
+        "reported_area_mismatch": {
+          "count": 131,
+          "fixed": 0,
+          "flagged": 131,
+          "quarantined": 0
+        }
+      }
+    }
+  },
+  "notes": [
+    "source: WDPA_WDOECM_Dec2026_Public_marine.gdb, layers WDPA_WDOECM_poly_Dec2026_marine / WDPA_WDOECM_point_Dec2026_marine (discovered)",
+    "raw rows: 17343 polygons, 373 points",
+    "land parts: GIS_AREA 45,662,281 km2 vs GIS_M_AREA (marine) 44,154,591 km2 (3.3% of polygon area is on land); not clipped here, the unit overlay in pipeline/build clips to the EEZ x IHO sea pieces",
+    "SITE_ID repeated on 372 rows (115 sites): parcels of one site, not duplicates; SITE_PID is the key",
+    "multi-country ISO3 (e.g. 'FRA;ITA;MCO'): 22 rows, split to lists",
+    "ISO3 'ABNJ' (areas beyond national jurisdiction): 14 rows; kept out of iso3, attrs.jurisdiction='ABNJ'",
+    "UNESCO-MAB / biosphere reserve rows: 142; attrs.coverage_exclusion='unesco_mab'",
+    "STATUS 'Not Reported': 1 rows, layer wdpa.mpa.proposed"
+  ],
+  "raw_count": 17716,
+  "kept_count": 17716,
+  "quarantined_count": 0,
+  "quarantine_file": null
+}

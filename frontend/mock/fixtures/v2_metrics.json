@@ -1,0 +1,472 @@
+[
+ {
+  "metric_id": "dark.dark_fleet_share",
+  "dataset_id": "dark-sar",
+  "card": "governance",
+  "label": "Share of SAR-detected likely fishing vessels not matched to AIS",
+  "unit": "share (0-1)",
+  "direction": "higher_is_worse",
+  "scope": "eez",
+  "description": "Share of SAR-detected likely fishing vessels not matched to AIS. From Sentinel-1 radar detections; AIS-unmatched is not proof of illegal fishing."
+ },
+ {
+  "metric_id": "dark.likely_fishing_sar",
+  "dataset_id": "dark-sar",
+  "card": "governance",
+  "label": "Likely fishing vessel detections (SAR)",
+  "unit": "detections per year",
+  "direction": "neutral",
+  "scope": "eez",
+  "description": "Likely fishing vessel detections (SAR). From Sentinel-1 radar detections; AIS-unmatched is not proof of illegal fishing."
+ },
+ {
+  "metric_id": "dark.unmatched_likely_fishing",
+  "dataset_id": "dark-sar",
+  "card": "governance",
+  "label": "Likely fishing detections not matched to AIS",
+  "unit": "detections per year",
+  "direction": "higher_is_worse",
+  "scope": "eez",
+  "description": "Likely fishing detections not matched to AIS. From Sentinel-1 radar detections; AIS-unmatched is not proof of illegal fishing."
+ },
+ {
+  "metric_id": "dark.dark_per_1000km2_eez",
+  "dataset_id": "dark-sar",
+  "card": "governance",
+  "label": "AIS-unmatched likely fishing detections per 1,000 km2 of EEZ",
+  "unit": "detections per 1,000 km2 per year",
+  "direction": "higher_is_worse",
+  "scope": "eez",
+  "description": "AIS-unmatched likely fishing detections per 1,000 km2 of EEZ. From Sentinel-1 radar detections; AIS-unmatched is not proof of illegal fishing."
+ },
+ {
+  "metric_id": "dark.norm_unmatched_likely_fishing_share",
+  "dataset_id": "dark-sar",
+  "card": "governance",
+  "label": "Coverage-normalised AIS-unmatched share",
+  "unit": "share (0-1)",
+  "direction": "higher_is_worse",
+  "scope": "eez",
+  "description": "Coverage-normalised AIS-unmatched share. From Sentinel-1 radar detections; AIS-unmatched is not proof of illegal fishing."
+ },
+ {
+  "metric_id": "dark.dark_fleet_share_2017_2025",
+  "dataset_id": "dark-sar",
+  "card": "use_pressure",
+  "label": "Share of likely fishing not matched to AIS, 2017-2025 (all EEZs of the country)",
+  "unit": "share (0-1)",
+  "direction": "higher_is_worse",
+  "scope": "country",
+  "description": "Share of likely fishing not matched to AIS, 2017-2025 (all EEZs of the country)."
+ },
+ {
+  "metric_id": "dark.norm_unmatched_share_2017_2025",
+  "dataset_id": "dark-sar",
+  "card": "use_pressure",
+  "label": "Coverage-normalised AIS-unmatched share, 2017-2025",
+  "unit": "share (0-1)",
+  "direction": "higher_is_worse",
+  "scope": "country",
+  "description": "Coverage-normalised AIS-unmatched share, 2017-2025."
+ },
+ {
+  "metric_id": "dark.fish_supply_kg_capita",
+  "dataset_id": "dark-sar",
+  "card": "use_pressure",
+  "label": "Fish and seafood supply per person (FAO, mean 2017-2025)",
+  "unit": "kg per person per year",
+  "direction": "neutral",
+  "scope": "country",
+  "description": "Fish and seafood supply per person (FAO, mean 2017-2025)."
+ },
+ {
+  "metric_id": "dark.fish_share_animal_protein",
+  "dataset_id": "dark-sar",
+  "card": "use_pressure",
+  "label": "Fish share of animal protein supply (FAO, mean 2017-2025)",
+  "unit": "%",
+  "direction": "neutral",
+  "scope": "country",
+  "description": "Fish share of animal protein supply (FAO, mean 2017-2025)."
+ },
+ {
+  "metric_id": "dark.un_sids",
+  "dataset_id": "dark-sar",
+  "card": "governance",
+  "label": "Small Island Developing State (UN list)",
+  "unit": "1 = yes, 0 = no",
+  "direction": "neutral",
+  "scope": "country",
+  "description": "Small Island Developing State (UN list)."
+ },
+ {
+  "metric_id": "wdi.gdp_per_capita_usd",
+  "dataset_id": "wdi",
+  "card": "governance",
+  "label": "GDP per capita",
+  "unit": "current US$",
+  "direction": "neutral",
+  "scope": "country",
+  "description": "GDP per capita (World Bank WDI NY.GDP.PCAP.CD)."
+ },
+ {
+  "metric_id": "wdi.capture_fisheries_t",
+  "dataset_id": "wdi",
+  "card": "use_pressure",
+  "label": "Capture fisheries production",
+  "unit": "metric tons",
+  "direction": "neutral",
+  "scope": "country",
+  "description": "Capture fisheries production (World Bank WDI ER.FSH.CAPT.MT)."
+ },
+ {
+  "metric_id": "wdi.aquaculture_t",
+  "dataset_id": "wdi",
+  "card": "use_pressure",
+  "label": "Aquaculture production",
+  "unit": "metric tons",
+  "direction": "neutral",
+  "scope": "country",
+  "description": "Aquaculture production (World Bank WDI ER.FSH.AQUA.MT)."
+ },
+ {
+  "metric_id": "wdi.population",
+  "dataset_id": "wdi",
+  "card": "use_pressure",
+  "label": "Population",
+  "unit": "people",
+  "direction": "neutral",
+  "scope": "country",
+  "description": "Population (World Bank WDI SP.POP.TOTL)."
+ },
+ {
+  "metric_id": "wdi.mpa_pct_territorial_waters",
+  "dataset_id": "wdi",
+  "card": "ecological_value",
+  "label": "Marine protected areas (World Bank)",
+  "unit": "% of territorial waters",
+  "direction": "neutral",
+  "scope": "country",
+  "description": "Marine protected areas (World Bank) (World Bank WDI ER.MRN.PTMR.ZS). An official reference figure, computed by the World Bank, not our protected-area statistic."
+ },
+ {
+  "metric_id": "iuu.overall",
+  "dataset_id": "iuu-index",
+  "card": "governance",
+  "label": "IUU fishing risk: All indicators",
+  "unit": "mean score (1 best - 5 worst)",
+  "direction": "higher_is_worse",
+  "scope": "country",
+  "description": "Mean of the IUU Fishing Risk Index indicator scores (all indicators), our computation from the published indicator scores."
+ },
+ {
+  "metric_id": "iuu.coastal",
+  "dataset_id": "iuu-index",
+  "card": "governance",
+  "label": "IUU fishing risk: Coastal state responsibility",
+  "unit": "mean score (1 best - 5 worst)",
+  "direction": "higher_is_worse",
+  "scope": "country",
+  "description": "Mean of the IUU Fishing Risk Index indicator scores (coastal state responsibility), our computation from the published indicator scores."
+ },
+ {
+  "metric_id": "iuu.flag",
+  "dataset_id": "iuu-index",
+  "card": "governance",
+  "label": "IUU fishing risk: Flag state responsibility",
+  "unit": "mean score (1 best - 5 worst)",
+  "direction": "higher_is_worse",
+  "scope": "country",
+  "description": "Mean of the IUU Fishing Risk Index indicator scores (flag state responsibility), our computation from the published indicator scores."
+ },
+ {
+  "metric_id": "iuu.port",
+  "dataset_id": "iuu-index",
+  "card": "governance",
+  "label": "IUU fishing risk: Port state responsibility",
+  "unit": "mean score (1 best - 5 worst)",
+  "direction": "higher_is_worse",
+  "scope": "country",
+  "description": "Mean of the IUU Fishing Risk Index indicator scores (port state responsibility), our computation from the published indicator scores."
+ },
+ {
+  "metric_id": "iuu.general",
+  "dataset_id": "iuu-index",
+  "card": "governance",
+  "label": "IUU fishing risk: General (all states)",
+  "unit": "mean score (1 best - 5 worst)",
+  "direction": "higher_is_worse",
+  "scope": "country",
+  "description": "Mean of the IUU Fishing Risk Index indicator scores (general (all states)), our computation from the published indicator scores."
+ },
+ {
+  "metric_id": "iuu.vulnerability",
+  "dataset_id": "iuu-index",
+  "card": "governance",
+  "label": "IUU fishing risk: Vulnerability",
+  "unit": "mean score (1 best - 5 worst)",
+  "direction": "higher_is_worse",
+  "scope": "country",
+  "description": "Mean of the IUU Fishing Risk Index indicator scores (vulnerability), our computation from the published indicator scores."
+ },
+ {
+  "metric_id": "iuu.prevalence",
+  "dataset_id": "iuu-index",
+  "card": "governance",
+  "label": "IUU fishing risk: Prevalence of IUU fishing",
+  "unit": "mean score (1 best - 5 worst)",
+  "direction": "higher_is_worse",
+  "scope": "country",
+  "description": "Mean of the IUU Fishing Risk Index indicator scores (prevalence of iuu fishing), our computation from the published indicator scores."
+ },
+ {
+  "metric_id": "iuu.response",
+  "dataset_id": "iuu-index",
+  "card": "governance",
+  "label": "IUU fishing risk: Response (compliance and enforcement)",
+  "unit": "mean score (1 best - 5 worst)",
+  "direction": "higher_is_worse",
+  "scope": "country",
+  "description": "Mean of the IUU Fishing Risk Index indicator scores (response (compliance and enforcement)), our computation from the published indicator scores."
+ },
+ {
+  "metric_id": "ohi.index",
+  "dataset_id": "ohi",
+  "card": "ecological_value",
+  "label": "OHI: Ocean Health Index score",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Ocean Health Index score' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.ao",
+  "dataset_id": "ohi",
+  "card": "use_pressure",
+  "label": "OHI: Artisanal fishing opportunities",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Artisanal fishing opportunities' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.fis",
+  "dataset_id": "ohi",
+  "card": "use_pressure",
+  "label": "OHI: Fisheries (wild-caught seafood)",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Fisheries (wild-caught seafood)' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.fp",
+  "dataset_id": "ohi",
+  "card": "use_pressure",
+  "label": "OHI: Food provision",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Food provision' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.mar",
+  "dataset_id": "ohi",
+  "card": "use_pressure",
+  "label": "OHI: Mariculture",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Mariculture' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.le",
+  "dataset_id": "ohi",
+  "card": "use_pressure",
+  "label": "OHI: Coastal livelihoods and economies",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Coastal livelihoods and economies' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.liv",
+  "dataset_id": "ohi",
+  "card": "use_pressure",
+  "label": "OHI: Livelihoods",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Livelihoods' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.tr",
+  "dataset_id": "ohi",
+  "card": "use_pressure",
+  "label": "OHI: Tourism and recreation",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Tourism and recreation' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.np",
+  "dataset_id": "ohi",
+  "card": "use_pressure",
+  "label": "OHI: Natural products",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Natural products' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.bd",
+  "dataset_id": "ohi",
+  "card": "ecological_value",
+  "label": "OHI: Biodiversity",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Biodiversity' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.hab",
+  "dataset_id": "ohi",
+  "card": "ecological_value",
+  "label": "OHI: Habitats",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Habitats' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.spp",
+  "dataset_id": "ohi",
+  "card": "ecological_value",
+  "label": "OHI: Species",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Species' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.cs",
+  "dataset_id": "ohi",
+  "card": "ecological_value",
+  "label": "OHI: Carbon storage",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Carbon storage' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.cp",
+  "dataset_id": "ohi",
+  "card": "ecological_value",
+  "label": "OHI: Coastal protection",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Coastal protection' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.cw",
+  "dataset_id": "ohi",
+  "card": "ecological_value",
+  "label": "OHI: Clean waters",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Clean waters' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.sp",
+  "dataset_id": "ohi",
+  "card": "ecological_value",
+  "label": "OHI: Sense of place",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Sense of place' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.ico",
+  "dataset_id": "ohi",
+  "card": "ecological_value",
+  "label": "OHI: Iconic species",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Iconic species' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "ohi.lsp",
+  "dataset_id": "ohi",
+  "card": "ecological_value",
+  "label": "OHI: Lasting special places",
+  "unit": "score (0-100)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ocean Health Index goal score 'Lasting special places' (0-100, 100 = goal fully met)."
+ },
+ {
+  "metric_id": "wgi.rl",
+  "dataset_id": "wgi",
+  "card": "governance",
+  "label": "Rule of Law",
+  "unit": "estimate (about -2.5 to +2.5)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Confidence in and abiding by the rules of society: contract enforcement, property rights, the police and the courts. Estimate with standard error; overlapping 90% intervals mean two countries are not reliably different."
+ },
+ {
+  "metric_id": "wgi.ge",
+  "dataset_id": "wgi",
+  "card": "governance",
+  "label": "Government Effectiveness",
+  "unit": "estimate (about -2.5 to +2.5)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Quality of public services and the civil service, and the credibility of the government's commitment to its policies. Estimate with standard error; overlapping 90% intervals mean two countries are not reliably different."
+ },
+ {
+  "metric_id": "wgi.rq",
+  "dataset_id": "wgi",
+  "card": "governance",
+  "label": "Regulatory Quality",
+  "unit": "estimate (about -2.5 to +2.5)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Ability of the government to formulate and implement sound policies and regulations. Estimate with standard error; overlapping 90% intervals mean two countries are not reliably different."
+ },
+ {
+  "metric_id": "wgi.cc",
+  "dataset_id": "wgi",
+  "card": "governance",
+  "label": "Control of Corruption",
+  "unit": "estimate (about -2.5 to +2.5)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Extent to which public power is exercised for private gain. Estimate with standard error; overlapping 90% intervals mean two countries are not reliably different."
+ },
+ {
+  "metric_id": "wgi.pv",
+  "dataset_id": "wgi",
+  "card": "governance",
+  "label": "Political Stability and Absence of Violence/Terrorism",
+  "unit": "estimate (about -2.5 to +2.5)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Likelihood of political instability or politically motivated violence. Estimate with standard error; overlapping 90% intervals mean two countries are not reliably different."
+ },
+ {
+  "metric_id": "wgi.va",
+  "dataset_id": "wgi",
+  "card": "governance",
+  "label": "Voice and Accountability",
+  "unit": "estimate (about -2.5 to +2.5)",
+  "direction": "higher_is_better",
+  "scope": "country",
+  "description": "Extent to which citizens can participate in selecting their government, and freedom of expression and association. Estimate with standard error; overlapping 90% intervals mean two countries are not reliably different."
+ }
+]

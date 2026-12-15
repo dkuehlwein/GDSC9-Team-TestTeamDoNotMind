@@ -1,0 +1,228 @@
+{
+  "id": "dogger-bank",
+  "title": "Dogger Bank: protected on paper, still fished",
+  "question": "Does the protection on the Dogger Bank stop bottom trawling, and how do the rules differ between the countries that share the bank?",
+  "case_type": "Bottom trawling inside European MPAs",
+  "place": {
+    "place_ids": [
+      "iho:north-sea"
+    ],
+    "site_ids": [
+      "imma:08NEATLO232424IMMA"
+    ],
+    "map": {
+      "place": "iho:north-sea",
+      "site": "imma:08NEATLO232424IMMA",
+      "lens": "gaps"
+    }
+  },
+  "summary": "The Dogger Bank is a shallow sandbank in the North Sea shared by the United Kingdom, the Netherlands, Germany and Denmark. {num:site_protected} of the bank's marine mammal area (IMMA) lies inside designated MPAs, but MPAtlas rates none of it as fully or highly protected, and industrial vessels logged about {num:site_fishing_hours} of AIS fishing a year there in 2020 to 2024. The UK closed its part to bottom-towed gear in June 2022; the EU asks its member states to phase out mobile bottom fishing in all MPAs by 2030.",
+  "researched_on": "2026-12-12",
+  "checked_release": "2026-12-15.2",
+  "review": {
+    "status": "human_review_required",
+    "reviewed_by": null,
+    "reviewed_on": null
+  },
+  "method": "An agent called this app's MCP tools (get_site, get_indicators) for the numbers and read the linked primary sources for the policy findings. Every number is re-checked against the release in our tests; every quote is checked against its page by scripts/check_brief_sources.py.",
+  "numbers": [
+    {
+      "id": "site_area",
+      "label": "Area of the Dogger Bank IMMA",
+      "unit": "km2",
+      "tool": "get_site",
+      "args": {
+        "dataset": "imma",
+        "site_id": "imma:08NEATLO232424IMMA"
+      },
+      "path": "area_km2",
+      "value": 67053.7,
+      "tolerance": 0.670537
+    },
+    {
+      "id": "site_protected",
+      "label": "Share of the IMMA inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_site",
+      "args": {
+        "dataset": "imma",
+        "site_id": "imma:08NEATLO232424IMMA"
+      },
+      "path": "protected_share",
+      "value": 0.558377,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "site_highly",
+      "label": "Share of the IMMA that MPAtlas rates fully or highly protected",
+      "unit": "share",
+      "tool": "get_site",
+      "args": {
+        "dataset": "imma",
+        "site_id": "imma:08NEATLO232424IMMA"
+      },
+      "path": "highly_protected_share",
+      "value": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "site_mpatlas_coverage",
+      "label": "Share of the IMMA whose MPAtlas level is known (unprotected water counts as known)",
+      "unit": "share",
+      "tool": "get_site",
+      "args": {
+        "dataset": "imma",
+        "site_id": "imma:08NEATLO232424IMMA"
+      },
+      "path": "mpatlas_coverage",
+      "value": 0.466893,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "site_fishing_hours",
+      "label": "AIS fishing hours per year in the IMMA (2020-2024 average)",
+      "unit": "hours_per_year",
+      "tool": "get_site",
+      "args": {
+        "dataset": "imma",
+        "site_id": "imma:08NEATLO232424IMMA"
+      },
+      "path": "fishing_hours",
+      "value": 100122.0,
+      "tolerance": 1.00122
+    },
+    {
+      "id": "site_fishing_intensity",
+      "label": "AIS fishing intensity in the IMMA",
+      "unit": "hours_per_km2_per_year",
+      "tool": "get_site",
+      "args": {
+        "dataset": "imma",
+        "site_id": "imma:08NEATLO232424IMMA"
+      },
+      "path": "fishing_intensity",
+      "value": 1.49316,
+      "tolerance": 1.4931600000000001e-05
+    },
+    {
+      "id": "ns_protected",
+      "label": "North Sea inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "iho:north-sea"
+        ]
+      },
+      "path": "indicators[indicator=pct_protected].value",
+      "value": 0.245303,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "ns_highly",
+      "label": "North Sea rated fully or highly protected (share of the whole sea)",
+      "unit": "share",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "iho:north-sea"
+        ]
+      },
+      "path": "indicators[indicator=pct_highly_protected].value",
+      "value": 2e-06,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "ns_fishing_in_protected",
+      "label": "Share of North Sea AIS fishing that happens inside protected areas",
+      "unit": "share",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "iho:north-sea"
+        ]
+      },
+      "path": "indicators[indicator=pressure_level].share_in_protected",
+      "value": 0.422663,
+      "tolerance": 1e-06
+    }
+  ],
+  "findings": [
+    {
+      "id": "uk-ban",
+      "kind": "policy",
+      "text": "The UK part of the bank (Dogger Bank Special Area of Conservation) has been closed to bottom-towed fishing gear since 13 June 2022, under a byelaw of the Marine Management Organisation.",
+      "evidence": [
+        {
+          "source": "mmo-2022",
+          "quote": "The byelaw was made by the Marine Management Organisation on 8 April 2022 and will come into force on 13 June 2022."
+        },
+        {
+          "source": "mmo-2022",
+          "quote": "Dogger Bank Special Area of Conservation is in the Southern North Sea, off the east coast of England."
+        }
+      ]
+    },
+    {
+      "id": "uk-north-sea-byelaw",
+      "kind": "policy",
+      "text": "The MMO's draft North Sea byelaw (published June 2025) keeps the existing Dogger Bank ban in place while it adds measures for other offshore MPAs.",
+      "evidence": [
+        {
+          "source": "mmo-north-sea-draft",
+          "quote": "Dogger Bank – existing prohibition of bottom towed fishing gear across the whole of the MPA remains in place."
+        }
+      ]
+    },
+    {
+      "id": "eu-2030",
+      "kind": "policy",
+      "text": "For the Dutch, German and Danish parts, the EU marine action plan of February 2023 asks member states to phase out mobile bottom fishing in MPAs by 2030. It is an action plan, not a binding rule.",
+      "evidence": [
+        {
+          "source": "eu-action-plan",
+          "quote": "The European Commission adopted the marine action plan on 21 February 2023."
+        },
+        {
+          "source": "eu-action-plan",
+          "quote": "phase out mobile bottom fishing in marine protected areas (MPAs) by 2030"
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Has AIS-visible fishing in the UK part fallen since June 2022? Our fishing figure averages 2020 to 2024, so it mixes years before and after the ban, and we deliberately do not show a year-by-year trend.",
+    "Which measures apply today in the Dutch, German and Danish parts of the bank, and when do they take effect?",
+    "How much of the fishing is bottom-contact gear? Global Fishing Watch groups bottom and midwater trawlers together.",
+    "Why does MPAtlas rate none of the bank as fully or highly protected, given the UK ban? A ban on one gear type in one part may not meet its threshold."
+  ],
+  "sources": [
+    {
+      "id": "mmo-2022",
+      "title": "The Dogger Bank Special Area of Conservation (Specified Area) Bottom Towed Fishing Gear Byelaw 2022",
+      "publisher": "Marine Management Organisation (GOV.UK)",
+      "date": "2022-04-13",
+      "accessed": "2026-12-12",
+      "url": "https://www.gov.uk/government/publications/the-dogger-bank-special-area-of-conservation-specified-area-bottom-towed-fishing-gear-byelaw-2022"
+    },
+    {
+      "id": "mmo-north-sea-draft",
+      "title": "The North Sea Marine Protected Areas Fishing Gear Byelaw 2024 (draft)",
+      "publisher": "Marine Management Organisation (GOV.UK)",
+      "date": "2025-06-09",
+      "accessed": "2026-12-12",
+      "url": "https://www.gov.uk/government/publications/the-north-sea-marine-protected-areas-fishing-gear-byelaw-2024"
+    },
+    {
+      "id": "eu-action-plan",
+      "title": "Action plan: Protecting and restoring marine ecosystems for sustainable and resilient fisheries",
+      "publisher": "European Commission, DG Maritime Affairs and Fisheries",
+      "date": "2023-02-21",
+      "accessed": "2026-12-12",
+      "url": "https://oceans-and-fisheries.ec.europa.eu/ocean-health/action-plan-protecting-and-restoring-marine-ecosystems-sustainable-and-resilient-fisheries_en"
+    }
+  ],
+  "attribution": [
+    "Fishing data: Powered by Global Fishing Watch (AIS industrial fleets only; small vessels and vessels without AIS are missing)."
+  ]
+}

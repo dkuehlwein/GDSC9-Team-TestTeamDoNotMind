@@ -1,0 +1,111 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground); }
+    #cls-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .cls-full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #cls-ring { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #cls-users { position: absolute; left: 192px; top: 330px; width: 720px; }
+    #cls-people { display: flex; justify-content: space-between; }
+    .who { width: 170px; text-align: center; }
+    .who svg { width: 104px; height: 104px; }
+    .who div { margin-top: 10px; font-weight: 500; font-size: 28px; color: var(--color-ink); }
+    #cls-bar { margin-top: 30px; height: 76px; border-radius: 14px; background: var(--color-navy); color: #ffffff;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 32px; }
+    #cls-card { position: absolute; inset: 0; background: var(--color-ground); }
+    #cls-lock { position: absolute; left: 0; right: 0; top: 430px; display: flex; align-items: center; justify-content: center; gap: 28px; }
+    #cls-logo { width: 128px; height: 128px; }
+    #cls-name-box { overflow: hidden; }
+    #cls-name { font-weight: 700; font-size: 72px; letter-spacing: -0.02em; color: var(--color-heading); white-space: nowrap; }
+    #cls-rel { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 600px; padding: 16px 34px; border-radius: 12px;
+      background: var(--color-accent); color: #ffffff; font-weight: 700; font-size: 36px; white-space: nowrap; }
+    .cls-credit { position: absolute; right: 24px; bottom: 16px; font-size: 20px; color: #44566a;
+      background: rgba(255,255,255,0.75); padding: 2px 8px; border-radius: 4px; }
+  </style>
+  <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
+    <div id="cls-stage" data-layout-allow-overflow>
+      <img id="cls-still" class="clip cls-full" src="assets/map/pullback-last.png" data-start="2.9" data-duration="7.1" data-track-index="0" alt="" />
+      <video id="cls-pull" class="clip cls-full" src="assets/map/pullback.mp4" data-start="0" data-duration="3" data-track-index="1" muted playsinline></video>
+      <!-- When the pull-back ends, the flat app globe turns into the lit 3D globe and keeps turning. -->
+      <canvas id="cls-3d" class="cls-full" width="1920" height="1080"></canvas>
+      <svg id="cls-ring" viewBox="0 0 1920 1080" data-layout-allow-overflow>
+        <g transform="rotate(-90 960 540)">
+          <circle id="cls-track" cx="960" cy="540" r="350" fill="none" stroke="#b9c6d2" stroke-width="10" pathLength="100" stroke-dasharray="0 100" />
+          <circle id="cls-arc" cx="960" cy="540" r="350" fill="none" stroke="#1d8a4f" stroke-width="18" pathLength="100" stroke-dasharray="0 100" />
+        </g>
+        <!-- 30 % mark at 108 degrees -->
+        <line id="cls-tick" x1="1286.4" y1="646.1" x2="1327.4" y2="659.4" stroke="#0d3550" stroke-width="5" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div class="cls-credit" data-layout-ignore>Map: Ocean Protection Gaps · basemap © OpenStreetMap</div>
+    <div id="cls-users">
+      <div id="cls-people">
+        <div class="who"><svg viewBox="0 0 48 48" fill="none" stroke="#0d3550" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="14" r="7"/><path d="M6 42c0-9 6-15 14-15 3 0 6 1 8 3"/><circle cx="35" cy="34" r="6"/><path d="M39.5 38.5L44 43"/></svg><div>Researcher</div></div>
+        <div class="who"><svg viewBox="0 0 48 48" fill="none" stroke="#0d3550" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="14" r="7"/><path d="M4 42c0-9 6-15 14-15s14 6 14 15"/><rect x="32" y="22" width="12" height="16" rx="2"/><path d="M35 27h6M35 31h6"/></svg><div>Policymaker</div></div>
+        <div class="who"><svg viewBox="0 0 48 48" fill="none" stroke="#0d3550" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12l14-6 14 6-14 6z"/><path d="M38 12v8"/><circle cx="24" cy="22" r="6"/><path d="M10 44c0-8 6-13 14-13s14 5 14 13"/></svg><div>Student</div></div>
+        <div class="who"><svg viewBox="0 0 48 48" fill="none" stroke="#0d3550" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="32" height="26" rx="7"/><path d="M24 6v6"/><circle cx="18" cy="25" r="2.5" fill="#0d3550"/><circle cx="30" cy="25" r="2.5" fill="#0d3550"/><path d="M18 32h12"/></svg><div>AI agent</div></div>
+      </div>
+      <div id="cls-bar">The same evidence for everyone</div>
+    </div>
+    <div id="cls-card">
+      <div id="cls-lock">
+        <svg id="cls-logo" viewBox="0 0 32 32" aria-hidden="true">
+          <circle id="cls-disc" cx="16" cy="16" r="15" fill="#0d3e60" />
+          <path id="cls-w1" d="M4 19c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" />
+          <path id="cls-w2" d="M7 13c3-2 6 2 9 0s6 2 9 0" fill="none" stroke="#5c98c2" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" />
+        </svg>
+        <div id="cls-name-box"><div id="cls-name">Ocean Protection Gaps</div></div>
+      </div>
+      <div id="cls-rel"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const D = window.FILM_DATA;
+      const p1 = D.world.protected * 100;
+      // Call to action (no URL: the end card shows the name only, 2026-12-15).
+      document.getElementById("cls-rel").textContent = "Find the gaps in your waters";
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(["#cls-users", "#cls-tick", "#cls-card"], { opacity: 0 });
+      // The 3D globe takes over from the bake's last frame (same view, flat light), then lights
+      // up and turns slowly east under the closing lines.
+      const P = [178.249, -17.602];
+      const io = gsap.parseEase("power1.inOut");
+      const clamp = (x) => Math.min(1, Math.max(0, x));
+      const g = window.Globe3D(document.getElementById("cls-3d"), {
+        texture: "assets/globe/world-gaps.jpg",
+        cx: 955, cy: 540, radius: 324, // the pull-back's last frame, measured
+      });
+      const clock = { t: 0 };
+      const draw = () => {
+        const t = clock.t;
+        const k = io(clamp((t - 2.95) / 7.05));
+        g.draw({ lng: P[0] + 32 * k, lat: P[1] + 9 * k, light: io(clamp((t - 3.0) / 1.0)) });
+      };
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["close-globe"] = g.ready.then(draw);
+      gsap.set("#cls-3d", { opacity: 0 });
+      tl.fromTo(clock, { t: 0 }, { t: 10, duration: 10, ease: "none", onUpdate: draw }, 0);
+      tl.set("#cls-3d", { opacity: 1 }, 2.95);
+      // The pull-back starts on the frame the last scene ended on.
+      // The globe moves right; the whole-ocean ring returns, with today's 10 %.
+      tl.fromTo("#cls-stage", { x: 0 }, { x: 330, duration: 0.9, ease: "power2.inOut" }, 2.9);
+      tl.fromTo("#cls-track", { strokeDasharray: "0 100" }, { strokeDasharray: "100 0", duration: 1.0, ease: "power2.inOut" }, 3.2);
+      tl.fromTo("#cls-arc", { strokeDasharray: "0 100" }, { strokeDasharray: `${p1} ${100 - p1}`, duration: 0.8, ease: "power2.out" }, 3.6);
+      tl.to("#cls-tick", { opacity: 1, duration: 0.3 }, 4.0);
+      // Everyone works from the same evidence.
+      tl.to("#cls-users", { opacity: 1, duration: 0.01 }, 3.3);
+      tl.fromTo(".who", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.1 }, 3.2);
+      tl.fromTo("#cls-bar", { opacity: 0, scaleX: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "expo.out" }, 3.7);
+      // End card: the mark is drawn, the name wipes in beside it, held.
+      tl.to("#cls-users", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 6.3);
+      tl.to("#cls-card", { opacity: 1, duration: 0.4, ease: "power1.inOut" }, 6.5);
+      tl.fromTo("#cls-disc", { scale: 0, transformOrigin: "16px 16px" }, { scale: 1, duration: 0.55, ease: "back.out(1.6)" }, 6.7);
+      tl.fromTo("#cls-w2", { strokeDashoffset: 101 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 6.95);
+      tl.fromTo("#cls-w1", { strokeDashoffset: 101 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 7.05);
+      tl.fromTo("#cls-name", { clipPath: "inset(0 100% 0 0)", x: -20 }, { clipPath: "inset(0 0% 0 0)", x: 0, duration: 0.6, ease: "power3.out" }, 7.1);
+      tl.fromTo("#cls-rel", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 7.4);
+      window.__timelines["close"] = tl;
+    })();
+  </script>
+</template>

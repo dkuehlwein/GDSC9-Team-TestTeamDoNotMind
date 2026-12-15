@@ -1,0 +1,140 @@
+{
+  "dataset_id": "coral-reefs",
+  "checked": 18429,
+  "generated_at": "2026-12-15T03:44:48+00:00",
+  "adapter_version": "1.0.0",
+  "categories": {
+    "uniqueness": {
+      "count": 10,
+      "by_check": {
+        "duplicate_feature_id": 0,
+        "exact_duplicate": 0,
+        "near_duplicate": 0,
+        "shared_geometry": 10
+      },
+      "fixed": 0,
+      "flagged": 10,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "coral-reefs:py94",
+          "defect_type": "shared_geometry",
+          "action": "flagged",
+          "detail": "same geometry as coral-reefs:py127"
+        },
+        {
+          "feature_id": "coral-reefs:py127",
+          "defect_type": "shared_geometry",
+          "action": "flagged",
+          "detail": "same geometry as coral-reefs:py94"
+        },
+        {
+          "feature_id": "coral-reefs:py4917",
+          "defect_type": "shared_geometry",
+          "action": "flagged",
+          "detail": "same geometry as coral-reefs:py4918"
+        },
+        {
+          "feature_id": "coral-reefs:py4918",
+          "defect_type": "shared_geometry",
+          "action": "flagged",
+          "detail": "same geometry as coral-reefs:py4917"
+        },
+        {
+          "feature_id": "coral-reefs:py8012",
+          "defect_type": "shared_geometry",
+          "action": "flagged",
+          "detail": "same geometry as coral-reefs:py8218"
+        }
+      ],
+      "by_type": {
+        "shared_geometry": {
+          "count": 10,
+          "fixed": 0,
+          "flagged": 10,
+          "quarantined": 0
+        }
+      }
+    },
+    "completeness": {
+      "count": 0,
+      "by_check": {
+        "missing_geometry": 0,
+        "missing_name": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "referential_consistency": {
+      "count": 0,
+      "by_check": {
+        "invalid_iso3": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "outliers": {
+      "count": 1450,
+      "by_check": {
+        "coordinates_out_of_range": 0,
+        "invalid_geometry": 1450
+      },
+      "fixed": 1450,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "coral-reefs:py57",
+          "defect_type": "invalid_geometry",
+          "action": "fixed",
+          "detail": "Ring Self-intersection"
+        },
+        {
+          "feature_id": "coral-reefs:py59",
+          "defect_type": "invalid_geometry",
+          "action": "fixed",
+          "detail": "Ring Self-intersection"
+        },
+        {
+          "feature_id": "coral-reefs:py142",
+          "defect_type": "invalid_geometry",
+          "action": "fixed",
+          "detail": "Ring Self-intersection"
+        },
+        {
+          "feature_id": "coral-reefs:py148",
+          "defect_type": "invalid_geometry",
+          "action": "fixed",
+          "detail": "Ring Self-intersection"
+        },
+        {
+          "feature_id": "coral-reefs:py152",
+          "defect_type": "invalid_geometry",
+          "action": "fixed",
+          "detail": "Ring Self-intersection"
+        }
+      ],
+      "by_type": {
+        "invalid_geometry": {
+          "count": 1450,
+          "fixed": 1450,
+          "flagged": 0,
+          "quarantined": 0
+        }
+      }
+    }
+  },
+  "notes": [
+    "WCMC008_CoralReef2021_Py_v4_1.gpkg: 17504 polygons; WCMC008_CoralReef2021_Pt_v4_1.geojson: 925 points"
+  ],
+  "raw_count": 18429,
+  "kept_count": 18429,
+  "quarantined_count": 0,
+  "quarantine_file": null
+}

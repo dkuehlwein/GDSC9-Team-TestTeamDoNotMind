@@ -1,0 +1,174 @@
+{
+  "dataset_id": "isra",
+  "checked": 989,
+  "generated_at": "2026-12-15T02:12:49+00:00",
+  "adapter_version": "1.0.0",
+  "categories": {
+    "uniqueness": {
+      "count": 0,
+      "by_check": {
+        "duplicate_feature_id": 0,
+        "exact_duplicate": 0,
+        "near_duplicate": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "completeness": {
+      "count": 0,
+      "by_check": {
+        "missing_geometry": 0,
+        "missing_name": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "referential_consistency": {
+      "count": 18,
+      "by_check": {
+        "buffer_named_as_isra": 3,
+        "invalid_iso3": 0,
+        "name_differs_from_table": 2,
+        "region_label_unnumbered": 12,
+        "wrong_isra_code": 1
+      },
+      "fixed": 18,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "isra:ISRA13TBW1317",
+          "defect_type": "buffer_named_as_isra",
+          "action": "fixed",
+          "detail": "the outer ring carries the ISRA name; treated as the recommended buffer"
+        },
+        {
+          "feature_id": "isra:ISRA7OMN0423",
+          "defect_type": "wrong_isra_code",
+          "action": "fixed",
+          "detail": "2 polygon(s) moved from ISRA7OMN0415: Muscat (Gulf of Oman coast, ~23.6 N) drawn under the Gulf of Masirah code (Arabian Sea, ~20 N)"
+        },
+        {
+          "feature_id": "isra:ISRA7OMN0415",
+          "defect_type": "name_differs_from_table",
+          "action": "fixed",
+          "detail": "'Muscat ISRA' -> 'Gulf of Masirah ISRA'"
+        },
+        {
+          "feature_id": "isra:ISRA1ISL0750",
+          "defect_type": "region_label_unnumbered",
+          "action": "fixed",
+          "detail": "'Polar Waters' -> 'Region 01 – Polar Waters'"
+        },
+        {
+          "feature_id": "isra:ISRA9IDN0655",
+          "defect_type": "buffer_named_as_isra",
+          "action": "fixed",
+          "detail": "the outer ring carries the ISRA name; treated as the recommended buffer"
+        }
+      ],
+      "by_type": {
+        "buffer_named_as_isra": {
+          "count": 3,
+          "fixed": 3,
+          "flagged": 0,
+          "quarantined": 0
+        },
+        "wrong_isra_code": {
+          "count": 1,
+          "fixed": 1,
+          "flagged": 0,
+          "quarantined": 0
+        },
+        "name_differs_from_table": {
+          "count": 2,
+          "fixed": 2,
+          "flagged": 0,
+          "quarantined": 0
+        },
+        "region_label_unnumbered": {
+          "count": 12,
+          "fixed": 12,
+          "flagged": 0,
+          "quarantined": 0
+        }
+      }
+    },
+    "outliers": {
+      "count": 1019,
+      "by_check": {
+        "coordinate_float_noise_clamped": 5,
+        "coordinates_out_of_range": 0,
+        "invalid_geometry": 25,
+        "z_coordinate_dropped": 989
+      },
+      "fixed": 1019,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "isra:ISRA1ATA0711",
+          "defect_type": "z_coordinate_dropped",
+          "action": "fixed"
+        },
+        {
+          "feature_id": "isra:ISRA1ATA0711",
+          "defect_type": "coordinate_float_noise_clamped",
+          "action": "fixed"
+        },
+        {
+          "feature_id": "isra:ISRA3ESP0218",
+          "defect_type": "invalid_geometry",
+          "action": "fixed",
+          "detail": "Ring Self-intersection"
+        },
+        {
+          "feature_id": "isra:ISRA1BNJ0710",
+          "defect_type": "z_coordinate_dropped",
+          "action": "fixed"
+        },
+        {
+          "feature_id": "isra:ISRA1CAN0698",
+          "defect_type": "z_coordinate_dropped",
+          "action": "fixed"
+        }
+      ],
+      "by_type": {
+        "z_coordinate_dropped": {
+          "count": 989,
+          "fixed": 989,
+          "flagged": 0,
+          "quarantined": 0
+        },
+        "coordinate_float_noise_clamped": {
+          "count": 5,
+          "fixed": 5,
+          "flagged": 0,
+          "quarantined": 0
+        },
+        "invalid_geometry": {
+          "count": 25,
+          "fixed": 25,
+          "flagged": 0,
+          "quarantined": 0
+        }
+      }
+    }
+  },
+  "notes": [
+    "isra_all.shp: 1978 polygons (992 named as ISRA, 986 recommended buffers); isra_all.csv: 989 ISRAs",
+    "geometries simplified at 0.0001 deg (~11 m): 10,612,672 -> 2,252,569 vertices (a size reduction, not a defect)",
+    "marine scope: 968 of 989 ISRAs kept (part at sea >= 0.01 km2 and >= 5% of the site, clipped to the sea); 21 outside the scope (inland waters), not defects: {'no_sea_part': 18, 'sea_share_below_5pct': 2, 'sea_part_below_0.01_km2': 1}",
+    "recommended buffers are not ISRAs and are left out of maps and statistics (not defects)"
+  ],
+  "raw_count": 989,
+  "kept_count": 968,
+  "quarantined_count": 0,
+  "quarantine_file": null
+}

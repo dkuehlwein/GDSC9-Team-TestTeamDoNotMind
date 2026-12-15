@@ -1,0 +1,73 @@
+{
+  "sources": {
+    "iuu-index": {
+      "record_count": 24320,
+      "countries": 154
+    },
+    "dark-sar": {
+      "record_count": 2767,
+      "eez_years": 2565,
+      "countries": 202
+    },
+    "ohi": {
+      "record_count": 341124,
+      "regions": 222
+    },
+    "wdi": {
+      "record_count": 1330,
+      "indicators": [
+        "NY.GDP.PCAP.CD",
+        "ER.FSH.CAPT.MT",
+        "ER.FSH.AQUA.MT",
+        "SP.POP.TOTL",
+        "ER.MRN.PTMR.ZS"
+      ]
+    },
+    "ports": {
+      "record_count": 3669
+    },
+    "vents": {
+      "record_count": 721,
+      "activity": {
+        "active, inferred": 362,
+        "active, confirmed": 304,
+        "inactive": 55
+      }
+    },
+    "isa-nodules": {
+      "record_count": 72,
+      "file": "isa_polymetallic_nodules.geojson"
+    },
+    "isa-sulfides": {
+      "record_count": 7723,
+      "file": "isa_polymetallic_sulfides_2024.geojson"
+    },
+    "isa-crusts": {
+      "record_count": 501,
+      "file": "isa_cobalt_crusts_2024.geojson"
+    },
+    "isa-apei": {
+      "record_count": 13,
+      "file": "isa_ccz_apei_2022.geojson"
+    },
+    "seamounts": {
+      "record_count": 9951
+    },
+    "meow-ppow": {
+      "record_count": 269
+    },
+    "coral-reefs": {
+      "record_count": 18429
+    },
+    "wgi": {
+      "record_count": 33682,
+      "economies": 216
+    },
+    "shipping": {
+      "record_count": 202600751,
+      "cells": 3000904
+    },
+    "obis-speciesgrids": 42707553
+  },
+  "generated_at": "2026-12-15T04:48:24+00:00"
+}

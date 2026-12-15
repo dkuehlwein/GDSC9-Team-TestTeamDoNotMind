@@ -1,0 +1,199 @@
+{
+  "dataset_id": "eez",
+  "checked": 572,
+  "generated_at": "2026-12-15T01:40:09+00:00",
+  "adapter_version": "1.0.0",
+  "categories": {
+    "uniqueness": {
+      "count": 28,
+      "by_check": {
+        "duplicate_feature_id": 0,
+        "exact_duplicate": 0,
+        "near_duplicate": 0,
+        "unit_overlap_removed": 28
+      },
+      "fixed": 28,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "unit:25521",
+          "defect_type": "unit_overlap_removed",
+          "action": "fixed",
+          "detail": "-20,205.4 km2 covered by unit 49627,49626"
+        },
+        {
+          "feature_id": "unit:25343",
+          "defect_type": "unit_overlap_removed",
+          "action": "fixed",
+          "detail": "-23.8 km2 covered by unit 49649"
+        },
+        {
+          "feature_id": "unit:25353",
+          "defect_type": "unit_overlap_removed",
+          "action": "fixed",
+          "detail": "-29,308.8 km2 covered by unit 49643"
+        },
+        {
+          "feature_id": "unit:25362",
+          "defect_type": "unit_overlap_removed",
+          "action": "fixed",
+          "detail": "-6,575.7 km2 covered by unit 49646,25347"
+        },
+        {
+          "feature_id": "unit:25303",
+          "defect_type": "unit_overlap_removed",
+          "action": "fixed",
+          "detail": "-6,601.4 km2 covered by unit 49650"
+        }
+      ],
+      "by_type": {
+        "unit_overlap_removed": {
+          "count": 28,
+          "fixed": 28,
+          "flagged": 0,
+          "quarantined": 0
+        }
+      }
+    },
+    "completeness": {
+      "count": 0,
+      "by_check": {
+        "missing_geometry": 0,
+        "missing_name": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "referential_consistency": {
+      "count": 48,
+      "by_check": {
+        "invalid_iso3": 0,
+        "iso3_not_in_m49": 4,
+        "territory_iso3_missing": 44
+      },
+      "fixed": 48,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "unit:25627",
+          "defect_type": "territory_iso3_missing",
+          "action": "fixed",
+          "detail": "Macquarie Island -> sovereigns AUS"
+        },
+        {
+          "feature_id": "unit:25465",
+          "defect_type": "iso3_not_in_m49",
+          "action": "fixed",
+          "detail": "TWN -> Asia / Eastern Asia (fallback)"
+        },
+        {
+          "feature_id": "unit:25510",
+          "defect_type": "territory_iso3_missing",
+          "action": "fixed",
+          "detail": "Trindade -> sovereigns BRA"
+        },
+        {
+          "feature_id": "unit:25662",
+          "defect_type": "territory_iso3_missing",
+          "action": "fixed",
+          "detail": "Easter Island -> sovereigns CHL"
+        },
+        {
+          "feature_id": "unit:49686",
+          "defect_type": "territory_iso3_missing",
+          "action": "fixed",
+          "detail": "Bajo Nuevo Bank -> sovereigns COL"
+        }
+      ],
+      "by_type": {
+        "territory_iso3_missing": {
+          "count": 44,
+          "fixed": 44,
+          "flagged": 0,
+          "quarantined": 0
+        },
+        "iso3_not_in_m49": {
+          "count": 4,
+          "fixed": 4,
+          "flagged": 0,
+          "quarantined": 0
+        }
+      }
+    },
+    "outliers": {
+      "count": 88,
+      "by_check": {
+        "area_differs_from_source": 4,
+        "coordinate_float_noise_clamped": 11,
+        "coordinates_out_of_range": 0,
+        "invalid_geometry": 73
+      },
+      "fixed": 84,
+      "flagged": 4,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "unit:25636",
+          "defect_type": "coordinate_float_noise_clamped",
+          "action": "fixed"
+        },
+        {
+          "feature_id": "unit:25180",
+          "defect_type": "invalid_geometry",
+          "action": "fixed",
+          "detail": "Ring Self-intersection"
+        },
+        {
+          "feature_id": "unit:49626",
+          "defect_type": "area_differs_from_source",
+          "action": "flagged",
+          "detail": "geodesic 109 vs AREA_KM2 122"
+        },
+        {
+          "feature_id": "unit:25714",
+          "defect_type": "coordinate_float_noise_clamped",
+          "action": "fixed"
+        },
+        {
+          "feature_id": "unit:26560",
+          "defect_type": "coordinate_float_noise_clamped",
+          "action": "fixed"
+        }
+      ],
+      "by_type": {
+        "coordinate_float_noise_clamped": {
+          "count": 11,
+          "fixed": 11,
+          "flagged": 0,
+          "quarantined": 0
+        },
+        "invalid_geometry": {
+          "count": 73,
+          "fixed": 73,
+          "flagged": 0,
+          "quarantined": 0
+        },
+        "area_differs_from_source": {
+          "count": 4,
+          "fixed": 0,
+          "flagged": 4,
+          "quarantined": 0
+        }
+      }
+    }
+  },
+  "notes": [
+    "572 pieces, 282 EEZs, 101 IHO seas, 26 high-seas pieces (222,503,992 of 362,893,753 km2 by AREA_KM2)",
+    "71 pieces with a second sovereign (joint regimes and overlapping claims), 89 with a territory ISO3 different from the sovereign",
+    "28 pieces cut where a joint regime or claim piece covers them: 228,440 km2 now counted once"
+  ],
+  "raw_count": 572,
+  "kept_count": 572,
+  "quarantined_count": 0,
+  "quarantine_file": null
+}

@@ -1,0 +1,88 @@
+{
+  "layers": [
+    {
+      "layer_id": "wdpa.mpa.designated",
+      "dataset_id": "wdpa-mpa",
+      "category": "protected",
+      "label": "WDPA marine protected areas (designated, inscribed, established)",
+      "added_in": "2026-11-14.2"
+    },
+    {
+      "layer_id": "wdpa.mpa.proposed",
+      "dataset_id": "wdpa-mpa",
+      "category": "protected",
+      "label": "WDPA marine protected areas (proposed)",
+      "added_in": "2026-11-14.2"
+    },
+    {
+      "layer_id": "wdpa.oecm",
+      "dataset_id": "wdpa-oecm",
+      "category": "protected",
+      "label": "OECMs (other effective area-based conservation measures)",
+      "added_in": "2026-11-14.2"
+    },
+    {
+      "layer_id": "mpatlas.full",
+      "dataset_id": "mpatlas",
+      "category": "protected",
+      "label": "MPAtlas fully protected zones",
+      "added_in": "2026-11-14.2"
+    },
+    {
+      "layer_id": "mpatlas.high",
+      "dataset_id": "mpatlas",
+      "category": "protected",
+      "label": "MPAtlas highly protected zones",
+      "added_in": "2026-11-14.2"
+    },
+    {
+      "layer_id": "mpatlas.other",
+      "dataset_id": "mpatlas",
+      "category": "protected",
+      "label": "MPAtlas less protected zones (light, minimal or incompatible)",
+      "added_in": "2026-11-14.2"
+    },
+    {
+      "layer_id": "ebsa",
+      "dataset_id": "ebsa",
+      "category": "important",
+      "label": "Ecologically or Biologically Significant Marine Areas",
+      "added_in": "2026-11-14.2"
+    },
+    {
+      "layer_id": "imma",
+      "dataset_id": "imma",
+      "category": "important",
+      "label": "Important Marine Mammal Areas (IUCN)",
+      "added_in": "2026-11-14.2"
+    },
+    {
+      "layer_id": "kba",
+      "dataset_id": "kba",
+      "category": "important",
+      "label": "Key Biodiversity Areas (marine part)",
+      "added_in": "2026-11-21.1"
+    },
+    {
+      "layer_id": "isra",
+      "dataset_id": "isra",
+      "category": "important",
+      "label": "Important Shark and Ray Areas (marine part)",
+      "added_in": "2026-12-05.1"
+    },
+    {
+      "layer_id": "mpatlas.unassessed",
+      "dataset_id": "mpatlas",
+      "category": "protected",
+      "label": "MPAtlas zones with no protection level yet (unassessed)",
+      "added_in": "2026-12-13.1"
+    },
+    {
+      "layer_id": "mpatlas.unresolved",
+      "dataset_id": "mpatlas",
+      "category": "protected",
+      "label": "MPAtlas zones whose level cannot be placed (one shape, conflicting levels)",
+      "added_in": "2026-12-15.1"
+    }
+  ]
+}

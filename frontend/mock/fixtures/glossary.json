@@ -1,0 +1,93 @@
+[
+ {
+  "id": "eez",
+  "term": "EEZ (Exclusive Economic Zone)",
+  "text": "The sea up to 200 nautical miles (370 km) from a country's coast, where that country has rights over fishing, energy and other resources. The map shows each country's EEZ waters; a country's figures cover its EEZ, with or without its overseas territories."
+ },
+ {
+  "id": "iho",
+  "term": "IHO sea",
+  "text": "A named sea or ocean area as defined by the International Hydrographic Organization, for example the North Sea or the Coral Sea. You can search for one by name; its figures cover every EEZ and high-seas part inside it."
+ },
+ {
+  "id": "high_seas",
+  "term": "High seas",
+  "text": "Ocean beyond every country's EEZ, under no single country's jurisdiction. Search 'high seas' to see it as a whole or per ocean basin."
+ },
+ {
+  "id": "un_region",
+  "term": "UN region",
+  "text": "A geographic grouping of countries from the UN M49 standard, for example Oceania or Latin America and the Caribbean. A region's sea area is the EEZs of its countries."
+ },
+ {
+  "id": "mpa",
+  "term": "MPA (marine protected area)",
+  "text": "Marine protected areas (MPAs): areas at sea that a government has designated to conserve nature, from the World Database on Protected Areas. Proposed sites are a separate layer and are not counted as protected.",
+  "dataset_id": "wdpa-mpa",
+  "status": "available"
+ },
+ {
+  "id": "oecm",
+  "term": "OECM (other effective area-based conservation measure)",
+  "text": "OECMs (other effective area-based conservation measures): areas that are not protected areas but are managed in a way that conserves nature in the long term, such as some fishery closures. Counted as protected together with MPAs.",
+  "dataset_id": "wdpa-oecm",
+  "status": "available"
+ },
+ {
+  "id": "mpatlas_levels",
+  "term": "MPAtlas protection levels",
+  "text": "How strongly MPA zones protect nature, rated with The MPA Guide: fully, highly, lightly or minimally protected. MPAtlas has assessed only part of the world's MPAs; elsewhere the level is not assessed.",
+  "dataset_id": "mpatlas",
+  "status": "available"
+ },
+ {
+  "id": "ebsa",
+  "term": "EBSA (Ecologically or Biologically Significant Marine Area)",
+  "text": "EBSAs (Ecologically or Biologically Significant Marine Areas): areas that expert workshops of the Convention on Biological Diversity described as especially important for ocean life, for example for feeding, breeding or rare habitats. A scientific description, not a protection status.",
+  "dataset_id": "ebsa",
+  "status": "available"
+ },
+ {
+  "id": "imma",
+  "term": "IMMA (Important Marine Mammal Area)",
+  "text": "IMMAs (Important Marine Mammal Areas): habitats that matter for whales, dolphins, seals and other marine mammals, identified by the IUCN Marine Mammal Protected Areas Task Force. Not a protection status.",
+  "dataset_id": "imma",
+  "status": "available"
+ },
+ {
+  "id": "kba",
+  "term": "KBA (Key Biodiversity Area), marine part",
+  "text": "KBAs (Key Biodiversity Areas): sites that contribute significantly to the global persistence of biodiversity, on land, in fresh water and at sea. Only the part of each KBA at sea is used here. Not a protection status.",
+  "dataset_id": "kba",
+  "status": "available"
+ },
+ {
+  "id": "isra",
+  "term": "ISRA (Important Shark and Ray Area)",
+  "text": "ISRAs (Important Shark and Ray Areas): habitats that matter for sharks, rays and chimaeras, identified by the IUCN SSC Shark Specialist Group. Not a protection status. Coming 2026-12-05.",
+  "dataset_id": "isra",
+  "status": "upcoming"
+ },
+ {
+  "id": "important_area",
+  "term": "Important area",
+  "text": "An area flagged as ecologically important by a scientific dataset: EBSA, IMMA, KBA (KBAs: marine part only), and later ISRA (2026-12-05). A missing protection status does not mean an area is not important."
+ },
+ {
+  "id": "should_be_protected",
+  "term": "Should be protected",
+  "text": "The map's category for important areas (EBSA, IMMA, KBA, ...): areas that matter most for ocean life. It says why an area matters, not whether it is already protected; 'Already protected' is the category for MPAs and OECMs, and a gap is an important area that is not yet protected."
+ },
+ {
+  "id": "gap",
+  "term": "Gap",
+  "text": "An important area that is under 0.1% protected: less than 0.1% of its area lies inside an MPA or OECM (the official 'no overlap' rule, ignoring slivers along the edges). A gap is an indicative finding about overlap, not a recommendation to protect the area."
+ },
+ {
+  "id": "pressure",
+  "term": "Pressure",
+  "text": "Human pressure on the ocean, starting with fishing effort from Global Fishing Watch (vessel tracking). Coming 2026-12-05. Until then the pressure level is 'not available yet', never 0.",
+  "dataset_id": "gfw",
+  "status": "upcoming"
+ }
+]

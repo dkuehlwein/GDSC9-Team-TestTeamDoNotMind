@@ -1,0 +1,130 @@
+{
+  "generated_at": "2026-12-15T02:12:50+00:00",
+  "sources": {
+    "eez_units": 572,
+    "wdpa_polygons": 17524,
+    "wdpa_points": 480,
+    "mpatlas": 1567,
+    "ebsa": 336,
+    "imma": 323,
+    "kba": 16509,
+    "gfw": 123167746,
+    "isra": 989
+  },
+  "total_record_count": 123205474,
+  "upcoming": {},
+  "details": {
+    "eez_units": {
+      "record_count": 572,
+      "high_seas_count": 26,
+      "eez_count": 282,
+      "iho_sea_count": 101,
+      "total_area_km2_geodesic": 362665265.2
+    },
+    "wdpa_polygons": {
+      "record_count": 17524,
+      "missing_name_count": 0,
+      "missing_iso3_count": 0,
+      "duplicate_site_id_count": 276,
+      "duplicate_site_pid_count": 0,
+      "invalid_geometry_count": 0,
+      "oecm_count": 181,
+      "proposed_count": 205
+    },
+    "wdpa_points": {
+      "record_count": 480,
+      "missing_name_count": 0,
+      "missing_iso3_count": 0,
+      "duplicate_site_id_count": 0,
+      "duplicate_site_pid_count": 0,
+      "invalid_geometry_count": 0,
+      "oecm_count": 107,
+      "proposed_count": 13,
+      "with_reported_area_count": 409
+    },
+    "mpatlas": {
+      "record_count": 1567,
+      "layers": {
+        "MPA_zone_designated_implemented_poly": 1567,
+        "MPA_zone_proposed_poly": 268,
+        "MPA_zone_proposed_point": 14,
+        "MPA_zone_designated_implemented_no_boundary": 25
+      },
+      "country_count": 78
+    },
+    "ebsa": {
+      "record_count": 336,
+      "files": {
+        "Arctic_EBSAs.zip": 11,
+        "Baltic_Sea_EBSAs.zip": 9,
+        "Black_Sea_and_Caspian_Sea_EBSAs.zip": 33,
+        "Eastern_Tropical_and_Temperate_Pacific_EBSAs.zip": 21,
+        "Mediterranean_EBSAs.zip": 15,
+        "North-East_Atlantic_EBSAs.zip": 17,
+        "North-East_Indian_Ocean_Region_EBSAs.zip": 10,
+        "North-West_Indian_Ocean_and_Adjacent_Gulf_Areas_EBSAs.zip": 30,
+        "North_Pacific_EBSAs.zip": 20,
+        "Northwest_Atlantic_EBSAs.zip": 7,
+        "Seas_of_East_Asia_EBSAs.zip": 34,
+        "South_East_Atlantic_EBSAs.zip": 44,
+        "South_Pacific_EBSAs.zip": 26,
+        "Southern_Indian_Ocean_EBSAs.zip": 39,
+        "Wider_Caribbean_and_Western_MidAtlantic_EBSAs.zip": 20
+      }
+    },
+    "imma": {
+      "record_count": 323,
+      "files": {
+        "iucn-imma.gpkg": 323
+      }
+    },
+    "kba": {
+      "record_count": 16509,
+      "files": {
+        "KBAsGlobal_2026_March_01_POL.shp": 16222,
+        "KBAsGlobal_2026_March_01_PNT.shp": 287
+      },
+      "marine_kept": 3216,
+      "out_of_scope": 13293,
+      "out_of_scope_by_reason": {
+        "no_sea_part": 11049,
+        "sea_part_below_1_km2": 1600,
+        "sea_share_below_5pct": 577,
+        "point_on_land": 67
+      }
+    },
+    "gfw": {
+      "record_count": 123167746,
+      "files": {
+        "fleet-monthly-csvs-10-v3-2012.zip": 2167311,
+        "fleet-monthly-csvs-10-v3-2013.zip": 3682151,
+        "fleet-monthly-csvs-10-v3-2014.zip": 4265078,
+        "fleet-monthly-csvs-10-v3-2015.zip": 5551724,
+        "fleet-monthly-csvs-10-v3-2016.zip": 7550756,
+        "fleet-monthly-csvs-10-v3-2017.zip": 9533652,
+        "fleet-monthly-csvs-10-v3-2018.zip": 11280131,
+        "fleet-monthly-csvs-10-v3-2019.zip": 11716412,
+        "fleet-monthly-csvs-10-v3-2020.zip": 12603878,
+        "fleet-monthly-csvs-10-v3-2021.zip": 12954173,
+        "fleet-monthly-csvs-10-v3-2022.zip": 13463690,
+        "fleet-monthly-csvs-10-v3-2023.zip": 14560171,
+        "fleet-monthly-csvs-10-v3-2024.zip": 13838619
+      }
+    },
+    "isra": {
+      "record_count": 989,
+      "files": {
+        "isra_all.shp": 1978,
+        "isra_all.csv": 989
+      },
+      "buffers_excluded": 986,
+      "marine_kept": 968,
+      "out_of_scope": 21,
+      "out_of_scope_by_reason": {
+        "no_sea_part": 18,
+        "sea_share_below_5pct": 2,
+        "sea_part_below_0.01_km2": 1
+      }
+    }
+  }
+}

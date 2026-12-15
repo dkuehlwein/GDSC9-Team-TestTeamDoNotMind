@@ -1,0 +1,333 @@
+{
+  "id": "park-far-away",
+  "order": 3,
+  "title": "The park far away",
+  "teaser": "Four remote atolls in the Marshall Islands need protection. But a park only works if someone can get there to check it.",
+  "place": {
+    "place_id": "country:MHL",
+    "name": "the Marshall Islands",
+    "map": {
+      "place": "country:MHL",
+      "layers": [
+        "kba",
+        "ports",
+        "wdpa-mpa",
+        "wdpa-oecm",
+        "gfw"
+      ]
+    }
+  },
+  "minutes": 6,
+  "story": "The Marshall Islands are a country of coral atolls spread across a huge area of the Pacific Ocean. About {num:mh_protected} of its sea is already protected. Four remote atolls are important wildlife areas with almost no protection. The country's ocean office can only afford a few patrol boats, and every trip far out to sea costs fuel and days of time.",
+  "goal": "Protect an important wildlife area with almost no protection that patrol boats can actually reach. A park that nobody can visit is a park on paper only.",
+  "steps": [
+    "Look at the four candidate atolls below. The \"Commercial ports\" layer shows the nearest harbours. Use \"Fly to\" to see each atoll.",
+    "Ask up to 2 questions. Choose carefully: you can't ask them all.",
+    "Open \"Full context\" under the map and add one clue to each of the three evidence slots.",
+    "Use \"Draw area\" on the map to draw your park, then press Submit."
+  ],
+  "candidates": [
+    {
+      "site_id": "kba:30991",
+      "name": "Bokak Atoll Marine",
+      "hint": "The most northern atoll, with no people living on it."
+    },
+    {
+      "site_id": "kba:30992",
+      "name": "Bikar Atoll Marine",
+      "hint": "A small, uninhabited atoll in the north."
+    },
+    {
+      "site_id": "kba:30993",
+      "name": "Taka Atoll Marine",
+      "hint": "A small atoll in the northern Ratak chain."
+    },
+    {
+      "site_id": "kba:30990",
+      "name": "Enewetok Atoll Marine",
+      "hint": "A large atoll in the far west, where people live."
+    }
+  ],
+  "slots": {
+    "wildlife": {
+      "question": "Why here?",
+      "help": "Add a clue from the Wildlife value card that shows nature here needs protection.",
+      "good": [
+        "seamounts.count",
+        "seamounts.protected_share",
+        "bioregions.under_10pct",
+        "ohi.spp",
+        "ohi.bd"
+      ],
+      "good_feedback": "Good clue: it shows there is important nature here that still needs protection.",
+      "weak_feedback": "This clue doesn't show much about what needs protection. Look for a clue about seamounts, species or habitats."
+    },
+    "human": {
+      "question": "What's the trade-off?",
+      "help": "Add a clue from the Human use card about distances or fishing.",
+      "good": [
+        "ports.distance_km_median",
+        "pressure_level",
+        "dark.fish_supply_kg_capita",
+        "ohi.ao",
+        "wdi.capture_fisheries_t"
+      ],
+      "good_feedback": "Good clue: it shows how people use this sea, or how far boats must travel to reach it.",
+      "weak_feedback": "This clue doesn't tell you much about fishing or travel. Look for a clue about distance to port or fishing."
+    },
+    "governance": {
+      "question": "Will it actually work?",
+      "help": "Add a clue from the Governance card that shows how well illegal fishing can be spotted and stopped.",
+      "good": [
+        "iuu.response",
+        "iuu.coastal",
+        "wgi.ge"
+      ],
+      "good_feedback": "Good clue: checking and stopping illegal fishing is what makes a park work, and that is hardest far out at sea.",
+      "weak_feedback": "This clue says little about checking who fishes in a park. Look for a clue about responding to illegal fishing."
+    }
+  },
+  "pings": {
+    "budget": 2,
+    "questions": [
+      {
+        "id": "coastguard",
+        "character": "Neijon, patrol boat officer",
+        "question": "How far can you go to check a park?",
+        "answer": "Half of our sea is more than {num:mh_port_km} km from the nearest port. Every trip far out takes days and a lot of fuel, so we can't visit the most distant places very often. A park close to a port is much easier to look after."
+      },
+      {
+        "id": "fisher",
+        "character": "Kabua, tuna fisher",
+        "question": "Where do the fishing boats go?",
+        "answer": "Boats with trackers fish about {num:mh_fishing} in all of our waters. Around Taka Atoll it's about {num:taka_fishing}, around Bikar about {num:bikar_fishing}, around Bokak about {num:bokak_fishing} and around Enewetak about {num:enewetak_fishing}."
+      },
+      {
+        "id": "biologist",
+        "character": "Dr. Lani, reef biologist",
+        "question": "Which atoll is biggest?",
+        "answer": "Bokak's important wildlife area is the biggest: {num:bokak_area}. Taka's is {num:taka_area}, Bikar's {num:bikar_area} and Enewetak's {num:enewetak_area}. None of the four has any real protection yet."
+      },
+      {
+        "id": "elder",
+        "character": "Iroij Lajin, atoll elder",
+        "question": "What do the outer atolls mean to people?",
+        "answer": "Our grandparents sailed to the outer atolls to collect seabird eggs and turtles, always taking only a little so there would be more next year. Rules only work when someone is there to keep them."
+      },
+      {
+        "id": "satellite",
+        "character": "Mina, satellite analyst",
+        "question": "Can satellites watch the parks instead?",
+        "answer": "Satellites help, but they mostly see boats that switch on their trackers, and many small boats have none. Someone still has to go out and check. That's why the distance from a port matters."
+      }
+    ]
+  },
+  "rules": {
+    "stars": [
+      {
+        "kind": "sites"
+      },
+      {
+        "kind": "port_max",
+        "max_km": 400
+      },
+      {
+        "kind": "evidence"
+      }
+    ],
+    "target_sites": [
+      "kba:30990",
+      "kba:30991",
+      "kba:30992",
+      "kba:30993"
+    ],
+    "min_target_sites": 1,
+    "min_share_of_site_inside": 0.5,
+    "min_new_share": 0.6
+  },
+  "expert": {
+    "title": "What an ocean planner might choose",
+    "explanation": "Taka Atoll or Enewetak Atoll. Both are important wildlife areas with almost no protection, and both are close enough to a port for patrol boats to visit. Taka is where more tracked boats fish ({num:taka_fishing}), so a park there would change the most. Bokak is the biggest atoll, but it is so far from any port that a park there would be hard to check.",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            168.91,
+            10.45
+          ],
+          [
+            170.32,
+            10.45
+          ],
+          [
+            170.32,
+            11.83
+          ],
+          [
+            168.91,
+            11.83
+          ],
+          [
+            168.91,
+            10.45
+          ]
+        ]
+      ]
+    },
+    "site_ids": [
+      "kba:30993"
+    ]
+  },
+  "attribution": [
+    "Fishing figures: Powered by Global Fishing Watch (AIS-tracked vessels only; small boats without trackers are not counted).",
+    "Ports: World Port Index (NGA)."
+  ],
+  "numbers": [
+    {
+      "id": "mh_protected",
+      "label": "Share of the Marshall Islands' waters inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "country:MHL"
+        ]
+      },
+      "path": "indicators[indicator=pct_protected].value",
+      "value": 0.002803,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "mh_fishing",
+      "label": "Tracked fishing in the Marshall Islands' waters per year (2020-2024 mean)",
+      "unit": "hours_per_year",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "country:MHL"
+        ]
+      },
+      "path": "indicators[indicator=pressure_level].fishing_hours_per_year",
+      "value": 110171.0,
+      "tolerance": 1.1017100000000002
+    },
+    {
+      "id": "mh_port_km",
+      "label": "Median distance to the nearest port over the Marshall Islands' waters",
+      "unit": "km",
+      "tool": "get_place_context",
+      "args": {
+        "place_id": "country:MHL"
+      },
+      "path": "cards.use_pressure.metrics[metric_id=ports.distance_km_median].value",
+      "value": 355.3,
+      "tolerance": 0.0035530000000000006
+    },
+    {
+      "id": "bokak_area",
+      "label": "Area of Bokak Atoll Marine KBA",
+      "unit": "km2",
+      "tool": "get_site",
+      "args": {
+        "dataset": "kba",
+        "site_id": "kba:30991"
+      },
+      "path": "area_km2",
+      "value": 65775.0,
+      "tolerance": 0.6577500000000001
+    },
+    {
+      "id": "bikar_area",
+      "label": "Area of Bikar Atoll Marine KBA",
+      "unit": "km2",
+      "tool": "get_site",
+      "args": {
+        "dataset": "kba",
+        "site_id": "kba:30992"
+      },
+      "path": "area_km2",
+      "value": 16084.5,
+      "tolerance": 0.16084500000000002
+    },
+    {
+      "id": "taka_area",
+      "label": "Area of Taka Atoll Marine KBA",
+      "unit": "km2",
+      "tool": "get_site",
+      "args": {
+        "dataset": "kba",
+        "site_id": "kba:30993"
+      },
+      "path": "area_km2",
+      "value": 17980.5,
+      "tolerance": 0.17980500000000002
+    },
+    {
+      "id": "enewetak_area",
+      "label": "Area of Enewetok Atoll Marine KBA",
+      "unit": "km2",
+      "tool": "get_site",
+      "args": {
+        "dataset": "kba",
+        "site_id": "kba:30990"
+      },
+      "path": "area_km2",
+      "value": 6860.87,
+      "tolerance": 0.06860870000000001
+    },
+    {
+      "id": "bokak_fishing",
+      "label": "Tracked fishing in Bokak Atoll Marine KBA per year",
+      "unit": "hours_per_year",
+      "tool": "get_site",
+      "args": {
+        "dataset": "kba",
+        "site_id": "kba:30991"
+      },
+      "path": "fishing_hours",
+      "value": 43.4084,
+      "tolerance": 0.00043408400000000005
+    },
+    {
+      "id": "bikar_fishing",
+      "label": "Tracked fishing in Bikar Atoll Marine KBA per year",
+      "unit": "hours_per_year",
+      "tool": "get_site",
+      "args": {
+        "dataset": "kba",
+        "site_id": "kba:30992"
+      },
+      "path": "fishing_hours",
+      "value": 680.336,
+      "tolerance": 0.0068033600000000005
+    },
+    {
+      "id": "taka_fishing",
+      "label": "Tracked fishing in Taka Atoll Marine KBA per year",
+      "unit": "hours_per_year",
+      "tool": "get_site",
+      "args": {
+        "dataset": "kba",
+        "site_id": "kba:30993"
+      },
+      "path": "fishing_hours",
+      "value": 812.038,
+      "tolerance": 0.00812038
+    },
+    {
+      "id": "enewetak_fishing",
+      "label": "Tracked fishing in Enewetok Atoll Marine KBA per year",
+      "unit": "hours_per_year",
+      "tool": "get_site",
+      "args": {
+        "dataset": "kba",
+        "site_id": "kba:30990"
+      },
+      "path": "fishing_hours",
+      "value": 1.2436,
+      "tolerance": 1.2436000000000001e-05
+    }
+  ],
+  "checked_release": "2026-12-15.2"
+}

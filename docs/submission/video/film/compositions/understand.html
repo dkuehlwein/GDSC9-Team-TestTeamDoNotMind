@@ -1,0 +1,99 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground); }
+    .und-stage { position: absolute; left: 260px; top: 0; width: 1920px; height: 1080px; }
+    .und-plate { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #und-ring { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    .ring-label { font: 700 34px var(--font-display), sans-serif; fill: var(--color-heading); }
+    #und-figs { position: absolute; left: 192px; top: 190px; width: 640px; }
+    .und-fig { margin-bottom: 44px; }
+    .und-num { font-weight: 700; font-size: 112px; line-height: 1; letter-spacing: -0.02em; }
+    .und-lab { display: flex; align-items: center; gap: 14px; margin-top: 10px;
+      font-weight: 500; font-size: 36px; line-height: 1.2; color: var(--color-ink); }
+    .sw { width: 26px; height: 26px; border-radius: 6px; flex: none; }
+    #und-scope { font-weight: 500; font-size: 30px; color: var(--color-ink-2); margin-bottom: 30px; }
+    #und-fiji { position: absolute; left: 0; top: 0; }
+    .und-fiji-label { font: 700 40px var(--font-display), sans-serif; fill: var(--color-heading);
+      paint-order: stroke; stroke: #ffffff; stroke-width: 8px; }
+    .und-credit { position: absolute; right: 24px; bottom: 16px; font-size: 20px; color: #44566a;
+      background: rgba(255,255,255,0.75); padding: 2px 8px; border-radius: 4px; }
+  </style>
+  <div id="root" data-composition-id="understand" data-width="1920" data-height="1080">
+    <div class="und-stage">
+      <img id="und-base" class="clip und-plate" src="assets/map/globe-base.png" data-start="0" data-duration="14" data-track-index="0" alt="" />
+      <div class="und-plate" id="und-desig-wrap"><img id="und-desig" class="clip und-plate" src="assets/map/globe-designated.png" data-start="0" data-duration="14" data-track-index="1" alt="" /></div>
+      <div class="und-plate" id="und-gaps-wrap"><img id="und-gaps" class="clip und-plate" src="assets/map/globe-gaps.png" data-start="0" data-duration="14" data-track-index="2" alt="" /></div>
+      <svg id="und-ring" viewBox="0 0 1920 1080" data-layout-allow-overflow>
+        <circle id="und-limb" cx="960" cy="540" r="404" fill="none" stroke="rgba(13,53,80,0.22)" stroke-width="2" />
+        <g id="und-ring-g" transform="rotate(-90 960 540)">
+          <circle cx="960" cy="540" r="440" fill="none" stroke="#b9c6d2" stroke-width="12" />
+          <circle id="und-arc-desig" cx="960" cy="540" r="440" fill="none" stroke="#1d8a4f" stroke-width="22"
+                  pathLength="100" stroke-dasharray="0 100" />
+          <circle id="und-arc-strong" cx="960" cy="540" r="440" fill="none" stroke="#3d1f8c" stroke-width="22"
+                  pathLength="100" stroke-dasharray="0 100" />
+        </g>
+        <g id="und-tick">
+          <line x1="1363.2" y1="671.0" x2="1408.9" y2="685.8" stroke="#0d3550" stroke-width="5" stroke-linecap="round" />
+          <text class="ring-label" x="1432" y="712">30%</text>
+        </g>
+        <!-- Fiji is the camera's centre, so it sits at the globe's centre -->
+        <circle id="und-fiji-ring" cx="960" cy="540" r="58" fill="none" stroke="#e2562b" stroke-width="7"
+                pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 960 540)" />
+        <text id="und-fiji-label" class="und-fiji-label" x="1032" y="486">Fiji</text>
+      </svg>
+    </div>
+    <div id="und-figs">
+      <div id="und-scope">Share of the whole ocean</div>
+      <div class="und-fig" id="und-fig1">
+        <div class="und-num" style="color: var(--color-mpa)"><span id="und-n1">0.0</span>%</div>
+        <div class="und-lab"><span class="sw" style="background: var(--color-mpa)"></span>protected on paper</div>
+      </div>
+      <div class="und-fig" id="und-fig2">
+        <div class="und-num" style="color: var(--color-strong)"><span id="und-n2">0.0</span>%</div>
+        <div class="und-lab"><span class="sw" style="background: var(--color-strong)"></span>confirmed strong protection</div>
+      </div>
+      <div class="und-fig" id="und-fig3">
+        <div class="und-lab" style="margin-top: 0"><span class="sw" style="background: var(--color-gap)"></span>wildlife areas with almost none</div>
+      </div>
+    </div>
+    <div class="und-credit" data-layout-ignore>Map: Ocean Protection Gaps · basemap © OpenStreetMap</div>
+  </div>
+  <script>
+    (function () {
+      const D = window.FILM_DATA;
+      const p1 = D.world.protected * 100; // 9.97
+      const p2 = D.world.strong * 100; // 3.55
+      const tl = gsap.timeline({ paused: true });
+      const n1 = document.getElementById("und-n1");
+      const n2 = document.getElementById("und-n2");
+      const c1 = { v: 0 }, c2 = { v: 0 };
+      tl.set(n1, { textContent: "0.0" }, 0);
+      tl.set(n2, { textContent: "0.0" }, 0);
+
+      // Designated areas switch on with the first number; the arc and the count move together.
+      tl.fromTo("#und-scope", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+      tl.fromTo("#und-fig1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.2);
+      tl.fromTo("#und-desig-wrap", { opacity: 0 }, { opacity: 1, duration: 1.1, ease: "power1.inOut" }, 0.3);
+      tl.fromTo("#und-arc-desig", { strokeDasharray: "0 100" }, { strokeDasharray: `${p1} ${100 - p1}`, duration: 1.4, ease: "power2.out" }, 0.4);
+      tl.fromTo(c1, { v: 0 }, { v: p1, duration: 1.4, ease: "power2.out", onUpdate: () => (n1.textContent = c1.v.toFixed(1)) }, 0.4);
+
+      // Strong protection is a part of it: the purple slice takes over the start of the green.
+      tl.fromTo("#und-fig2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 3.4);
+      tl.fromTo("#und-arc-strong", { strokeDasharray: "0 100" }, { strokeDasharray: `${p2} ${100 - p2}`, duration: 1.3, ease: "power2.out" }, 3.6);
+      tl.fromTo(c2, { v: 0 }, { v: p2, duration: 1.3, ease: "power2.out", onUpdate: () => (n2.textContent = c2.v.toFixed(1)) }, 3.6);
+
+      // Then the gaps light up across the ocean.
+      tl.fromTo("#und-gaps-wrap", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 6.2);
+      tl.fromTo("#und-fig3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 6.4);
+
+      // One gap: Fiji. The circle draws, the name lands.
+      tl.fromTo("#und-fiji-ring", { strokeDasharray: "0 100" }, { strokeDasharray: "100 0", duration: 0.8, ease: "power2.inOut" }, 9.2);
+      tl.fromTo("#und-fiji-label", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 9.7);
+
+      // Clear the stage for the dive: figures, ring and label go; the globe stays.
+      tl.to("#und-figs", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 12.6);
+      tl.to(["#und-ring-g", "#und-tick", "#und-fiji-label", "#und-limb"], { opacity: 0, duration: 0.4, ease: "power3.in" }, 13.0);
+      window.__timelines["understand"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,195 @@
+{
+  "id": "torres-strait",
+  "title": "Torres Strait: a treaty zone shared by Australia and Papua New Guinea",
+  "question": "In the waters Australia and Papua New Guinea manage together, who protects the dugongs and turtles, and why does the protection map show almost nothing?",
+  "case_type": "Joint regime: shared management under a treaty",
+  "place": {
+    "place_ids": [
+      "eez:21798"
+    ],
+    "site_ids": [
+      "imma:03ANSEIO202020IMMA"
+    ],
+    "map": {
+      "place": "eez:21798",
+      "site": "imma:03ANSEIO202020IMMA",
+      "lens": "gaps"
+    }
+  },
+  "summary": "The joint regime area in the Torres Strait ({num:joint_area}) has {num:joint_protected} inside designated MPAs, and the surrounding Central and Western Torres Strait marine mammal area (IMMA, {num:imma_area}) has {num:imma_protected}. Protection here works differently: the Torres Strait Treaty, ratified in 1985, set up a Protected Zone whose main purpose is the traditional way of life and livelihood of the traditional inhabitants, and it requires both governments to protect the marine environment. Dugong and turtle may only be taken by traditional inhabitants, under community management plans.",
+  "researched_on": "2026-12-12",
+  "checked_release": "2026-12-15.2",
+  "review": {
+    "status": "human_review_required",
+    "reviewed_by": null,
+    "reviewed_on": null
+  },
+  "method": "An agent called this app's MCP tools (get_indicators, get_site) for the numbers and read the Protected Zone Joint Authority's pages for the findings. Every number is re-checked against the release in our tests; every quote is checked against its page by scripts/check_brief_sources.py.",
+  "numbers": [
+    {
+      "id": "joint_area",
+      "label": "Joint regime area (Torres Strait Treaty)",
+      "unit": "km2",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "eez:21798"
+        ]
+      },
+      "path": "indicators[indicator=pct_protected].denominator_km2",
+      "value": 2620.85,
+      "tolerance": 0.026208500000000003
+    },
+    {
+      "id": "joint_protected",
+      "label": "Share of the joint regime area inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "eez:21798"
+        ]
+      },
+      "path": "indicators[indicator=pct_protected].value",
+      "value": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "imma_area",
+      "label": "Area of the Central and Western Torres Strait IMMA",
+      "unit": "km2",
+      "tool": "get_site",
+      "args": {
+        "dataset": "imma",
+        "site_id": "imma:03ANSEIO202020IMMA"
+      },
+      "path": "area_km2",
+      "value": 26481.0,
+      "tolerance": 0.26481000000000005
+    },
+    {
+      "id": "imma_protected",
+      "label": "Share of the IMMA inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_site",
+      "args": {
+        "dataset": "imma",
+        "site_id": "imma:03ANSEIO202020IMMA"
+      },
+      "path": "protected_share",
+      "value": 0.052839,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "imma_highly",
+      "label": "Share of the IMMA that MPAtlas rates fully or highly protected",
+      "unit": "share",
+      "tool": "get_site",
+      "args": {
+        "dataset": "imma",
+        "site_id": "imma:03ANSEIO202020IMMA"
+      },
+      "path": "highly_protected_share",
+      "value": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "imma_fishing_hours",
+      "label": "AIS fishing hours per year in the IMMA (2020-2024 average)",
+      "unit": "hours_per_year",
+      "tool": "get_site",
+      "args": {
+        "dataset": "imma",
+        "site_id": "imma:03ANSEIO202020IMMA"
+      },
+      "path": "fishing_hours",
+      "value": 6.50274,
+      "tolerance": 6.502740000000001e-05
+    }
+  ],
+  "findings": [
+    {
+      "id": "treaty",
+      "kind": "governance",
+      "text": "The Torres Strait Protected Zone is defined in the Torres Strait Treaty, ratified by Australia and Papua New Guinea in 1985. Its main purpose is to protect the traditional way of life and livelihood of the traditional inhabitants, and the Treaty also requires both governments to protect the marine environment.",
+      "evidence": [
+        {
+          "source": "pzja-objectives",
+          "quote": "The TSPZ is defined in the Torres Strait Treaty which was ratified in 1985 between Australia and Papua New Guinea."
+        },
+        {
+          "source": "pzja-objectives",
+          "quote": "The principal purpose in establishing the TSPZ is to acknowledge and protect the traditional way of life and livelihood"
+        },
+        {
+          "source": "pzja-objectives",
+          "quote": "The Treaty also requires the Australian and PNG Governments to protect and preserve the marine environment"
+        }
+      ]
+    },
+    {
+      "id": "joint-fisheries",
+      "kind": "governance",
+      "text": "Australia and Papua New Guinea manage six fisheries together and agree catch shares every year.",
+      "evidence": [
+        {
+          "source": "pzja-catch-sharing",
+          "quote": "Since ratification, Australia has entered into formal agreements with PNG to cooperatively manage six fisheries"
+        },
+        {
+          "source": "pzja-catch-sharing",
+          "quote": "Australia and PNG meet annually to discuss and agree on catch sharing arrangements"
+        }
+      ]
+    },
+    {
+      "id": "dugong-turtle",
+      "kind": "policy",
+      "text": "Dugong and turtle may only be taken by traditional inhabitants, for traditional purposes, under community-based management plans.",
+      "evidence": [
+        {
+          "source": "pzja-dugong-turtle",
+          "quote": "Dugong and turtle may only be taken in the course of traditional fishing and used for traditional purposes."
+        },
+        {
+          "source": "pzja-dugong-turtle",
+          "quote": "Dugongs and turtles may only be taken by Traditional Inhabitants;"
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Is the Protected Zone missing from WDPA because it is a fisheries and treaty zone rather than an MPA? Could it qualify as an OECM?",
+    "Who would designate an MPA in the joint regime area, and would both countries have to agree?",
+    "AIS sees almost no fishing here because most boats are small and carry no AIS. What do the PZJA catch records show instead?"
+  ],
+  "sources": [
+    {
+      "id": "pzja-objectives",
+      "title": "Objectives and Functions",
+      "publisher": "Protected Zone Joint Authority",
+      "date": "2023-02-17",
+      "accessed": "2026-12-12",
+      "url": "https://www.pzja.gov.au/who-we-are/objectives-and-functions-1"
+    },
+    {
+      "id": "pzja-catch-sharing",
+      "title": "Catch Sharing with Papua New Guinea",
+      "publisher": "Protected Zone Joint Authority",
+      "date": "2023-02-17",
+      "accessed": "2026-12-12",
+      "url": "https://www.pzja.gov.au/commercial-fisheries-management/torres-strait-fisheries/catch-sharing-papua-new-guinea"
+    },
+    {
+      "id": "pzja-dugong-turtle",
+      "title": "Dugong and Turtle Fisheries",
+      "publisher": "Protected Zone Joint Authority",
+      "date": "2023-01-27",
+      "accessed": "2026-12-12",
+      "url": "https://www.pzja.gov.au/resources/dugong-and-turtle-fisheries"
+    }
+  ],
+  "attribution": [
+    "Fishing data: Powered by Global Fishing Watch (AIS industrial fleets only; small vessels and vessels without AIS are missing)."
+  ]
+}

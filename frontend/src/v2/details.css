@@ -1,0 +1,1028 @@
+/* v2 detail panel (#details on /map). Tokens only: css-guard.test.ts fails on a raw size, gap or
+   radius here. Layout rules: docs/wiki/visual-identity.md "Detail panel". Builders: panel.ts. */
+
+/* ---------- drawer and header: name, one meta line, tabs and one action group */
+.details {
+  position: relative;
+  flex: 0 0 auto;
+  /* 40vh (was 45vh): with a country open the map keeps ≥ 40 % of a 1366×768 screen
+     (UX review 2026-12-14); the drag handle still makes it taller. */
+  max-height: 40vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-top: 1px solid var(--line-strong);
+  box-shadow: 0 -2px 8px var(--shadow-soft);
+}
+.details-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+  flex: none;
+}
+
+/* ---------- strip: nothing selected, one header row (UX review 2026-12-14) */
+.details.is-strip,
+.details.is-strip.is-sized {
+  height: auto;
+  max-height: none;
+}
+.details.is-strip .details-scroll,
+.details.is-strip .tabs,
+.details.is-strip .head-actions,
+.details.is-strip .breadcrumb,
+.details.is-strip .panel-resizer {
+  display: none;
+}
+.details.is-strip .details-head {
+  border-bottom: 0;
+}
+.details.is-strip .details-title h2 {
+  flex: 0 1 auto;
+  font-size: var(--fs-4);
+}
+.details-strip-hint {
+  font-size: var(--fs-2);
+}
+.details-title {
+  display: flex;
+  align-items: center;
+  gap: 2px var(--sp-2);
+  min-width: 200px;
+  flex: 1 1 320px;
+  flex-wrap: wrap;
+}
+.details-title h2 {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: var(--fs-5);
+  color: var(--heading);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.place-meta {
+  font-size: var(--fs-2);
+  color: var(--ink-2);
+  display: flex;
+  gap: var(--sp-1) var(--sp-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+#place-clear-btn {
+  white-space: nowrap;
+  padding: 0 var(--sp-2);
+}
+.details-actions,
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  flex: 0 1 auto;
+}
+.drawn-head-actions {
+  display: inline-flex;
+  gap: var(--sp-2);
+  align-items: center;
+  flex-wrap: nowrap;
+  flex: none;
+}
+@media (min-width: 1200px) {
+  .details-actions {
+    flex-wrap: nowrap;
+  }
+}
+.tabs {
+  display: inline-flex;
+  background: var(--card-2);
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.tab {
+  border: 0;
+  background: transparent;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: var(--fs-2);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.tab[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.details-scroll {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.details-body {
+  padding: var(--sp-3) var(--sp-4) var(--sp-2);
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+.details-body > .callout {
+  /* The gaps line sits right under the key figures it explains. */
+  margin-top: calc(var(--sp-5) * -1 + var(--sp-3));
+}
+
+/* ---------- one footer: scope notes, then the disclaimer, once */
+.details-foot {
+  font-size: var(--fs-1);
+  color: var(--ink-2);
+  padding: var(--sp-3) 0;
+  margin: var(--sp-2) var(--sp-4) 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.details-foot p,
+.details-notes p {
+  margin: 0;
+}
+.details-notes:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+/* ---------- sections: one heading style, an optional one-line muted note */
+.psec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.psec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.psec-title {
+  margin: 0;
+  font-size: var(--fs-4);
+  font-weight: 700;
+  color: var(--heading);
+}
+.psec-note,
+.panel-line {
+  margin: 0;
+  font-size: var(--fs-2);
+  color: var(--ink-2);
+}
+.panel-line strong {
+  color: var(--ink);
+}
+.psec-head + .psec-note {
+  margin-top: calc(var(--sp-1) * -1);
+}
+/* "<place> as a whole" under a selected site: a folded section, no box. */
+.psec-fold {
+  border-top: 1px solid var(--line);
+  padding-top: var(--sp-3);
+}
+.psec-fold > summary {
+  cursor: pointer;
+  list-style: none;
+  justify-content: flex-start;
+}
+.psec-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.psec-fold > summary::before {
+  content: "▸";
+  color: var(--accent);
+  font-size: var(--fs-3);
+}
+.psec-fold[open] > summary::before {
+  content: "▾";
+}
+/* <details> lays its content out in a slot, so a flex gap does not reach it: margins instead. */
+.psec-fold {
+  display: block;
+}
+.psec-fold > * + * {
+  margin-top: var(--sp-3);
+}
+.psec-fold > .psec-note {
+  margin-top: var(--sp-1);
+}
+
+/* ---------- key figures: equal-height cards, one-line title and value, sub-line of max 2 */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--sp-3);
+}
+.stat {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: var(--sp-3);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+  color: var(--ink);
+  font: inherit;
+}
+.stat-title {
+  font-size: var(--fs-1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-2);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stat-value-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+  min-width: 0;
+}
+.stat-value {
+  font-size: var(--fs-6);
+  font-weight: 750;
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.stat-value.is-missing {
+  font-size: var(--fs-4);
+  color: var(--ink-2);
+  font-weight: 600;
+  line-height: 1.8;
+}
+.stat-level {
+  flex: none;
+}
+.stat > .pill {
+  align-self: flex-start;
+}
+.stat-sub {
+  font-size: var(--fs-2);
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.stat-link {
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    transform 0.12s ease;
+}
+.stat-link:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.stat-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat-link,
+  .stat-link:hover {
+    transition: none;
+    transform: none;
+  }
+}
+.wildlife-mini-thumbs {
+  display: flex;
+  gap: 2px;
+  flex: none;
+}
+.wildlife-mini-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+}
+.wildlife-mini-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.wildlife-mini-thumb .species-group-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- evidence: a Field Brief leads; "global data only" is a muted line at the end */
+.evidence-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-3);
+  flex-wrap: wrap;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  font-size: var(--fs-2);
+}
+.evidence-banner.is-quiet {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink-2);
+  justify-content: flex-start;
+}
+.evidence-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.evidence-banner-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.evidence-banner .row-actions {
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+/* ---------- Full context: one grid of three pillar cards, consistent metric rows */
+.ctx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+  align-items: stretch;
+}
+.ctx-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: var(--sp-3);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.ctx-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.ctx-head h3 {
+  margin: 0;
+  font-size: var(--fs-4);
+  color: var(--heading);
+}
+.ctx-note {
+  margin: 0;
+  font-size: var(--fs-2);
+  color: var(--ink-2);
+}
+.metric-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.metric:first-child {
+  padding-top: 0;
+}
+.metric:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.metric-top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  align-items: baseline;
+}
+.metric-label {
+  font-weight: 600;
+  font-size: var(--fs-2);
+  min-width: 0;
+}
+.metric-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  flex: none;
+}
+.metric-value.is-missing {
+  font-weight: 400;
+}
+.pm {
+  font-weight: 400;
+  color: var(--ink-2);
+  font-size: var(--fs-2);
+}
+.metric-sub {
+  font-size: var(--fs-1);
+  color: var(--ink-2);
+}
+.metric .clue-btn {
+  align-self: flex-start;
+}
+.per-country {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--fs-1);
+}
+.per-country li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: 2px 0;
+}
+
+/* ---------- Wildlife & sites: one site card, first 6 then "Show all N" */
+.sites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+  align-items: start;
+}
+.site-list-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  align-items: stretch;
+}
+.site-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.site-list-more {
+  align-self: flex-start;
+}
+.site {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+.site-name {
+  font-weight: 700;
+  font-size: var(--fs-2);
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+.site-meta {
+  font-size: var(--fs-1);
+  color: var(--ink-2);
+}
+.site-status {
+  display: flex;
+  gap: var(--sp-1);
+  flex-wrap: wrap;
+}
+.site-actions {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  margin-top: var(--sp-1);
+}
+
+/* ---------- wildlife ("What lives here", species.ts): a section, species cards inside */
+.known-for-line {
+  margin: 0;
+  font-size: var(--fs-2);
+  color: var(--ink);
+}
+.known-for-sp {
+  color: inherit;
+  text-decoration: none;
+}
+a.known-for-sp:hover {
+  text-decoration: underline;
+  color: var(--accent);
+}
+.wildlife-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  align-items: center;
+}
+.wildlife-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wildlife-stat-val {
+  font-size: var(--fs-5);
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.effort-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px var(--sp-2);
+  border-radius: 999px;
+  font-size: var(--fs-1);
+  font-weight: 600;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  width: fit-content;
+}
+.group-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+.group-pill {
+  padding: 2px var(--sp-2);
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: var(--fs-1);
+  cursor: pointer;
+}
+.group-pill:hover {
+  border-color: var(--accent);
+}
+.group-pill.is-on {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.group-pill:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.wildlife-search {
+  max-width: 300px;
+}
+/* Cards wrap onto new rows; min() lets one card shrink below 230px on a narrow panel, and
+   min-width: 0 stops long names from pushing the row past the panel's right edge. */
+.wildlife-sec,
+.species-cards-wrap {
+  min-width: 0;
+}
+.species-cards-wrap > p,
+.wildlife-sec > p {
+  margin: 0;
+}
+.species-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  gap: var(--sp-3);
+}
+.species-card,
+.species-card-body {
+  min-width: 0;
+}
+.species-card-name,
+.species-card-latin {
+  overflow-wrap: anywhere;
+}
+.species-card {
+  display: flex;
+  gap: var(--sp-3);
+  padding: var(--sp-2);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  align-items: flex-start;
+}
+.species-thumb-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.species-group-icon {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.6;
+}
+.species-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.species-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.species-card-name {
+  font-weight: 600;
+  font-size: var(--fs-2);
+  color: var(--heading);
+}
+.species-card-latin {
+  font-style: italic;
+}
+.species-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  align-items: center;
+}
+.species-group-tag,
+.rl-badge {
+  font-size: var(--fs-1);
+  padding: 1px var(--sp-1);
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.rl-badge {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.rl-badge.is-cr {
+  background: var(--rl-cr-bg);
+  border-color: var(--rl-cr-line);
+  color: var(--rl-cr-ink);
+}
+.rl-badge.is-en {
+  background: var(--rl-en-bg);
+  border-color: var(--rl-en-line);
+  color: var(--rl-en-ink);
+}
+.rl-badge.is-vu {
+  background: var(--rl-vu-bg);
+  border-color: var(--rl-vu-line);
+  color: var(--rl-vu-ink);
+}
+.species-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin-top: var(--sp-1);
+}
+/* Credit line under a Wikimedia photo: author and licence, linking to the file page. */
+.species-photo-credit {
+  font-size: var(--fs-1);
+  line-height: 1.25;
+  color: var(--ink-2);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.species-photo-credit:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ---------- Against the 30% goal (partner theme 3, details.ts): a section, check rows inside */
+.target-list,
+.driver-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-2);
+}
+.target-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--sp-3);
+  align-items: baseline;
+}
+.target-row .target-label {
+  font-weight: 700;
+  color: var(--heading);
+  font-size: var(--fs-2);
+}
+.target-row .target-value {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-2);
+  text-align: right;
+}
+.target-row > .muted {
+  grid-column: 1 / -1;
+}
+.driver-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.driver-head {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-3);
+  color: var(--heading);
+}
+.driver-summary {
+  margin: 0;
+  font-size: var(--fs-2);
+}
+.driver-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+}
+.driver {
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  display: grid;
+  gap: var(--sp-1);
+  align-content: start;
+  min-width: 0;
+}
+.driver[data-holds="true"] {
+  border-color: var(--line-strong);
+}
+.driver-top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.driver-text {
+  font-size: var(--fs-2);
+}
+.drivers .row-actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  white-space: normal;
+  gap: var(--sp-2);
+}
+/* Screening checks (2026-12-15): neutral pills, our thresholds, not a verdict. */
+.pill-check {
+  background: var(--card-2);
+  color: var(--heading);
+  border: 1px solid var(--line-strong);
+}
+/* "Provisional": the API's status "partial" on a strict figure. */
+.pill-partial {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  vertical-align: middle;
+}
+.rtile-value .pill {
+  font-size: var(--fs-1);
+  font-weight: 700;
+}
+.drivers-note {
+  margin: 0;
+}
+
+/* ---------- protection ladder (ladder.ts; visual-identity.md "Charts") */
+.ladder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+  min-width: 0;
+}
+.ladder-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-2);
+}
+.ladder-head h4 {
+  margin: 0;
+  font-size: var(--fs-3);
+  color: var(--heading);
+}
+.ladder-bar {
+  display: flex;
+  height: var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--ladder-none);
+}
+.ladder-seg {
+  display: block;
+  height: 100%;
+  min-width: 0;
+}
+.ladder-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--sp-1) var(--sp-4);
+  font-size: var(--fs-2);
+}
+.ladder-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: baseline;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.ladder-row.is-empty {
+  color: var(--ink-2);
+}
+.ladder-key {
+  display: inline-block;
+  width: var(--sp-3);
+  height: var(--sp-3);
+  border-radius: 6px;
+  border: 1px solid var(--swatch-line);
+  align-self: center;
+}
+.ladder-value,
+.ladder-km2 {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.ladder-value {
+  font-weight: 700;
+  color: var(--heading);
+}
+.ladder-note {
+  margin: 0;
+}
+/* The Methodology figure already provides the card border and padding. */
+.methods-fig > .ladder {
+  padding: 0;
+  border: 0;
+}
+.methods-fig .ladder-list {
+  padding: 0;
+}
+.ls-strict {
+  background: var(--ladder-strict);
+}
+.ls-lower {
+  background: var(--ladder-lower);
+}
+.ls-unknown {
+  background: var(--ladder-unknown);
+}
+.ls-nompatlas {
+  background: var(--ladder-nompatlas);
+}
+.ls-mpatlasonly {
+  background: var(--ladder-mpatlasonly);
+}
+.ls-unresolved {
+  background: var(--ladder-unresolved);
+}
+.ls-none {
+  background: var(--ladder-none);
+}
+
+/* ---------- narrower screens */
+@media (max-width: 1280px) {
+  .ctx-grid,
+  .sites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .ctx-grid,
+  .sites-grid {
+    grid-template-columns: 1fr;
+  }
+  .details {
+    max-height: 55vh;
+  }
+}
+@media (max-width: 560px) {
+  /* Phones have no tooltip: let titles and sub-lines wrap rather than cut them off. */
+  .stat-title {
+    white-space: normal;
+  }
+  .stat-sub {
+    display: block;
+  }
+  .details-head {
+    padding: var(--sp-2) var(--sp-3);
+  }
+  .details-body {
+    padding: var(--sp-3);
+  }
+  .details-foot {
+    margin: var(--sp-2) var(--sp-3) 0;
+  }
+}
+/* Very wide screens: measures flow in columns inside each card instead of long sparse rows. */
+@media (min-width: 2200px) {
+  .metric-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    column-gap: var(--sp-5);
+  }
+  .metric:first-child {
+    padding-top: var(--sp-2);
+  }
+  .metric:last-child {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: var(--sp-2);
+  }
+  .sites-grid {
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  }
+}
+
+/* A country Summary is a printable briefing. Other tabs keep their own print layouts. */
+.brief-map, .brief-only { display: none; }
+@media print {
+  body:has(#page-map:not([hidden]) .brief-cite) .site-footer,
+  #page-map:has(.brief-cite) :is(.details-actions, .breadcrumb, .row-actions, .evidence-banner, .progress-notes, button:not(.stat), .btn, .callout a, .wildlife-mini-thumbs, .driver-box > .driver-summary) {
+    display: none !important;
+  }
+  #page-map:not([hidden]):has(.brief-cite),
+  #page-map:has(.brief-cite) :is(.map-col,.details,.details-scroll,.details-body,.psec,.driver-box,.brief-only) {
+    display: block;
+    overflow: visible;
+  }
+  #page-map:has(.brief-cite) { padding: 0; --fs-1: 8pt; --fs-6: 15pt; }
+  .map-wrap:has(.brief-map) > :is(#map,.map-badges) { display:none; }
+  .brief-map { display:block; width:100%; height:100%; object-fit:contain; }
+  .map-wrap:has(.brief-map) .legend {
+    top: 0; bottom: auto; left: 0; font-size: var(--fs-1);
+    max-height: 100%; max-width: 29%; padding: var(--sp-1);
+  }
+  #page-map:has(.brief-cite) .map-wrap {
+    height: 62mm !important;
+    min-height: 0;
+  }
+  #page-map:has(.brief-cite) .details {
+    --fs-1: 8pt;
+    --fs-2: 9pt;
+    --fs-3: 10pt;
+    --sp-2: 5px;
+    --sp-3: 8px;
+    font-size: var(--fs-3);
+    line-height: 1.3;
+  }
+  #page-map:has(.brief-cite) :is(.driver,.ladder,.target-list,.brief-only,.stat-grid,.callout) {
+    break-inside: avoid;
+    margin-block: var(--sp-2);
+  }
+  #page-map:has(.brief-cite) .stat-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #page-map:has(.brief-cite) .driver-list,
+  .brief-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-2) var(--sp-3); }
+  #page-map:has(.brief-cite) #country-drivers { break-before: page; }
+  #page-map:has(.brief-cite) .progress-body { display:block; }
+  #page-map:has(.brief-cite) .progress-keys { display:flex; flex-direction:row; flex-wrap:wrap; gap:var(--sp-1) var(--sp-3); }
+  #page-map:has(.brief-cite) .progress-plot { max-width: 142mm; margin-inline: auto; }
+  #page-map:has(.brief-cite) .driver { margin: 0; padding: var(--sp-2); }
+  #page-map:has(.brief-cite) .driver-list { font-size: var(--fs-1); line-height: 1.18; }
+  #page-map:has(.brief-cite) .details-foot { padding: var(--sp-1) 0; font-size: var(--fs-1); }
+  #page-map:has(.brief-cite) .progress-notes { display: none; }
+  #page-map:has(.brief-cite) .stat-sub { display:block; overflow:visible; }
+  #page-map:has(.brief-cite) .stat-title { white-space: normal; }
+  #page-map:has(.brief-cite) .stat-value { font-size: var(--fs-6); }
+  #page-map:has(.brief-cite) .wildlife-summary-card .stat-sub { display: none; }
+  .brief-takeaway { font-weight:600; }
+  .brief-cite { border-top: 1px solid var(--line); padding-top: var(--sp-2); overflow-wrap:anywhere; }
+}

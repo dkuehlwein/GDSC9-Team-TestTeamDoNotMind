@@ -1,0 +1,300 @@
+{
+  "id": "mountains-under-the-sea",
+  "order": 2,
+  "title": "The mountains under the sea",
+  "teaser": "Far from any coast, a chain of underwater mountains rises from the deep. Should it become the first park out here?",
+  "place": {
+    "place_id": "highseas:south-pacific-ocean",
+    "name": "the South Pacific high seas",
+    "map": {
+      "place": "highseas:south-pacific-ocean",
+      "layers": [
+        "seamounts",
+        "ebsa",
+        "kba",
+        "wdpa-mpa",
+        "gfw"
+      ]
+    }
+  },
+  "minutes": 6,
+  "story": "Out in the middle of the South Pacific, far beyond any country's waters, lie the high seas. Hidden below the waves are {num:sp_seamounts} seamounts: underwater mountains, some taller than the Alps. Only {num:sp_seamounts_protected} of their area is protected. A group of countries wants to create a marine park here and has asked you where it should go.",
+  "goal": "Protect a wildlife area with almost no protection that holds many seamounts, so the park protects the deep-sea mountains, not just open water.",
+  "steps": [
+    "Look at the four candidate places below. The small dots on the map are seamounts (the \"Underwater mountains\" layer). Use \"Fly to\" to see each place.",
+    "Ask up to 2 questions. Choose carefully: you can't ask them all.",
+    "Open \"Full context\" under the map and add one clue to each of the three evidence slots.",
+    "Use \"Draw area\" on the map to draw your park, then press Submit."
+  ],
+  "candidates": [
+    {
+      "site_id": "ebsa:SP_17",
+      "name": "Central Louisville Seamount Chain",
+      "hint": "A long line of underwater mountains in the open ocean, about halfway between New Zealand and Tahiti."
+    },
+    {
+      "site_id": "ebsa:SP_6",
+      "name": "Kermadec-Tonga-Louisville Junction",
+      "hint": "The place where the seamount chain meets a deep ocean trench, partly in Tonga's and New Zealand's waters."
+    },
+    {
+      "site_id": "kba:28583",
+      "name": "Kermadec (offshore)",
+      "hint": "Waters around New Zealand's remote Kermadec Islands."
+    },
+    {
+      "site_id": "ebsa:SP_20",
+      "name": "Northern Lord Howe Ridge petrel foraging area",
+      "hint": "Open sea west of New Caledonia where seabirds called petrels hunt for food."
+    }
+  ],
+  "slots": {
+    "wildlife": {
+      "question": "Why here?",
+      "help": "Add a clue from the Wildlife value card that shows what lives here, or how little of it is protected.",
+      "good": [
+        "seamounts.count",
+        "seamounts.protected_share",
+        "bioregions.under_10pct",
+        "vents.count_active",
+        "vents.protected_count"
+      ],
+      "good_feedback": "Good clue: it shows the deep sea here is full of special places that almost no park protects yet.",
+      "weak_feedback": "This clue doesn't say much about the deep sea here. Look for a clue about seamounts or vents."
+    },
+    "human": {
+      "question": "What's the trade-off?",
+      "help": "Add a clue from the Human use card that shows who uses this sea.",
+      "good": [
+        "pressure_level",
+        "shipping.per_year_median",
+        "ports.distance_km_median"
+      ],
+      "good_feedback": "Good clue: it shows who already uses this sea, so you know who a park would affect.",
+      "weak_feedback": "This clue doesn't tell you who uses this sea. Look for a clue about fishing or ships."
+    },
+    "governance": {
+      "question": "Will it actually work?",
+      "help": "Add the clue from the Governance card that says who is in charge out here.",
+      "good": [
+        "governance.international_waters"
+      ],
+      "good_feedback": "Good clue: no single country is in charge of the high seas, so a park here needs countries to agree together.",
+      "weak_feedback": "This clue doesn't explain who could protect the high seas. Look at the Governance card."
+    }
+  },
+  "pings": {
+    "budget": 2,
+    "questions": [
+      {
+        "id": "biologist",
+        "character": "Ana, deep-sea biologist",
+        "question": "Why do seamounts matter?",
+        "answer": "Currents hit the sides of a seamount and lift food up from the deep, so corals, sponges and fish gather there. Deep-sea corals grow very slowly, so if a net breaks them, they can take hundreds of years to grow back. There are {num:sp_seamounts} seamounts in the South Pacific high seas."
+      },
+      {
+        "id": "captain",
+        "character": "Tomasi, fishing boat captain",
+        "question": "Do boats fish out there?",
+        "answer": "Yes. Boats with trackers fish about {num:sp_fishing} in the South Pacific high seas. Around the Louisville seamounts it's about {num:louis_fishing}. Some boats drag nets along the seamounts to catch fish that live near the bottom."
+      },
+      {
+        "id": "lawyer",
+        "character": "Mai, ocean lawyer",
+        "question": "Who can make a park out here?",
+        "answer": "No single country owns the high seas. A new global agreement, the High Seas Treaty, lets countries create marine parks here together. Right now only {num:sp_protected} of the South Pacific high seas is protected."
+      },
+      {
+        "id": "mapper",
+        "character": "Leo, ocean mapper",
+        "question": "How big are these places?",
+        "answer": "The Louisville Seamount Chain area covers {num:louis_area}, and the Kermadec-Tonga-Louisville Junction {num:ktl_area}. On the map, look at how many seamount dots each one holds."
+      },
+      {
+        "id": "birder",
+        "character": "Kiri, seabird scientist",
+        "question": "Are any of these places already protected?",
+        "answer": "The Kermadec area is already {num:kermadec_protected} protected by New Zealand, and the Lord Howe petrel area about {num:lordhowe_protected}. The Louisville chain and the junction have almost no protection."
+      }
+    ]
+  },
+  "rules": {
+    "stars": [
+      {
+        "kind": "sites"
+      },
+      {
+        "kind": "seamounts_min",
+        "min": 10
+      },
+      {
+        "kind": "evidence"
+      }
+    ],
+    "target_sites": [
+      "ebsa:SP_17",
+      "ebsa:SP_6"
+    ],
+    "min_target_sites": 1,
+    "min_share_of_site_inside": 0.5,
+    "min_new_share": 0.6
+  },
+  "expert": {
+    "title": "What an ocean planner might choose",
+    "explanation": "The Central Louisville Seamount Chain. It is an important wildlife area with no protection at all, it holds dozens of seamounts, and it covers {num:louis_area} of the high seas. The Kermadec-Tonga-Louisville Junction is unprotected too, but it holds only a few seamounts, and the Kermadec area is already protected.",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            -173.7,
+            -40.1
+          ],
+          [
+            -166.6,
+            -40.1
+          ],
+          [
+            -166.6,
+            -30.5
+          ],
+          [
+            -173.7,
+            -30.5
+          ],
+          [
+            -173.7,
+            -40.1
+          ]
+        ]
+      ]
+    },
+    "site_ids": [
+      "ebsa:SP_17"
+    ]
+  },
+  "attribution": [
+    "Fishing figures: Powered by Global Fishing Watch (AIS-tracked vessels only; small boats without trackers are not counted).",
+    "Seamount locations: Yesson et al. global seamount census."
+  ],
+  "numbers": [
+    {
+      "id": "sp_seamounts",
+      "label": "Seamounts in the South Pacific high seas",
+      "unit": "count",
+      "tool": "get_place_context",
+      "args": {
+        "place_id": "highseas:south-pacific-ocean"
+      },
+      "path": "cards.ecological_value.metrics[metric_id=seamounts.count].value",
+      "value": 1577,
+      "tolerance": 0
+    },
+    {
+      "id": "sp_seamounts_protected",
+      "label": "Share of seamount area in the South Pacific high seas inside protected areas",
+      "unit": "share",
+      "tool": "get_place_context",
+      "args": {
+        "place_id": "highseas:south-pacific-ocean"
+      },
+      "path": "cards.ecological_value.metrics[metric_id=seamounts.protected_share].value",
+      "value": 0.000265,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "sp_protected",
+      "label": "Share of the South Pacific high seas inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "highseas:south-pacific-ocean"
+        ]
+      },
+      "path": "indicators[indicator=pct_protected].value",
+      "value": 0.000372,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "sp_fishing",
+      "label": "Tracked fishing in the South Pacific high seas per year (2020-2024 mean)",
+      "unit": "hours_per_year",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "highseas:south-pacific-ocean"
+        ]
+      },
+      "path": "indicators[indicator=pressure_level].fishing_hours_per_year",
+      "value": 2357000.0,
+      "tolerance": 23.57
+    },
+    {
+      "id": "louis_area",
+      "label": "Area of the Central Louisville Seamount Chain EBSA",
+      "unit": "km2",
+      "tool": "get_site",
+      "args": {
+        "dataset": "ebsa",
+        "site_id": "ebsa:SP_17"
+      },
+      "path": "area_km2",
+      "value": 216353.0,
+      "tolerance": 2.16353
+    },
+    {
+      "id": "louis_fishing",
+      "label": "Tracked fishing in the Central Louisville Seamount Chain EBSA per year",
+      "unit": "hours_per_year",
+      "tool": "get_site",
+      "args": {
+        "dataset": "ebsa",
+        "site_id": "ebsa:SP_17"
+      },
+      "path": "fishing_hours",
+      "value": 4240.1,
+      "tolerance": 0.04240100000000001
+    },
+    {
+      "id": "ktl_area",
+      "label": "Area of the Kermadec-Tonga-Louisville Junction EBSA",
+      "unit": "km2",
+      "tool": "get_site",
+      "args": {
+        "dataset": "ebsa",
+        "site_id": "ebsa:SP_6"
+      },
+      "path": "area_km2",
+      "value": 65270.3,
+      "tolerance": 0.652703
+    },
+    {
+      "id": "kermadec_protected",
+      "label": "Share of Kermadec (offshore) KBA inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_site",
+      "args": {
+        "dataset": "kba",
+        "site_id": "kba:28583"
+      },
+      "path": "protected_share",
+      "value": 1.0,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "lordhowe_protected",
+      "label": "Share of the Northern Lord Howe Ridge EBSA inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_site",
+      "args": {
+        "dataset": "ebsa",
+        "site_id": "ebsa:SP_20"
+      },
+      "path": "protected_share",
+      "value": 0.408807,
+      "tolerance": 1e-06
+    }
+  ],
+  "checked_release": "2026-12-15.2"
+}

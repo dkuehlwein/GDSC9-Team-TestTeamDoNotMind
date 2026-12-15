@@ -1,0 +1,209 @@
+{
+  "dataset_id": "mpatlas",
+  "checked": 1567,
+  "generated_at": "2026-12-15T02:10:11+00:00",
+  "adapter_version": "1.0.0",
+  "categories": {
+    "uniqueness": {
+      "count": 75,
+      "by_check": {
+        "duplicate_feature_id": 0,
+        "exact_duplicate": 2,
+        "near_duplicate": 1,
+        "possible_duplicate_distinct_site": 1,
+        "shared_geometry": 71
+      },
+      "fixed": 0,
+      "flagged": 72,
+      "quarantined": 3,
+      "examples": [
+        {
+          "feature_id": "mpatlas:648",
+          "defect_type": "possible_duplicate_distinct_site",
+          "action": "flagged",
+          "detail": "same record and geometry as mpatlas:3652, different site id"
+        },
+        {
+          "feature_id": "mpatlas:6874",
+          "defect_type": "exact_duplicate",
+          "action": "quarantined",
+          "detail": "duplicate of mpatlas:3357"
+        },
+        {
+          "feature_id": "mpatlas:6558",
+          "defect_type": "near_duplicate",
+          "action": "quarantined",
+          "detail": "duplicate of mpatlas:3199"
+        },
+        {
+          "feature_id": "mpatlas:680",
+          "defect_type": "shared_geometry",
+          "action": "flagged",
+          "detail": "same geometry as mpatlas:743"
+        },
+        {
+          "feature_id": "mpatlas:6358",
+          "defect_type": "exact_duplicate",
+          "action": "quarantined",
+          "detail": "duplicate of mpatlas:6217"
+        }
+      ],
+      "by_type": {
+        "possible_duplicate_distinct_site": {
+          "count": 1,
+          "fixed": 0,
+          "flagged": 1,
+          "quarantined": 0
+        },
+        "exact_duplicate": {
+          "count": 2,
+          "fixed": 0,
+          "flagged": 0,
+          "quarantined": 2
+        },
+        "near_duplicate": {
+          "count": 1,
+          "fixed": 0,
+          "flagged": 0,
+          "quarantined": 1
+        },
+        "shared_geometry": {
+          "count": 71,
+          "fixed": 0,
+          "flagged": 71,
+          "quarantined": 0
+        }
+      }
+    },
+    "completeness": {
+      "count": 0,
+      "by_check": {
+        "missing_geometry": 0,
+        "missing_name": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "referential_consistency": {
+      "count": 171,
+      "by_check": {
+        "invalid_iso3": 0,
+        "unresolved_shared_geometry": 11,
+        "wdpa_pid_not_in_wdpa": 160
+      },
+      "fixed": 0,
+      "flagged": 171,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "mpatlas:2531",
+          "defect_type": "wdpa_pid_not_in_wdpa",
+          "action": "flagged",
+          "detail": "wdpa_pid 21019"
+        },
+        {
+          "feature_id": "mpatlas:25",
+          "defect_type": "unresolved_shared_geometry",
+          "action": "flagged",
+          "detail": "same polygon (2,074 km2) as mpatlas:26, mpatlas:27; levels mpatlas:25=light, mpatlas:26=light, mpatlas:27=full: kept in mpatlas.unresolved"
+        },
+        {
+          "feature_id": "mpatlas:289",
+          "defect_type": "wdpa_pid_not_in_wdpa",
+          "action": "flagged",
+          "detail": "wdpa_pid 555624810_D"
+        },
+        {
+          "feature_id": "mpatlas:316",
+          "defect_type": "wdpa_pid_not_in_wdpa",
+          "action": "flagged",
+          "detail": "wdpa_pid 555624810_E"
+        },
+        {
+          "feature_id": "mpatlas:327",
+          "defect_type": "wdpa_pid_not_in_wdpa",
+          "action": "flagged",
+          "detail": "wdpa_pid 555624810_A"
+        }
+      ],
+      "by_type": {
+        "wdpa_pid_not_in_wdpa": {
+          "count": 160,
+          "fixed": 0,
+          "flagged": 160,
+          "quarantined": 0
+        },
+        "unresolved_shared_geometry": {
+          "count": 11,
+          "fixed": 0,
+          "flagged": 11,
+          "quarantined": 0
+        }
+      }
+    },
+    "outliers": {
+      "count": 4,
+      "by_check": {
+        "coordinates_out_of_range": 0,
+        "invalid_geometry": 4
+      },
+      "fixed": 4,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "mpatlas:7228",
+          "defect_type": "invalid_geometry",
+          "action": "fixed",
+          "detail": "Self-intersection"
+        },
+        {
+          "feature_id": "mpatlas:7418",
+          "defect_type": "invalid_geometry",
+          "action": "fixed",
+          "detail": "Self-intersection"
+        },
+        {
+          "feature_id": "mpatlas:7217",
+          "defect_type": "invalid_geometry",
+          "action": "fixed",
+          "detail": "Self-intersection"
+        },
+        {
+          "feature_id": "mpatlas:7348",
+          "defect_type": "invalid_geometry",
+          "action": "fixed",
+          "detail": "Self-intersection"
+        }
+      ],
+      "by_type": {
+        "invalid_geometry": {
+          "count": 4,
+          "fixed": 4,
+          "flagged": 0,
+          "quarantined": 0
+        }
+      }
+    }
+  },
+  "notes": [
+    "kept layer MPA_zone_designated_implemented_poly (1567 zones); not kept: MPA_zone_proposed_poly (268), MPA_zone_proposed_point (14), MPA_zone_designated_implemented_no_boundary (25) (proposed boundaries are estimates per the MPAtlas metadata; no-boundary zones have no shape)",
+    "countries (country field): 78; protection levels: {'unknown': 451, 'full': 348, 'light': 300, 'high': 205, 'incompatible': 196, 'minimal': 67}",
+    "572 zones have no wdpa_pid (zones not in WDPA or drawn by MPAtlas)",
+    "unresolved_shared_geometry: 11 zones in 3 identical polygons with conflicting levels (fully/highly vs lower or none), 6,735.9 km2 of distinct polygon area; kept with their levels in layer mpatlas.unresolved, counted neither as strict nor as lower (caveat mpatlas_unresolved_shared_geometry)"
+  ],
+  "stats": {
+    "unresolved_shared_geometry": {
+      "records": 11,
+      "groups": 3,
+      "km2": 6735.917
+    }
+  },
+  "raw_count": 1567,
+  "kept_count": 1564,
+  "quarantined_count": 3,
+  "quarantine_file": ".build-cache/gdsc-build/quarantine/mpatlas.parquet"
+}

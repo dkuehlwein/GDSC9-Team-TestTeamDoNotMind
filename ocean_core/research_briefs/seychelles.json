@@ -1,0 +1,244 @@
+{
+  "id": "seychelles",
+  "title": "Seychelles: 30% reached with debt conversion and a blue bond",
+  "question": "Seychelles protected about a third of its waters, financed by a debt-for-nature swap and the first sovereign blue bond. How much of that is strictly protected, and what is still open?",
+  "case_type": "Small island state, large MPAs, blue finance",
+  "place": {
+    "place_ids": [
+      "country:SYC"
+    ],
+    "site_ids": [
+      "imma:28WIOCAS191919IMMA"
+    ],
+    "map": {
+      "place": "country:SYC",
+      "lens": "gaps"
+    }
+  },
+  "summary": "{num:syc_protected} of Seychelles' {num:syc_area} of waters lies inside designated MPAs, in line with the 30% the country committed to in its debt conversion. The national plan calls about 15% of its waters High Biodiversity Protection Areas, where extraction is not allowed, yet MPAtlas currently rates only {num:syc_highly} as fully or highly protected. That gap is the main research lead: it may reflect regulations and management plans that are not in force yet.",
+  "researched_on": "2026-12-12",
+  "checked_release": "2026-12-15.2",
+  "review": {
+    "status": "human_review_required",
+    "reviewed_by": null,
+    "reviewed_on": null
+  },
+  "method": "An agent called this app's MCP tools (get_indicators, get_gaps, get_site) for the numbers and read the linked primary sources for the finance and zoning findings. Every number is re-checked against the release in our tests; every quote is checked against its page by scripts/check_brief_sources.py.",
+  "numbers": [
+    {
+      "id": "syc_area",
+      "label": "Seychelles waters (EEZ)",
+      "unit": "km2",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "country:SYC"
+        ]
+      },
+      "path": "indicators[indicator=pct_protected].denominator_km2",
+      "value": 1341520.0,
+      "tolerance": 13.4152
+    },
+    {
+      "id": "syc_protected",
+      "label": "Share inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "country:SYC"
+        ]
+      },
+      "path": "indicators[indicator=pct_protected].value",
+      "value": 0.325889,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "syc_highly",
+      "label": "Share MPAtlas rates fully or highly protected",
+      "unit": "share",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "country:SYC"
+        ]
+      },
+      "path": "indicators[indicator=pct_highly_protected].value",
+      "value": 0.001806,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "syc_important_protected",
+      "label": "Share of important areas (EBSA, IMMA, KBA, ISRA) that is protected",
+      "unit": "share",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "country:SYC"
+        ]
+      },
+      "path": "indicators[indicator=pct_important_protected].value",
+      "value": 0.696938,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "syc_fishing_in_protected",
+      "label": "Share of AIS fishing that happens inside protected areas",
+      "unit": "share",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "country:SYC"
+        ]
+      },
+      "path": "indicators[indicator=pressure_level].share_in_protected",
+      "value": 0.382464,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "syc_sites",
+      "label": "Important sites in Seychelles waters",
+      "unit": "count",
+      "tool": "get_gaps",
+      "args": {
+        "place_ids": [
+          "country:SYC"
+        ],
+        "limit": 1
+      },
+      "path": "total",
+      "value": 33,
+      "tolerance": 0
+    },
+    {
+      "id": "syc_sites_well",
+      "label": "Important sites that are well protected (MPAtlas fully/highly protected on at least 30%)",
+      "unit": "count",
+      "tool": "get_gaps",
+      "args": {
+        "place_ids": [
+          "country:SYC"
+        ],
+        "limit": 1
+      },
+      "path": "level_counts.well_protected",
+      "value": 6,
+      "tolerance": 0
+    },
+    {
+      "id": "plateau_protected",
+      "label": "Seychelles Plateau IMMA inside designated MPAs",
+      "unit": "share",
+      "tool": "get_site",
+      "args": {
+        "dataset": "imma",
+        "site_id": "imma:28WIOCAS191919IMMA"
+      },
+      "path": "protected_share",
+      "value": 0.826784,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "plateau_highly",
+      "label": "Seychelles Plateau IMMA rated fully or highly protected",
+      "unit": "share",
+      "tool": "get_site",
+      "args": {
+        "dataset": "imma",
+        "site_id": "imma:28WIOCAS191919IMMA"
+      },
+      "path": "highly_protected_share",
+      "value": 2.6e-05,
+      "tolerance": 1e-06
+    }
+  ],
+  "findings": [
+    {
+      "id": "debt-swap",
+      "kind": "finance",
+      "text": "A debt-for-nature swap with The Nature Conservancy bought US$21.6 million of Seychelles' sovereign debt; the country refinanced it on better terms and committed to a marine spatial plan and to protecting 30% of its ocean area in MPAs.",
+      "evidence": [
+        {
+          "source": "gef-2023",
+          "quote": "This deal raised funding to buy $21.6 million of the Seychelles’ sovereign debt, which the country then refinanced under more favorable terms."
+        },
+        {
+          "source": "gef-2023",
+          "quote": "The deal included a commitment by the Seychelles to undertake a comprehensive marine spatial plan and to protect 30 percent of its ocean area in marine protected areas."
+        }
+      ]
+    },
+    {
+      "id": "blue-bond",
+      "kind": "finance",
+      "text": "In October 2018 Seychelles issued the first sovereign blue bond: US$15 million from international investors, partly guaranteed by the World Bank, with proceeds that include expanding MPAs.",
+      "evidence": [
+        {
+          "source": "gef-2018",
+          "quote": "The bond, which raised US$15 million from international investors,"
+        },
+        {
+          "source": "gef-2018",
+          "quote": "The Seychelles blue bond is partially guaranteed by a US$5 million guarantee from the World Bank (IBRD)"
+        },
+        {
+          "source": "gef-2018",
+          "quote": "Proceeds from the bond will include support for the expansion of marine protected areas,"
+        }
+      ]
+    },
+    {
+      "id": "zones",
+      "kind": "policy",
+      "text": "The 30% goal was reached in March 2020. Zone 1, the High Biodiversity Protection Areas, covers 203,071 km² (about 15% of Seychelles waters) and does not allow extraction or seabed alteration.",
+      "evidence": [
+        {
+          "source": "commonwealth-2021",
+          "quote": "achieved the 30 per cent protection goal in March 2020"
+        },
+        {
+          "source": "commonwealth-2021",
+          "quote": "203,071 km2 (15 per cent of Seychelles waters)"
+        },
+        {
+          "source": "commonwealth-2021",
+          "quote": "extractive activities and those that alter the seabed are not allowable."
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Are the Zone 1 regulations and management plans in force? MPAtlas rates only a small share as fully or highly protected, against about 15% in the national plan.",
+    "How is fishing inside the protected zones monitored and enforced, given that a sizeable share of AIS fishing in Seychelles waters happens inside protected areas?",
+    "How have the blue bond's grant and investment funds been spent on MPA management so far?"
+  ],
+  "sources": [
+    {
+      "id": "gef-2023",
+      "title": "In the Seychelles, financial innovation buoys ocean health",
+      "publisher": "Global Environment Facility",
+      "date": "2023-09-12",
+      "accessed": "2026-12-12",
+      "url": "https://www.thegef.org/newsroom/feature-stories/seychelles-financial-innovation-buoys-ocean-health"
+    },
+    {
+      "id": "gef-2018",
+      "title": "Seychelles launches World's First Sovereign Blue Bond",
+      "publisher": "Global Environment Facility",
+      "date": "2018-10-29",
+      "accessed": "2026-12-12",
+      "url": "https://www.thegef.org/newsroom/press-releases/seychelles-launches-worlds-first-sovereign-blue-bond"
+    },
+    {
+      "id": "commonwealth-2021",
+      "title": "Case Study: Seychelles – Using Marine Spatial Planning to Meet the 30 Per Cent Marine Protected Areas Target",
+      "publisher": "Commonwealth Secretariat (Commonwealth Blue Charter)",
+      "date": "2021-02-10",
+      "accessed": "2026-12-12",
+      "url": "https://thecommonwealth.org/case-study/case-study-seychelles-using-marine-spatial-planning-meet-30-cent-marine-protected-areas"
+    }
+  ],
+  "attribution": [
+    "Fishing data: Powered by Global Fishing Watch (AIS industrial fleets only; small vessels and vessels without AIS are missing)."
+  ]
+}

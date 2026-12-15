@@ -1,0 +1,11 @@
+.hyperframes/
+renders/
+*.render.mp4
+# Baked map moves and plates: rebuilt by tools/bake-map.mjs (large binaries)
+assets/map/
+# Music and effects: rebuilt by tools/make_music.py (large WAVs)
+assets/audio/
+# Globe textures: rebuilt by tools/bake-globe-texture.mjs + tools/mercator_to_equirect.py
+assets/globe/
+# Voice takes: rebuilt by tools/make_voice.mjs (ElevenLabs, costs characters)
+assets/voice/

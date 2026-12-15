@@ -1,0 +1,164 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-page); }
+    #pri-title { position: absolute; left: 192px; top: 96px; font-weight: 700; font-size: 72px; letter-spacing: -0.02em; color: var(--color-heading); }
+    #pri-sub { position: absolute; left: 192px; top: 184px; font-size: 32px; color: var(--color-ink-2); }
+    #pri-presets { position: absolute; left: 192px; top: 240px; display: flex; gap: 14px; }
+    #pri-b0 { width: 280px; } #pri-b1 { width: 250px; } #pri-b2 { width: 260px; }
+    .preset { position: relative; text-align: center; padding: 12px 0; border: 2px solid #b9c6d2; border-radius: 12px;
+      font-weight: 500; font-size: 30px; color: var(--color-ink); background: #ffffff; }
+    #pri-sel { position: absolute; left: 192px; top: 240px; height: 62px; border-radius: 12px; background: var(--color-accent); }
+    .preset-on { position: absolute; left: 0; top: 0; width: 100%; text-align: center; padding: 12px 0; border: 2px solid transparent;
+      font-weight: 500; font-size: 30px; color: #ffffff; white-space: nowrap; }
+    #pri-weights { position: absolute; left: 1132px; top: 96px; width: 596px; }
+    .w-row { height: 72px; display: flex; align-items: center; gap: 20px; }
+    .w-lab { width: 230px; font-weight: 700; font-size: 30px; color: var(--color-heading); }
+    .w-track { position: relative; flex: 1; height: 18px; border-radius: 9px; background: #dbe3ea; overflow: hidden; }
+    .w-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 9px; background: var(--stripe); transform-origin: 0 50%; }
+    .w-val { width: 70px; text-align: right; font-weight: 500; font-size: 30px; color: var(--color-ink-2); }
+    #pri-table { position: absolute; left: 192px; top: 336px; width: 1536px; height: 424px;
+      background: #ffffff; border: 1px solid var(--color-line); border-radius: 16px; box-shadow: 0 18px 48px rgba(20,36,51,0.14); overflow: hidden; }
+    #pri-headrow { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: #eef2f6;
+      font-weight: 700; font-size: 28px; letter-spacing: 0.04em; color: var(--color-ink-2); }
+    #pri-headrow span { position: absolute; top: 10px; }
+    .row { position: absolute; left: 0; top: 52px; width: 1536px; height: 74px; border-top: 1px solid var(--color-line); background: #ffffff; }
+    .r-rank { position: absolute; left: 26px; top: 18px; font-weight: 700; font-size: 34px; color: var(--color-heading); width: 100px; }
+    .r-delta { position: absolute; left: 92px; top: 22px; font-weight: 700; font-size: 26px; }
+    .r-name { position: absolute; left: 160px; top: 6px; width: 560px; font-weight: 500; font-size: 32px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-accent); }
+    .r-meta { position: absolute; left: 160px; top: 42px; font-size: 24px; color: var(--color-ink-2); }
+    .r-pill { position: absolute; left: 740px; top: 16px; padding: 4px 14px; border-radius: 8px; font-weight: 500; font-size: 26px; background: #fde9e3; color: #a3321b; }
+    .r-fish { position: absolute; left: 1150px; top: 20px; font-size: 28px; color: var(--color-ink); }
+    .r-btn { position: absolute; right: 22px; top: 12px; padding: 8px 16px; border: 2px solid #b9c6d2; border-radius: 8px; font-weight: 500; font-size: 26px; background: #ffffff; color: var(--color-ink); }
+    .r-badge { position: absolute; left: 380px; top: 40px; padding: 0 10px; border-radius: 6px; font-weight: 700; font-size: 24px; background: var(--color-good-bg); color: var(--color-good); white-space: nowrap; }
+    .chip { position: absolute; top: 0; left: 0; height: 64px; display: flex; align-items: center; gap: 12px;
+      padding: 0 24px; border-radius: 32px; background: #ffffff; border: 2px solid var(--color-gap);
+      box-shadow: 0 12px 30px rgba(20,36,51,0.16); font-weight: 500; font-size: 30px; white-space: nowrap; }
+    .chip i { width: 18px; height: 18px; border-radius: 50%; background: var(--color-gap); flex: none; }
+    .chip span { max-width: 380px; overflow: hidden; text-overflow: ellipsis; }
+  </style>
+  <div id="root" data-composition-id="prioritise" data-width="1920" data-height="1080">
+    <div id="pri-title">Screening ranking</div>
+    <div id="pri-sub">Global screening data only, not a final decision</div>
+    <div id="pri-presets" data-layout-allow-overlap>
+      <div class="preset" id="pri-b0">Balanced 30×30</div>
+      <div class="preset" id="pri-b1">Wildlife First</div>
+      <div class="preset" id="pri-b2">Urgent Threats</div>
+    </div>
+    <div id="pri-sel" data-layout-allow-overlap><div class="preset-on" id="pri-on">Balanced 30×30</div></div>
+    <div id="pri-weights">
+      <div class="w-row" style="--stripe:#2f63c9"><div class="w-lab">Wildlife value</div><div class="w-track"><div class="w-fill" id="pri-w0"></div></div><div class="w-val" id="pri-v0">1</div></div>
+      <div class="w-row" style="--stripe:#8a6d3b"><div class="w-lab">Human use</div><div class="w-track"><div class="w-fill" id="pri-w1"></div></div><div class="w-val" id="pri-v1">1</div></div>
+      <div class="w-row" style="--stripe:#3a78b8"><div class="w-lab">Governance</div><div class="w-track"><div class="w-fill" id="pri-w2"></div></div><div class="w-val" id="pri-v2">1</div></div>
+    </div>
+    <div id="pri-table">
+      <div id="pri-headrow"><span style="left:26px">RANK</span><span style="left:160px">WILDLIFE SITE</span><span style="left:740px">WILDLIFE VALUE</span><span style="left:1150px">FISHING H/KM²/YR</span></div>
+      <div id="pri-rows"></div>
+    </div>
+    <div id="pri-chips"></div>
+  </div>
+  <script>
+    (function () {
+      const D = window.FILM_DATA;
+      const ORDER = ["balanced", "wildlife_first", "urgent_threats"];
+      const LABEL = { balanced: "Balanced 30×30", wildlife_first: "Wildlife First", urgent_threats: "Urgent Threats" };
+      const TOP = 5, ROW_H = 74;
+      // Every site that is in the top five under any of the three strategies.
+      const sites = new Map();
+      for (const s of ORDER) for (const r of D.rank[s].slice(0, TOP)) if (!sites.has(r.id)) sites.set(r.id, r);
+      const rowsEl = document.getElementById("pri-rows");
+      const fmt = (n) => Math.round(n).toLocaleString("en-US");
+      let k = 0;
+      const idOf = new Map();
+      for (const r of sites.values()) {
+        const id = `pri-r${k++}`;
+        idOf.set(r.id, id);
+        const el = document.createElement("div");
+        el.className = "row"; el.id = id;
+        el.innerHTML =
+          `<div class="r-rank" id="${id}-rank">#1</div><div class="r-delta" id="${id}-d"></div>` +
+          `<div class="r-name">${r.name.length > 34 ? r.name.slice(0, 32) + "…" : r.name}</div><div class="r-meta">${r.dataset} · ${fmt(r.km2)} km²</div>` +
+          (r.everyStrategy ? `<div class="r-badge" id="${id}-badge">High under every strategy</div>` : "") +
+          `<div class="r-pill">${r.isGap ? "Almost no protection on paper" : "Little protection on paper"}</div>` +
+          `<div class="r-fish">${r.fishing.toFixed(2)}</div>` +
+          `<div class="r-btn" id="${id}-btn">+ Shortlist</div>`;
+        rowsEl.appendChild(el);
+      }
+      const yFor = (i) => (i < TOP ? i * ROW_H : TOP * ROW_H + 10);
+      const posOf = (s) => new Map(D.rank[s].map((r, i) => [r.id, i]));
+
+      const tl = gsap.timeline({ paused: true });
+      // The three pillar cards arrive as the weight meters (from the last scene).
+      const setWeights = (s, t, dur) => {
+        D.weights[s].forEach((w, i) => {
+          tl.to(`#pri-w${i}`, { scaleX: w / 2, duration: dur, ease: "power3.inOut" }, t);
+          tl.set(`#pri-v${i}`, { textContent: String(w) }, t + dur * 0.5);
+        });
+      };
+      // Already there at frame 0: the pillar cards of the last scene landed here.
+      tl.fromTo(".w-row", { x: -30 }, { x: 0, duration: 0.5, ease: "expo.out", stagger: 0.04 }, 0);
+      D.weights.balanced.forEach((w, i) => tl.fromTo(`#pri-w${i}`, { scaleX: 0 }, { scaleX: w / 2, duration: 0.7, ease: "expo.out" }, 0.1 + i * 0.06));
+      tl.fromTo("#pri-title", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, 0.1);
+      tl.fromTo("#pri-sub", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.6);
+      tl.fromTo(".preset", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.07 }, 0.7);
+      tl.fromTo("#pri-sel", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.0);
+      tl.fromTo("#pri-table", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.9);
+
+      // Rows take their Balanced places.
+      const p0 = posOf("balanced");
+      for (const [sid, id] of idOf) {
+        const i = p0.get(sid) ?? 99;
+        tl.set(`#${id}`, { y: yFor(Math.min(i, TOP)), opacity: i < TOP ? 0 : 0 }, 0);
+        tl.set(`#${id}-rank`, { textContent: `#${i + 1}` }, 0);
+        if (i < TOP) tl.to(`#${id}`, { opacity: 1, duration: 0.4, ease: "power2.out" }, 1.3 + i * 0.07);
+      }
+      tl.set(".r-badge", { opacity: 0, scale: 1.6 }, 0);
+
+      // Measure the preset buttons once (layout, not time) for the selection block.
+      // Fixed widths (CSS), so the selection never depends on font-load timing.
+      const btn = [{ x: 0, w: 280 }, { x: 294, w: 250 }, { x: 558, w: 260 }];
+      tl.set("#pri-sel", { x: btn[0].x, width: btn[0].w }, 0);
+
+      const switchTo = (si, t) => {
+        const s = ORDER[si];
+        tl.to("#pri-sel", { x: btn[si].x, width: btn[si].w, duration: 0.5, ease: "power3.inOut" }, t);
+        tl.set("#pri-on", { textContent: LABEL[s] }, t + 0.25);
+        setWeights(s, t + 0.1, 0.7);
+        const pos = posOf(s);
+        for (const [sid, id] of idOf) {
+          const i = pos.get(sid) ?? 99;
+          const inTop = i < TOP;
+          tl.to(`#${id}`, { y: yFor(Math.min(i, TOP)), opacity: inTop ? 1 : 0, duration: 0.8, ease: "power3.inOut" }, t + 0.35);
+          tl.set(`#${id}-rank`, { textContent: inTop ? `#${i + 1}` : "" }, t + 0.75);
+          const r = D.rank[s].find((x) => x.id === sid);
+          const before = p0.get(sid);
+          const delta = before !== undefined && inTop ? before - i : 0;
+          tl.set(`#${id}-d`, { textContent: delta > 0 ? `↑${delta}` : delta < 0 ? `↓${-delta}` : "", color: delta > 0 ? "#1d6b3f" : "#a3321b" }, t + 0.75);
+        }
+      };
+      switchTo(1, 3.6);
+      switchTo(2, 7.0);
+      // The site that stays near the top under every strategy gets its badge.
+      tl.to(".r-badge", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 9.0);
+
+      // Shortlist the top three: the buttons press, the rows shrink into chips.
+      const top3 = D.rank.urgent_threats.slice(0, 3);
+      const chips = document.getElementById("pri-chips");
+      top3.forEach((r, j) => {
+        const id = idOf.get(r.id);
+        tl.to(`#${id}-btn`, { backgroundColor: "#0b5f8f", borderColor: "#0b5f8f", color: "#ffffff", duration: 0.2, ease: "power2.out" }, 10.3 + j * 0.25);
+        tl.set(`#${id}-btn`, { textContent: "✓ Shortlisted" }, 10.3 + j * 0.25);
+        const c = document.createElement("div");
+        c.className = "chip"; c.id = `pri-chip${j}`;
+        c.innerHTML = `<i></i><span>${r.name.split(":")[0]}</span>`;
+        chips.appendChild(c);
+        // From the row's place to a line of chips across the top.
+        tl.set(`#pri-chip${j}`, { x: 352, y: 336 + 52 + j * ROW_H + 5, opacity: 0, scale: 0.9 }, 0);
+        tl.to(`#pri-chip${j}`, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 11.2 + j * 0.08);
+        tl.to(`#pri-chip${j}`, { x: [192, 712, 1232][j], y: 520, duration: 0.9, ease: "back.out(1.3)" }, 11.6 + j * 0.08);
+      });
+      tl.to(["#pri-table", "#pri-presets", "#pri-sel", "#pri-weights", "#pri-title", "#pri-sub"],
+        { opacity: 0, duration: 0.4, ease: "power3.in" }, 11.5);
+      window.__timelines["prioritise"] = tl;
+    })();
+  </script>
+</template>

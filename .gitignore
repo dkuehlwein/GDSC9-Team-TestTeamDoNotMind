@@ -1,0 +1,19 @@
+__pycache__/
+.venv
+.build-cache/
+.pytest_cache/
+# written by build.sh at deploy time
+backend/board/snapshot.json
+backend/evidence/snapshot.json
+.DS_Store
+pipeline/.venv
+node_modules
+frontend/dist/
+# PMTiles live on S3 + CloudFront (docs/wiki/decisions/0001-tiles-on-s3.md)
+release/tiles/
+release/v2/tiles/
+# local secrets
+.env
+.env.local
+# local git worktrees
+.worktrees/

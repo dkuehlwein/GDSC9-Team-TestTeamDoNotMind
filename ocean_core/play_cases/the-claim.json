@@ -1,0 +1,258 @@
+{
+  "id": "the-claim",
+  "order": 4,
+  "title": "The claim",
+  "teaser": "Companies want to mine metal-rich rocks from the deep-sea floor. Where should mining never happen?",
+  "place": {
+    "place_id": "highseas:north-pacific-ocean",
+    "name": "the North Pacific high seas",
+    "map": {
+      "place": "highseas:north-pacific-ocean",
+      "layers": [
+        "isa-nodules",
+        "isa-apei",
+        "ebsa",
+        "kba",
+        "seamounts"
+      ]
+    }
+  },
+  "minutes": 6,
+  "story": "Between Hawaii and Mexico, the deep-sea floor is covered in potato-sized rocks full of metals used in batteries. The International Seabed Authority has already given companies the right to explore {num:np_claims} of the North Pacific high seas for mining, and it has set aside some areas where mining is not allowed. Almost none of these high seas is protected. Seabirds called petrels hunt for food above part of this area.",
+  "goal": "Protect an important wildlife area with almost no protection, and keep your park clear of the mining claims that companies already hold.",
+  "steps": [
+    "Look at the three candidate places below. The \"Seabed nodule mining claims\" layer shows where companies may explore, and \"Deep-sea mining buffers\" shows areas set aside from mining. Use \"Fly to\" to see each place.",
+    "Ask up to 2 questions. Choose carefully: you can't ask them all.",
+    "Open \"Full context\" under the map and add one clue to each of the three evidence slots.",
+    "Use \"Draw area\" on the map to draw your park, then press Submit."
+  ],
+  "candidates": [
+    {
+      "site_id": "ebsa:SP_19",
+      "name": "Clipperton petrel area",
+      "hint": "Open sea where seabirds called petrels hunt for food. Its northern edge touches the mining claims."
+    },
+    {
+      "site_id": "ebsa:SP_16",
+      "name": "Equatorial High-Productivity Zone",
+      "hint": "A huge band of food-rich water along the equator, stretching across the Pacific."
+    },
+    {
+      "site_id": "imma:13SETTPO222222IMMA",
+      "name": "Eastern Pacific Warm Pool",
+      "hint": "Warm water off Mexico and Central America where whales and dolphins live. Part of it lies under the mining claims."
+    }
+  ],
+  "slots": {
+    "wildlife": {
+      "question": "Why here?",
+      "help": "Add a clue from the Wildlife value card about the deep sea or what is protected.",
+      "good": [
+        "seamounts.count",
+        "seamounts.protected_share",
+        "vents.count_active",
+        "vents.protected_count",
+        "bioregions.under_10pct",
+        "isa.apei_km2"
+      ],
+      "good_feedback": "Good clue: it shows there is deep-sea nature here that is barely protected.",
+      "weak_feedback": "This clue doesn't say much about the deep sea here. Look for a clue about seamounts, vents or protected areas."
+    },
+    "human": {
+      "question": "What's the trade-off?",
+      "help": "Add a clue from the Human use card about mining.",
+      "good": [
+        "isa.claims_km2",
+        "isa.claims_share",
+        "seamounts.mining_share",
+        "vents.in_mining_claim"
+      ],
+      "good_feedback": "Good clue: it shows how much of this sea companies may already explore for mining.",
+      "weak_feedback": "This clue isn't about mining. Look for a clue about mining claims."
+    },
+    "governance": {
+      "question": "Will it actually work?",
+      "help": "Add the clue from the Governance card that says who is in charge out here.",
+      "good": [
+        "governance.international_waters"
+      ],
+      "good_feedback": "Good clue: no single country is in charge here. Mining is decided by the International Seabed Authority, and parks need countries to agree together.",
+      "weak_feedback": "This clue doesn't explain who decides about the high seas. Look at the Governance card."
+    }
+  },
+  "pings": {
+    "budget": 2,
+    "questions": [
+      {
+        "id": "geologist",
+        "character": "Dr. Ines, deep-sea geologist",
+        "question": "What are the companies after?",
+        "answer": "Rocks called nodules that lie on the sea floor 4 to 6 km down. They hold metals like nickel, cobalt and manganese that are used in batteries. The claims already cover {num:np_claims} of the North Pacific high seas."
+      },
+      {
+        "id": "biologist",
+        "character": "Kai, seabird scientist",
+        "question": "Where do the petrels feed?",
+        "answer": "Over the Clipperton petrel area, which covers {num:sp19_area}. Almost none of it is protected ({num:sp19_protected}). Its northern edge reaches the mining claims, but most of it lies to the south of them."
+      },
+      {
+        "id": "lawyer",
+        "character": "Mai, ocean lawyer",
+        "question": "Is any of this area already safe from mining?",
+        "answer": "The International Seabed Authority has set aside areas where mining is not allowed, called APEIs (on the map: \"Deep-sea mining buffers\"). In the North Pacific high seas they cover {num:np_apei}. But an APEI only stops mining. It is not a full marine park, so fishing can still happen there."
+      },
+      {
+        "id": "engineer",
+        "character": "Ravi, mining engineer",
+        "question": "Why mine here at all?",
+        "answer": "Many people want these metals for electric cars and batteries. Others say we should recycle more and leave the deep sea alone, because we still know very little about the life down there."
+      },
+      {
+        "id": "mapper",
+        "character": "Leo, ocean mapper",
+        "question": "How much of the high seas is protected?",
+        "answer": "Only {num:np_protected} of the North Pacific high seas is inside a marine park. Its seamounts are almost unprotected too: {num:np_seamounts_protected}."
+      }
+    ]
+  },
+  "rules": {
+    "stars": [
+      {
+        "kind": "sites"
+      },
+      {
+        "kind": "claims_max",
+        "max_share": 0.05
+      },
+      {
+        "kind": "evidence"
+      }
+    ],
+    "target_sites": [
+      "ebsa:SP_19",
+      "kba:31490"
+    ],
+    "min_target_sites": 1,
+    "min_share_of_site_inside": 0.4,
+    "min_new_share": 0.6
+  },
+  "expert": {
+    "title": "What an ocean planner might choose",
+    "explanation": "The southern part of the Clipperton petrel area. It is an important wildlife area with almost no protection, and its southern part stays clear of the mining claims. Drawing over the whole area, or over the Warm Pool, would put your park on top of claims companies already hold. The Equatorial High-Productivity Zone is so huge that a park could only ever cover a small part of it.",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            -137.9,
+            0.2
+          ],
+          [
+            -130.6,
+            0.2
+          ],
+          [
+            -130.6,
+            7.5
+          ],
+          [
+            -137.9,
+            7.5
+          ],
+          [
+            -137.9,
+            0.2
+          ]
+        ]
+      ]
+    },
+    "site_ids": [
+      "ebsa:SP_19",
+      "kba:31490"
+    ]
+  },
+  "attribution": [
+    "Mining claims and APEIs: International Seabed Authority (ISA).",
+    "Seamount locations: Yesson et al. global seamount census.",
+    "Fishing figures: Powered by Global Fishing Watch (AIS-tracked vessels only; small boats without trackers are not counted)."
+  ],
+  "numbers": [
+    {
+      "id": "np_claims",
+      "label": "Area of the North Pacific high seas in ISA exploration contracts",
+      "unit": "km2",
+      "tool": "get_place_context",
+      "args": {
+        "place_id": "highseas:north-pacific-ocean"
+      },
+      "path": "cards.use_pressure.metrics[metric_id=isa.claims_km2].value",
+      "value": 1320390.0,
+      "tolerance": 13.2039
+    },
+    {
+      "id": "np_apei",
+      "label": "Area of the North Pacific high seas in ISA APEIs",
+      "unit": "km2",
+      "tool": "get_place_context",
+      "args": {
+        "place_id": "highseas:north-pacific-ocean"
+      },
+      "path": "cards.ecological_value.metrics[metric_id=isa.apei_km2].value",
+      "value": 1963040.0,
+      "tolerance": 19.6304
+    },
+    {
+      "id": "np_seamounts_protected",
+      "label": "Share of seamount area in the North Pacific high seas inside protected areas",
+      "unit": "share",
+      "tool": "get_place_context",
+      "args": {
+        "place_id": "highseas:north-pacific-ocean"
+      },
+      "path": "cards.ecological_value.metrics[metric_id=seamounts.protected_share].value",
+      "value": 2.5e-05,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "np_protected",
+      "label": "Share of the North Pacific high seas inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_indicators",
+      "args": {
+        "place_ids": [
+          "highseas:north-pacific-ocean"
+        ]
+      },
+      "path": "indicators[indicator=pct_protected].value",
+      "value": 1.2e-05,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "sp19_area",
+      "label": "Area of the Clipperton Fracture Zone petrel foraging EBSA",
+      "unit": "km2",
+      "tool": "get_site",
+      "args": {
+        "dataset": "ebsa",
+        "site_id": "ebsa:SP_19"
+      },
+      "path": "area_km2",
+      "value": 713607.0,
+      "tolerance": 7.136070000000001
+    },
+    {
+      "id": "sp19_protected",
+      "label": "Share of the Clipperton Fracture Zone petrel foraging EBSA inside designated MPAs or OECMs",
+      "unit": "share",
+      "tool": "get_site",
+      "args": {
+        "dataset": "ebsa",
+        "site_id": "ebsa:SP_19"
+      },
+      "path": "protected_share",
+      "value": 0.0,
+      "tolerance": 1e-06
+    }
+  ],
+  "checked_release": "2026-12-15.2"
+}

@@ -1,0 +1,18 @@
+# The image needs backend/, ocean_core/, release/ and frontend/ (built in the node stage).
+# Keep repo-only content (pipeline, team wiki, tests, tooling caches) out of the build context.
+.git
+.build-cache
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+.pytest_cache
+.venv
+**/.venv
+docs/
+tests/
+pipeline/
+frontend/node_modules/
+frontend/dist/
+scripts/
+release/tiles/
+release/v2/tiles/

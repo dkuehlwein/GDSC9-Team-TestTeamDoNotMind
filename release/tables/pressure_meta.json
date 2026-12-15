@@ -1,0 +1,39 @@
+{
+  "dataset_id": "gfw",
+  "source_version": "3.0.0",
+  "window": [
+    2020,
+    2024
+  ],
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "metric": "fishing_hours_per_km2_per_year",
+  "cell_deg": 0.1,
+  "fished_cells": 1872126,
+  "fishing_hours_per_year_source": 84486696.2,
+  "fishing_hours_per_year_assigned": 84476262.0,
+  "share_assigned": 0.999876,
+  "level_quantiles": {
+    "medium": 0.5,
+    "high": 0.75,
+    "very_high": 0.9
+  },
+  "level_thresholds": {
+    "medium": 0.041509424649390246,
+    "high": 0.06577797735539069,
+    "very_high": 0.18464904776269914
+  },
+  "levels": [
+    "low",
+    "medium",
+    "high",
+    "very_high"
+  ],
+  "sites": 4838,
+  "generated_at": "2026-12-15T03:15:36+00:00"
+}

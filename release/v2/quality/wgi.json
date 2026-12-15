@@ -1,0 +1,84 @@
+{
+  "dataset_id": "wgi",
+  "checked": 33682,
+  "generated_at": "2026-12-15T03:45:05+00:00",
+  "adapter_version": "1.0.0",
+  "categories": {
+    "uniqueness": {
+      "count": 0,
+      "by_check": {
+        "duplicate_feature_id": 0,
+        "exact_duplicate": 0,
+        "near_duplicate": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "completeness": {
+      "count": 0,
+      "by_check": {
+        "missing_geometry": 0,
+        "missing_name": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "referential_consistency": {
+      "count": 2,
+      "by_check": {
+        "invalid_iso3": 0,
+        "non_iso3_economy_code": 2
+      },
+      "fixed": 0,
+      "flagged": 2,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "ANT",
+          "defect_type": "non_iso3_economy_code",
+          "action": "flagged",
+          "detail": "kept; matches no place"
+        },
+        {
+          "feature_id": "XKX",
+          "defect_type": "non_iso3_economy_code",
+          "action": "flagged",
+          "detail": "kept; matches no place"
+        }
+      ],
+      "by_type": {
+        "non_iso3_economy_code": {
+          "count": 2,
+          "fixed": 0,
+          "flagged": 2,
+          "quarantined": 0
+        }
+      }
+    },
+    "outliers": {
+      "count": 0,
+      "by_check": {
+        "coordinates_out_of_range": 0,
+        "invalid_geometry": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    }
+  },
+  "notes": [
+    "0 economy-years without an estimate (no source data) left out"
+  ],
+  "raw_count": 33682,
+  "kept_count": 33682,
+  "quarantined_count": 0,
+  "quarantine_file": null
+}

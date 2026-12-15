@@ -1,0 +1,552 @@
+[
+  {
+    "dataset_id": "eez",
+    "title": "Maritime Boundaries: intersect of EEZs and IHO sea areas (atomic units)",
+    "description": "The sea boundaries the map is built on: each country's Exclusive Economic Zone cut by the IHO sea areas, so every piece belongs to one country (or the high seas) and one named sea.",
+    "category": "reference",
+    "source_id": "eez",
+    "source_url": "https://www.marineregions.org/downloads.php",
+    "licence": "CC-BY 4.0 (Flanders Marine Institute); please link to marineregions.org rather than re-hosting downloads",
+    "version": "v5 (2024-10-10)",
+    "release_date": "2024-10-10",
+    "citation": "Flanders Marine Institute (2024). The intersect of the Exclusive Economic Zones and IHO sea areas, version 5. https://doi.org/10.14284/699",
+    "status": "available",
+    "raw_count": 572,
+    "kept_count": 572,
+    "quarantined_count": 0,
+    "geometry_kinds": {
+      "polygon": 572
+    },
+    "layer_counts": {},
+    "caveats": [
+      "eez_no_legal_value",
+      "eez_overlapping_claims",
+      "eez_joint_regimes",
+      "high_seas_units"
+    ],
+    "quality": {
+      "uniqueness": {
+        "count": 28,
+        "fixed": 28,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 48,
+        "fixed": 48,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 88,
+        "fixed": 84,
+        "flagged": 4,
+        "quarantined": 0
+      }
+    },
+    "layers": [],
+    "adapter_version": "1.0.0",
+    "quality_report": "quality/eez.json",
+    "features_table": "tables/features_eez.parquet"
+  },
+  {
+    "dataset_id": "wdpa-mpa",
+    "title": "World Database on Protected Areas: marine protected areas",
+    "description": "Marine protected areas (MPAs): areas at sea that a government has designated to conserve nature, from the World Database on Protected Areas. Proposed sites are a separate layer and are not counted as protected.",
+    "category": "protected",
+    "source_id": "wdpa",
+    "source_url": "https://www.protectedplanet.net/en/thematic-areas/wdpa",
+    "licence": "UNEP-WCMC WDPA Terms of Use (non-commercial; raw data may not be redistributed without permission)",
+    "version": "Dec2026",
+    "release_date": "2026-12",
+    "citation": "UNEP-WCMC and IUCN (2026), Protected Planet: The World Database on Protected Areas (WDPA) and World Database on OECMs, Dec2026, Cambridge, UK.",
+    "status": "available",
+    "raw_count": 17716,
+    "kept_count": 17716,
+    "quarantined_count": 0,
+    "geometry_kinds": {
+      "polygon": 17667,
+      "point": 49
+    },
+    "layer_counts": {
+      "wdpa.mpa.designated": 17497,
+      "wdpa.mpa.proposed": 219
+    },
+    "caveats": [
+      "wdpa_points_buffered",
+      "wdpa_proposed_excluded_by_default",
+      "wdpa_unesco_mab",
+      "wdpa_land_parts",
+      "wdpa_no_take_unreported",
+      "licence_restricted_raw"
+    ],
+    "quality": {
+      "uniqueness": {
+        "count": 887,
+        "fixed": 0,
+        "flagged": 887,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 1427,
+        "fixed": 0,
+        "flagged": 1427,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 131,
+        "fixed": 0,
+        "flagged": 131,
+        "quarantined": 0
+      }
+    },
+    "layers": [
+      "wdpa.mpa.designated",
+      "wdpa.mpa.proposed"
+    ],
+    "adapter_version": "1.0.0",
+    "quality_report": "quality/wdpa-mpa.json",
+    "features_table": "tables/features_wdpa-mpa.parquet"
+  },
+  {
+    "dataset_id": "wdpa-oecm",
+    "title": "World Database on OECMs (other effective area-based conservation measures)",
+    "description": "OECMs (other effective area-based conservation measures): areas that are not protected areas but are managed in a way that conserves nature in the long term, such as some fishery closures. Counted as protected together with MPAs.",
+    "category": "protected",
+    "source_id": "wdpa",
+    "source_url": "https://www.protectedplanet.net/en/thematic-areas/wdpa",
+    "licence": "UNEP-WCMC WDPA Terms of Use (non-commercial; raw data may not be redistributed without permission)",
+    "version": "Dec2026",
+    "release_date": "2026-12",
+    "citation": "UNEP-WCMC and IUCN (2026), Protected Planet: The World Database on Protected Areas (WDPA) and World Database on OECMs, Dec2026, Cambridge, UK.",
+    "status": "available",
+    "raw_count": 288,
+    "kept_count": 288,
+    "quarantined_count": 0,
+    "geometry_kinds": {
+      "polygon": 266,
+      "point": 22
+    },
+    "layer_counts": {
+      "wdpa.oecm": 288
+    },
+    "caveats": [
+      "wdpa_points_buffered",
+      "wdpa_land_parts",
+      "licence_restricted_raw"
+    ],
+    "quality": {
+      "uniqueness": {
+        "count": 6,
+        "fixed": 0,
+        "flagged": 6,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 113,
+        "fixed": 0,
+        "flagged": 113,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [
+      "wdpa.oecm"
+    ],
+    "adapter_version": "1.0.0",
+    "quality_report": "quality/wdpa-oecm.json",
+    "features_table": "tables/features_wdpa-oecm.parquet"
+  },
+  {
+    "dataset_id": "mpatlas",
+    "title": "MPAtlas: MPA zones assessed with The MPA Guide",
+    "description": "How strongly MPA zones protect nature, rated with The MPA Guide: fully, highly, lightly or minimally protected. MPAtlas has assessed only part of the world's MPAs; elsewhere the level is not assessed.",
+    "category": "protected",
+    "source_id": "mpatlas",
+    "source_url": "https://mpatlas.org",
+    "licence": "MPAtlas Terms and Conditions (non-commercial; may be published if not downloadable, with attribution, month/year of release and a link to mpatlas.org)",
+    "version": "2026-09-14",
+    "release_date": "2026-09-14",
+    "citation": "Marine Conservation Institute (2026). MPAtlas [On-line], September 2026. www.mpatlas.org",
+    "status": "available",
+    "raw_count": 1567,
+    "kept_count": 1564,
+    "quarantined_count": 3,
+    "geometry_kinds": {
+      "polygon": 1564
+    },
+    "layer_counts": {
+      "mpatlas.other": 556,
+      "mpatlas.unassessed": 449,
+      "mpatlas.full": 345,
+      "mpatlas.high": 203,
+      "mpatlas.unresolved": 11
+    },
+    "caveats": [
+      "mpatlas_partial_coverage",
+      "mpatlas_unknown_level",
+      "mpatlas_shared_zone_geometry",
+      "mpatlas_unresolved_shared_geometry",
+      "mpatlas_proposed_excluded",
+      "licence_restricted_raw"
+    ],
+    "quality": {
+      "uniqueness": {
+        "count": 75,
+        "fixed": 0,
+        "flagged": 72,
+        "quarantined": 3
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 171,
+        "fixed": 0,
+        "flagged": 171,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 4,
+        "fixed": 4,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [
+      "mpatlas.full",
+      "mpatlas.high",
+      "mpatlas.other",
+      "mpatlas.unassessed",
+      "mpatlas.unresolved"
+    ],
+    "adapter_version": "1.0.0",
+    "quality_report": "quality/mpatlas.json",
+    "features_table": "tables/features_mpatlas.parquet"
+  },
+  {
+    "dataset_id": "ebsa",
+    "title": "Ecologically or Biologically Significant Marine Areas (CBD EBSAs)",
+    "description": "EBSAs (Ecologically or Biologically Significant Marine Areas): areas that expert workshops of the Convention on Biological Diversity described as especially important for ocean life, for example for feeding, breeding or rare habitats. A scientific description, not a protection status.",
+    "category": "important",
+    "source_id": "ebsa",
+    "source_url": "https://www.cbd.int/ebsa/",
+    "licence": "CBD EBSA repository terms (attribution to the CBD Secretariat; check before redistributing raw features)",
+    "version": "2025-12",
+    "release_date": "2025-12-16",
+    "citation": "Secretariat of the Convention on Biological Diversity, EBSA repository, regional workshop shapefiles (Dec 2025).",
+    "status": "available",
+    "raw_count": 336,
+    "kept_count": 336,
+    "quarantined_count": 0,
+    "geometry_kinds": {
+      "polygon": 336
+    },
+    "layer_counts": {
+      "ebsa": 336
+    },
+    "caveats": [
+      "ebsa_no_iso3",
+      "ebsa_high_seas",
+      "important_areas_partial"
+    ],
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 16,
+        "fixed": 16,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [
+      "ebsa"
+    ],
+    "adapter_version": "1.0.0",
+    "quality_report": "quality/ebsa.json",
+    "features_table": "tables/features_ebsa.parquet"
+  },
+  {
+    "dataset_id": "imma",
+    "title": "Important Marine Mammal Areas (IUCN IMMAs)",
+    "description": "IMMAs (Important Marine Mammal Areas): habitats that matter for whales, dolphins, seals and other marine mammals, identified by the IUCN Marine Mammal Protected Areas Task Force. Not a protection status.",
+    "category": "important",
+    "source_id": "imma",
+    "source_url": "https://www.marinemammalhabitat.org/imma-eatlas/",
+    "licence": "IUCN-IMMA Terms and Conditions of Use (non-commercial; no redistribution of the raw layer)",
+    "version": "2025",
+    "release_date": "2026-11-14",
+    "citation": "IUCN MMPATF (2025) Global Dataset of Important Marine Mammal Areas (IUCN IMMA). Accessible via the IMMA e-Atlas https://marinemammalhabitat.org/imma-eatlas/",
+    "status": "available",
+    "raw_count": 323,
+    "kept_count": 323,
+    "quarantined_count": 0,
+    "geometry_kinds": {
+      "polygon": 323
+    },
+    "layer_counts": {
+      "imma": 323
+    },
+    "caveats": [
+      "imma_high_seas",
+      "imma_not_protected_status",
+      "licence_restricted_raw",
+      "important_areas_partial"
+    ],
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 77,
+        "fixed": 77,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [
+      "imma"
+    ],
+    "adapter_version": "1.0.0",
+    "quality_report": "quality/imma.json",
+    "features_table": "tables/features_imma.parquet"
+  },
+  {
+    "dataset_id": "kba",
+    "title": "Key Biodiversity Areas (KBAs, marine part)",
+    "description": "KBAs (Key Biodiversity Areas): sites that contribute significantly to the global persistence of biodiversity, on land, in fresh water and at sea. Only the part of each KBA at sea is used here. Not a protection status.",
+    "category": "important",
+    "source_id": "kba",
+    "source_url": "https://www.keybiodiversityareas.org/",
+    "licence": "World Database of KBAs Terms and Conditions of Use (non-commercial; no redistribution of the raw data; derived works allowed with citation)",
+    "version": "2026-03",
+    "release_date": "2026-11-21",
+    "citation": "BirdLife International (2026). World Database of Key Biodiversity Areas. Developed by the KBA Partnership. March 2026 version. Available at www.keybiodiversityareas.org. [Accessed 21/11/2026].",
+    "status": "available",
+    "raw_count": 16509,
+    "kept_count": 3216,
+    "quarantined_count": 0,
+    "geometry_kinds": {
+      "polygon": 3211,
+      "point": 5
+    },
+    "layer_counts": {
+      "kba": 3216
+    },
+    "caveats": [
+      "kba_land_clip",
+      "kba_not_protected_status",
+      "kba_legacy_class",
+      "licence_restricted_raw",
+      "important_areas_partial"
+    ],
+    "quality": {
+      "uniqueness": {
+        "count": 4,
+        "fixed": 0,
+        "flagged": 4,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [
+      "kba"
+    ],
+    "adapter_version": "1.0.0",
+    "quality_report": "quality/kba.json",
+    "features_table": "tables/features_kba.parquet"
+  },
+  {
+    "dataset_id": "isra",
+    "title": "Important Shark and Ray Areas (ISRAs)",
+    "description": "ISRAs (Important Shark and Ray Areas): habitats that matter for sharks, rays and chimaeras, identified by the IUCN SSC Shark Specialist Group. Only the ISRAs themselves are used, not their recommended buffers, and only their part at sea. Not a protection status.",
+    "category": "important",
+    "source_id": "isra",
+    "source_url": "https://sharkrayareas.org/e-atlas/",
+    "licence": "ISRA Data User Agreement (February 2026): non-commercial research, education or conservation use; no redistribution or republishing; ISRA spatial data may not be shown on external web maps, dashboards or APIs",
+    "version": "2026-02",
+    "release_date": "2026-12-05",
+    "citation": "IUCN SSC Shark Specialist Group. 2026. Dataset of Important Shark and Rays Areas (IUCN SSC SSG-ISRA). Made available under a User License Agreement by the IUCN SSC Shark Specialist Group and accessible via the ISRA e-atlas. Available at: https://sharkrayareas.org/e-atlas/ Accessed December 2026.",
+    "status": "available",
+    "raw_count": 989,
+    "kept_count": 968,
+    "quarantined_count": 0,
+    "geometry_kinds": {
+      "polygon": 968
+    },
+    "layer_counts": {
+      "isra": 968
+    },
+    "caveats": [
+      "isra_buffers_excluded",
+      "isra_inland_clip",
+      "isra_not_protected_status",
+      "isra_no_public_map",
+      "licence_restricted_raw"
+    ],
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 18,
+        "fixed": 18,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 1019,
+        "fixed": 1019,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [
+      "isra"
+    ],
+    "adapter_version": "1.0.0",
+    "quality_report": "quality/isra.json",
+    "features_table": "tables/features_isra.parquet"
+  },
+  {
+    "dataset_id": "gfw",
+    "title": "Global Fishing Watch fishing effort (pressure)",
+    "description": "Apparent fishing effort estimated by Global Fishing Watch from vessel tracking (AIS), in fishing hours per 0.1 degree cell and month: the pressure layer. Only part of the world's fishing vessels carry AIS, so low values can mean untracked fishing.",
+    "category": "pressure",
+    "source_id": "gfw",
+    "source_url": "https://globalfishingwatch.org/data-download/datasets/public-fishing-effort",
+    "licence": "CC BY-NC 4.0 (non-commercial; attribution: Powered by Global Fishing Watch)",
+    "version": "3.0.0",
+    "release_date": "2026-11-29",
+    "citation": "Global Fishing Watch (2025). Global AIS-based Apparent Fishing Effort Dataset, version 3.0.0. https://doi.org/10.5281/zenodo.14982712. Method: Kroodsma et al. (2018), Tracking the global footprint of fisheries, Science 359(6378), 904-908. Powered by Global Fishing Watch.",
+    "status": "available",
+    "raw_count": 123167746,
+    "kept_count": 123167746,
+    "quarantined_count": 0,
+    "geometry_kinds": {
+      "grid_cell_0.1deg": 123167746
+    },
+    "layer_counts": {},
+    "caveats": [
+      "gfw_ais_coverage",
+      "gfw_apparent_fishing",
+      "gfw_provisional_year",
+      "gfw_cell_resolution",
+      "licence_restricted_raw"
+    ],
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [],
+    "adapter_version": "1.0.0",
+    "quality_report": "quality/gfw.json",
+    "features_table": "tables/features_gfw.parquet"
+  }
+]

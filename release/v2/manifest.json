@@ -1,0 +1,88 @@
+{
+  "tiles": [
+    "coral-reefs",
+    "isa",
+    "isa-apei",
+    "meow-ppow",
+    "ports",
+    "seamounts",
+    "shipping",
+    "vents"
+  ],
+  "tiles_meta": {
+    "coral-reefs": {
+      "maxzoom": 6,
+      "permission": "capped",
+      "capped": true,
+      "datasets": [
+        "coral-reefs"
+      ],
+      "bytes": 3673765
+    },
+    "isa": {
+      "maxzoom": 6,
+      "permission": "check",
+      "capped": true,
+      "datasets": [
+        "isa-nodules",
+        "isa-sulfides",
+        "isa-crusts"
+      ],
+      "bytes": 938367
+    },
+    "isa-apei": {
+      "maxzoom": 6,
+      "permission": "check",
+      "capped": true,
+      "datasets": [
+        "isa-apei"
+      ],
+      "bytes": 7707
+    },
+    "meow-ppow": {
+      "maxzoom": 6,
+      "permission": "capped",
+      "capped": true,
+      "datasets": [
+        "meow-ppow"
+      ],
+      "bytes": 5354552
+    },
+    "ports": {
+      "maxzoom": 10,
+      "permission": "allowed",
+      "capped": false,
+      "datasets": [
+        "ports"
+      ],
+      "bytes": 1784318
+    },
+    "seamounts": {
+      "maxzoom": 10,
+      "permission": "allowed",
+      "capped": false,
+      "datasets": [
+        "seamounts"
+      ],
+      "bytes": 17184702
+    },
+    "shipping": {
+      "maxzoom": 7,
+      "permission": "allowed",
+      "capped": false,
+      "datasets": [
+        "shipping"
+      ],
+      "bytes": 32789619
+    },
+    "vents": {
+      "maxzoom": 6,
+      "permission": "check",
+      "capped": true,
+      "datasets": [
+        "vents"
+      ],
+      "bytes": 186629
+    }
+  }
+}

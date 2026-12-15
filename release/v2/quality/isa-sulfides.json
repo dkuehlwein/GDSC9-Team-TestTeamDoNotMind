@@ -1,0 +1,136 @@
+{
+  "dataset_id": "isa-sulfides",
+  "checked": 7723,
+  "generated_at": "2026-12-15T03:43:10+00:00",
+  "adapter_version": "1.0.0",
+  "categories": {
+    "uniqueness": {
+      "count": 4,
+      "by_check": {
+        "duplicate_feature_id": 0,
+        "exact_duplicate": 2,
+        "near_duplicate": 0,
+        "shared_geometry": 2
+      },
+      "fixed": 0,
+      "flagged": 2,
+      "quarantined": 2,
+      "examples": [
+        {
+          "feature_id": "isa-sulfides:214",
+          "defect_type": "exact_duplicate",
+          "action": "quarantined",
+          "detail": "duplicate of isa-sulfides:213"
+        },
+        {
+          "feature_id": "isa-sulfides:2818",
+          "defect_type": "shared_geometry",
+          "action": "flagged",
+          "detail": "same geometry as isa-sulfides:2821"
+        },
+        {
+          "feature_id": "isa-sulfides:222",
+          "defect_type": "exact_duplicate",
+          "action": "quarantined",
+          "detail": "duplicate of isa-sulfides:219"
+        },
+        {
+          "feature_id": "isa-sulfides:2821",
+          "defect_type": "shared_geometry",
+          "action": "flagged",
+          "detail": "same geometry as isa-sulfides:2818"
+        }
+      ],
+      "by_type": {
+        "exact_duplicate": {
+          "count": 2,
+          "fixed": 0,
+          "flagged": 0,
+          "quarantined": 2
+        },
+        "shared_geometry": {
+          "count": 2,
+          "fixed": 0,
+          "flagged": 2,
+          "quarantined": 0
+        }
+      }
+    },
+    "completeness": {
+      "count": 0,
+      "by_check": {
+        "missing_geometry": 0,
+        "missing_name": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "referential_consistency": {
+      "count": 2507,
+      "by_check": {
+        "invalid_iso3": 0,
+        "type_of_area_plural_normalised": 2507
+      },
+      "fixed": 2507,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "isa-sulfides:51",
+          "defect_type": "type_of_area_plural_normalised",
+          "action": "fixed"
+        },
+        {
+          "feature_id": "isa-sulfides:52",
+          "defect_type": "type_of_area_plural_normalised",
+          "action": "fixed"
+        },
+        {
+          "feature_id": "isa-sulfides:53",
+          "defect_type": "type_of_area_plural_normalised",
+          "action": "fixed"
+        },
+        {
+          "feature_id": "isa-sulfides:54",
+          "defect_type": "type_of_area_plural_normalised",
+          "action": "fixed"
+        },
+        {
+          "feature_id": "isa-sulfides:55",
+          "defect_type": "type_of_area_plural_normalised",
+          "action": "fixed"
+        }
+      ],
+      "by_type": {
+        "type_of_area_plural_normalised": {
+          "count": 2507,
+          "fixed": 2507,
+          "flagged": 0,
+          "quarantined": 0
+        }
+      }
+    },
+    "outliers": {
+      "count": 0,
+      "by_check": {
+        "coordinates_out_of_range": 0,
+        "invalid_geometry": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    }
+  },
+  "notes": [
+    "isa_polymetallic_sulfides_2024.geojson: 7723 features, as of 2024-07"
+  ],
+  "raw_count": 7723,
+  "kept_count": 7721,
+  "quarantined_count": 2,
+  "quarantine_file": "v2/quarantine/isa-sulfides.parquet"
+}

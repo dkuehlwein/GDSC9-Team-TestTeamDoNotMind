@@ -1,0 +1,123 @@
+{
+  "dataset_id": "ohi",
+  "checked": 341124,
+  "generated_at": "2026-12-15T03:45:06+00:00",
+  "adapter_version": "1.0.0",
+  "categories": {
+    "uniqueness": {
+      "count": 1,
+      "by_check": {
+        "duplicate_feature_id": 0,
+        "exact_duplicate": 0,
+        "near_duplicate": 0,
+        "several_regions_one_iso3": 1
+      },
+      "fixed": 0,
+      "flagged": 1,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "BES",
+          "defect_type": "several_regions_one_iso3",
+          "action": "flagged",
+          "detail": "OHI regions [np.int64(245), np.int64(248), np.int64(249)]; the first is used for the country"
+        }
+      ],
+      "by_type": {
+        "several_regions_one_iso3": {
+          "count": 1,
+          "fixed": 0,
+          "flagged": 1,
+          "quarantined": 0
+        }
+      }
+    },
+    "completeness": {
+      "count": 0,
+      "by_check": {
+        "missing_geometry": 0,
+        "missing_name": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "referential_consistency": {
+      "count": 33,
+      "by_check": {
+        "invalid_iso3": 0,
+        "region_without_own_iso3": 32,
+        "unknown_goal": 1
+      },
+      "fixed": 0,
+      "flagged": 33,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "ECO",
+          "defect_type": "unknown_goal",
+          "action": "flagged"
+        },
+        {
+          "feature_id": "Amsterdam Island and Saint Paul Island",
+          "defect_type": "region_without_own_iso3",
+          "action": "flagged",
+          "detail": "kept by OHI region id only (part of a country, uninhabited or unmatched)"
+        },
+        {
+          "feature_id": "Andaman and Nicobar",
+          "defect_type": "region_without_own_iso3",
+          "action": "flagged",
+          "detail": "kept by OHI region id only (part of a country, uninhabited or unmatched)"
+        },
+        {
+          "feature_id": "Antarctica",
+          "defect_type": "region_without_own_iso3",
+          "action": "flagged",
+          "detail": "kept by OHI region id only (part of a country, uninhabited or unmatched)"
+        },
+        {
+          "feature_id": "Ascension",
+          "defect_type": "region_without_own_iso3",
+          "action": "flagged",
+          "detail": "kept by OHI region id only (part of a country, uninhabited or unmatched)"
+        }
+      ],
+      "by_type": {
+        "unknown_goal": {
+          "count": 1,
+          "fixed": 0,
+          "flagged": 1,
+          "quarantined": 0
+        },
+        "region_without_own_iso3": {
+          "count": 32,
+          "fixed": 0,
+          "flagged": 32,
+          "quarantined": 0
+        }
+      }
+    },
+    "outliers": {
+      "count": 0,
+      "by_check": {
+        "coordinates_out_of_range": 0,
+        "invalid_geometry": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    }
+  },
+  "notes": [
+    "221 regions, 189 with an ISO3"
+  ],
+  "raw_count": 341124,
+  "kept_count": 55188,
+  "quarantined_count": 0,
+  "quarantine_file": null
+}

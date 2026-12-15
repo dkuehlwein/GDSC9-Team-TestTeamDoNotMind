@@ -1,0 +1,1020 @@
+[
+  {
+    "dataset_id": "isa-nodules",
+    "title": "ISA exploration contracts: polymetallic nodules (Feb 2022)",
+    "description": "Areas the International Seabed Authority has licensed for polymetallic nodule exploration, mostly in the Clarion-Clipperton Zone. Exploration, not mining. As of February 2022.",
+    "category": "use",
+    "card": "use_pressure",
+    "v2_addition": true,
+    "source_id": "isa-geomar",
+    "source_url": "https://www.isa.org.jm/exploration-contracts/",
+    "version": "GEOMAR ArcGIS layers PN Feb22, PS/PC 2024, APEI 2022",
+    "release_date": "2024-07",
+    "citation": "International Seabed Authority (ISA) exploration areas and CCZ APEIs, compiled by GEOMAR Helmholtz Centre for Ocean Research Kiel from public ISA Council decisions. https://www.isa.org.jm/exploration-contracts/",
+    "as_of": "2022-02",
+    "licence": "CC BY 4.0",
+    "permissions": {
+      "raw_download": "allowed",
+      "tiles": "allowed",
+      "derived": "allowed",
+      "commercial": "yes",
+      "attribution": "International Seabed Authority (ISA) exploration areas and CCZ APEIs, compiled by GEOMAR Helmholtz Centre for Ocean Research Kiel from public ISA Council decisions. https://www.isa.org.jm/exploration-contracts/"
+    },
+    "status": "available",
+    "raw_count": 72,
+    "kept_count": 72,
+    "quarantined_count": 0,
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [
+      "isa.nodules"
+    ],
+    "caveats": [
+      "isa_as_of_dates",
+      "isa_reserved_areas_missing",
+      "isa_exploration_not_mining",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/isa-nodules.json",
+    "geometry_kinds": {
+      "polygon": 72
+    },
+    "layer_counts": {
+      "isa.nodules": 72
+    },
+    "features_table": "tables/features_isa-nodules.parquet"
+  },
+  {
+    "dataset_id": "isa-sulfides",
+    "title": "ISA exploration contracts: polymetallic sulphides (Jul 2024)",
+    "description": "Blocks the International Seabed Authority has licensed for polymetallic sulphide exploration on mid-ocean ridges, where hydrothermal vents are. As of July 2024.",
+    "category": "use",
+    "card": "use_pressure",
+    "v2_addition": true,
+    "source_id": "isa-geomar",
+    "source_url": "https://www.isa.org.jm/exploration-contracts/",
+    "version": "GEOMAR ArcGIS layers PN Feb22, PS/PC 2024, APEI 2022",
+    "release_date": "2024-07",
+    "citation": "International Seabed Authority (ISA) exploration areas and CCZ APEIs, compiled by GEOMAR Helmholtz Centre for Ocean Research Kiel from public ISA Council decisions. https://www.isa.org.jm/exploration-contracts/",
+    "as_of": "2024-07",
+    "licence": "Not stated on the 2024 item page (2023 edition: CC BY 4.0)",
+    "permissions": {
+      "raw_download": "blocked",
+      "tiles": "check",
+      "derived": "allowed",
+      "commercial": "unknown",
+      "attribution": "International Seabed Authority (ISA) exploration areas and CCZ APEIs, compiled by GEOMAR Helmholtz Centre for Ocean Research Kiel from public ISA Council decisions. https://www.isa.org.jm/exploration-contracts/"
+    },
+    "status": "available",
+    "raw_count": 7723,
+    "kept_count": 7721,
+    "quarantined_count": 2,
+    "quality": {
+      "uniqueness": {
+        "count": 4,
+        "fixed": 0,
+        "flagged": 2,
+        "quarantined": 2
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 2507,
+        "fixed": 2507,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [
+      "isa.sulfides"
+    ],
+    "caveats": [
+      "isa_as_of_dates",
+      "isa_reserved_areas_missing",
+      "isa_exploration_not_mining",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/isa-sulfides.json",
+    "geometry_kinds": {
+      "polygon": 7721
+    },
+    "layer_counts": {
+      "isa.sulfides": 7721
+    },
+    "features_table": "tables/features_isa-sulfides.parquet"
+  },
+  {
+    "dataset_id": "isa-crusts",
+    "title": "ISA exploration contracts: cobalt-rich crusts (Jul 2024)",
+    "description": "Blocks the International Seabed Authority has licensed for cobalt-rich ferromanganese crust exploration on seamount flanks in the western Pacific. As of July 2024.",
+    "category": "use",
+    "card": "use_pressure",
+    "v2_addition": true,
+    "source_id": "isa-geomar",
+    "source_url": "https://www.isa.org.jm/exploration-contracts/",
+    "version": "GEOMAR ArcGIS layers PN Feb22, PS/PC 2024, APEI 2022",
+    "release_date": "2024-07",
+    "citation": "International Seabed Authority (ISA) exploration areas and CCZ APEIs, compiled by GEOMAR Helmholtz Centre for Ocean Research Kiel from public ISA Council decisions. https://www.isa.org.jm/exploration-contracts/",
+    "as_of": "2024-07",
+    "licence": "Not stated on the 2024 item page (2023 edition: CC BY 4.0)",
+    "permissions": {
+      "raw_download": "blocked",
+      "tiles": "check",
+      "derived": "allowed",
+      "commercial": "unknown",
+      "attribution": "International Seabed Authority (ISA) exploration areas and CCZ APEIs, compiled by GEOMAR Helmholtz Centre for Ocean Research Kiel from public ISA Council decisions. https://www.isa.org.jm/exploration-contracts/"
+    },
+    "status": "available",
+    "raw_count": 501,
+    "kept_count": 501,
+    "quarantined_count": 0,
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 278,
+        "fixed": 278,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [
+      "isa.crusts"
+    ],
+    "caveats": [
+      "isa_as_of_dates",
+      "isa_reserved_areas_missing",
+      "isa_exploration_not_mining",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/isa-crusts.json",
+    "geometry_kinds": {
+      "polygon": 501
+    },
+    "layer_counts": {
+      "isa.crusts": 501
+    },
+    "features_table": "tables/features_isa-crusts.parquet"
+  },
+  {
+    "dataset_id": "isa-apei",
+    "title": "ISA Areas of Particular Environmental Interest (CCZ, May 2022)",
+    "description": "Areas of Particular Environmental Interest (APEIs): parts of the Clarion-Clipperton Zone the ISA keeps free of mining contracts. An ISA environmental measure, not a marine protected area; left out of % protected unless chosen.",
+    "category": "other_measure",
+    "card": "ecological_value",
+    "v2_addition": true,
+    "source_id": "isa-geomar",
+    "source_url": "https://www.isa.org.jm/exploration-contracts/",
+    "version": "GEOMAR ArcGIS layers PN Feb22, PS/PC 2024, APEI 2022",
+    "release_date": "2024-07",
+    "citation": "International Seabed Authority (ISA) exploration areas and CCZ APEIs, compiled by GEOMAR Helmholtz Centre for Ocean Research Kiel from public ISA Council decisions. https://www.isa.org.jm/exploration-contracts/",
+    "as_of": "2022-05",
+    "licence": "ISA website terms and conditions of use",
+    "permissions": {
+      "raw_download": "blocked",
+      "tiles": "check",
+      "derived": "allowed",
+      "commercial": "unknown",
+      "attribution": "International Seabed Authority (ISA) exploration areas and CCZ APEIs, compiled by GEOMAR Helmholtz Centre for Ocean Research Kiel from public ISA Council decisions. https://www.isa.org.jm/exploration-contracts/"
+    },
+    "status": "available",
+    "raw_count": 13,
+    "kept_count": 13,
+    "quarantined_count": 0,
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [
+      "isa.apei"
+    ],
+    "caveats": [
+      "isa_apei_not_mpa",
+      "isa_as_of_dates",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/isa-apei.json",
+    "geometry_kinds": {
+      "polygon": 13
+    },
+    "layer_counts": {
+      "isa.apei": 13
+    },
+    "features_table": "tables/features_isa-apei.parquet"
+  },
+  {
+    "dataset_id": "seamounts",
+    "title": "Seamounts (Global Seafloor Geomorphic Features Map)",
+    "description": "Seamounts: underwater mountains at least 1,000 m high, mapped from bathymetry by Harris et al. (2014). Biodiversity hotspots and stepping stones across the high seas, exposed to bottom trawling and crust mining.",
+    "category": "habitat",
+    "card": "ecological_value",
+    "v2_addition": true,
+    "source_id": "gsfm",
+    "source_url": "https://www.bluehabitats.org/",
+    "version": "GSFM 2014 (Blue Habitats)",
+    "release_date": "2014",
+    "citation": "Harris, P.T. et al. (2014) Geomorphology of the oceans. Marine Geology 352: 4-24 (Blue Habitats / GRID-Arendal / Geoscience Australia).",
+    "as_of": "2014",
+    "licence": "CC BY 4.0",
+    "permissions": {
+      "raw_download": "allowed",
+      "tiles": "allowed",
+      "derived": "allowed",
+      "commercial": "yes",
+      "attribution": "Harris, P.T. et al. (2014) Geomorphology of the oceans. Marine Geology 352: 4-24 (Blue Habitats / GRID-Arendal / Geoscience Australia)."
+    },
+    "status": "available",
+    "raw_count": 9951,
+    "kept_count": 9951,
+    "quarantined_count": 0,
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [
+      "seamounts"
+    ],
+    "caveats": [
+      "seamounts_modelled",
+      "seamounts_min_height",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/seamounts.json",
+    "geometry_kinds": {
+      "polygon": 9951
+    },
+    "layer_counts": {
+      "seamounts": 9951
+    },
+    "features_table": "tables/features_seamounts.parquet"
+  },
+  {
+    "dataset_id": "vents",
+    "title": "Hydrothermal vent fields (InterRidge v3.4)",
+    "description": "Known submarine hydrothermal vent fields: rare chemosynthetic ecosystems along mid-ocean ridges and volcanic arcs, where ISA sulphide exploration blocks also lie. Points, as of March 2020.",
+    "category": "habitat",
+    "card": "ecological_value",
+    "v2_addition": true,
+    "source_id": "interridge",
+    "source_url": "https://doi.org/10.1594/PANGAEA.917894",
+    "version": "3.4 (2020-03-25)",
+    "release_date": "2020-03-25",
+    "citation": "Beaulieu, S.E. & Szafranski, K.M. (2020) InterRidge Global Database of Active Submarine Hydrothermal Vent Fields v3.4. PANGAEA, doi:10.1594/PANGAEA.917894.",
+    "as_of": "2020-03",
+    "licence": "CC BY-NC-SA 4.0",
+    "permissions": {
+      "raw_download": "blocked",
+      "tiles": "check",
+      "derived": "share_alike",
+      "commercial": "no",
+      "attribution": "Beaulieu, S.E. & Szafranski, K.M. (2020) InterRidge Global Database of Active Submarine Hydrothermal Vent Fields v3.4. PANGAEA, doi:10.1594/PANGAEA.917894."
+    },
+    "status": "available",
+    "raw_count": 721,
+    "kept_count": 721,
+    "quarantined_count": 0,
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 2,
+        "fixed": 0,
+        "flagged": 2,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [],
+    "caveats": [
+      "vents_inactive_incomplete",
+      "vents_inferred",
+      "licence_nc_sa",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/vents.json",
+    "geometry_kinds": {
+      "point": 721
+    },
+    "layer_counts": {
+      "None": 721
+    },
+    "features_table": "tables/features_vents.parquet"
+  },
+  {
+    "dataset_id": "meow-ppow",
+    "title": "Marine Ecoregions and Pelagic Provinces of the World (MEOW + PPOW)",
+    "description": "The WWF/TNC ecological regionalisation of the ocean: 232 coastal and shelf ecoregions and 37 open-ocean pelagic provinces. Used to check whether protection is ecologically representative (30x30 Target 3).",
+    "category": "bioregion",
+    "card": "ecological_value",
+    "v2_addition": true,
+    "source_id": "unep-wcmc-meow-ppow",
+    "source_url": "https://data.unep-wcmc.org/datasets/38",
+    "version": "WCMC036 (MEOW 2007, PPOW 2012)",
+    "release_date": "2012",
+    "citation": "The Nature Conservancy (2012) Marine Ecoregions and Pelagic Provinces of the World, from Spalding et al. 2007 and 2012, via UNEP-WCMC.",
+    "as_of": "2012",
+    "licence": "UNEP-WCMC General Data License (non-commercial; full text to verify)",
+    "permissions": {
+      "raw_download": "blocked",
+      "tiles": "capped",
+      "derived": "allowed_nc",
+      "commercial": "no",
+      "attribution": "The Nature Conservancy (2012) Marine Ecoregions and Pelagic Provinces of the World, from Spalding et al. 2007 and 2012, via UNEP-WCMC."
+    },
+    "status": "available",
+    "raw_count": 269,
+    "kept_count": 269,
+    "quarantined_count": 0,
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 21,
+        "fixed": 21,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [],
+    "caveats": [
+      "meow_ppow_overlap_rule",
+      "licence_unep_wcmc_nc",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/meow-ppow.json",
+    "geometry_kinds": {
+      "polygon": 269
+    },
+    "layer_counts": {
+      "None": 269
+    },
+    "features_table": "tables/features_meow-ppow.parquet"
+  },
+  {
+    "dataset_id": "coral-reefs",
+    "title": "Warm-water coral reefs (UNEP-WCMC v4.1)",
+    "description": "Mapped shallow warm-water coral reefs, compiled by UNEP-WCMC from the Millennium Coral Reef Mapping Project and other sources. Version 4.1 (2021).",
+    "category": "habitat",
+    "card": "ecological_value",
+    "v2_addition": true,
+    "source_id": "unep-wcmc-coral",
+    "source_url": "https://doi.org/10.34892/t2wk-5t34",
+    "version": "4.1",
+    "release_date": "2021",
+    "citation": "UNEP-WCMC, WorldFish Centre, WRI, TNC (2021) Global distribution of warm-water coral reefs v4.1. doi:10.34892/t2wk-5t34.",
+    "as_of": "2021",
+    "licence": "UNEP-WCMC General Data License (non-commercial; full text to verify)",
+    "permissions": {
+      "raw_download": "blocked",
+      "tiles": "capped",
+      "derived": "allowed_nc",
+      "commercial": "no",
+      "attribution": "UNEP-WCMC, WorldFish Centre, WRI, TNC (2021) Global distribution of warm-water coral reefs v4.1. doi:10.34892/t2wk-5t34."
+    },
+    "status": "available",
+    "raw_count": 18429,
+    "kept_count": 18429,
+    "quarantined_count": 0,
+    "quality": {
+      "uniqueness": {
+        "count": 10,
+        "fixed": 0,
+        "flagged": 10,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 1450,
+        "fixed": 1450,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [],
+    "caveats": [
+      "coral_points_no_area",
+      "coral_mapping_varies",
+      "licence_unep_wcmc_nc",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/coral-reefs.json",
+    "geometry_kinds": {
+      "polygon": 17504,
+      "point": 925
+    },
+    "layer_counts": {
+      "None": 18429
+    },
+    "features_table": "tables/features_coral-reefs.parquet"
+  },
+  {
+    "dataset_id": "species",
+    "title": "Marine species recorded (OBIS + GBIF speciesgrids)",
+    "description": "Gridded marine animal observations from OBIS (Oct 2023) and GBIF (May 2024) on an H3 resolution-7 grid (~5 km²), with IUCN Red List 2023-1 categories and survey-effort metrics.",
+    "category": "ecology",
+    "card": "ecological_value",
+    "v2_addition": true,
+    "source_id": "obis-speciesgrids",
+    "source_url": "https://obis.org/data/access/",
+    "version": "20261014 (OBIS 2023-10 · GBIF 2024-05 · Red List 2023-1)",
+    "release_date": "2026-10-14",
+    "citation": "OBIS & GBIF speciesgrids (20261014 snapshot); WoRMS Editorial Board (CC BY 4.0); IUCN Red List 2023-1.",
+    "as_of": "2026-10-14",
+    "licence": "CC BY-NC 4.0 (OBIS & GBIF speciesgrids; WoRMS CC BY 4.0; IUCN Red List 2023-1)",
+    "permissions": {
+      "raw_download": "blocked",
+      "tiles": "n/a",
+      "derived": "allowed_nc",
+      "commercial": "no",
+      "attribution": "OBIS & GBIF speciesgrids (20261014 snapshot); WoRMS Editorial Board (CC BY 4.0); IUCN Red List 2023-1."
+    },
+    "status": "available",
+    "raw_count": 42707553,
+    "kept_count": 27427400,
+    "quarantined_count": 0,
+    "quality": {
+      "kept": 27427400,
+      "dropped": 15280153,
+      "species_catalog": 176018,
+      "entities_summarised": 34154,
+      "entity_species_rows": 14304571
+    },
+    "layers": [],
+    "caveats": [
+      "species_survey_bias",
+      "species_redlist_snapshot",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/species.json",
+    "context_table": "tables/species_summaries.parquet"
+  },
+  {
+    "dataset_id": "shipping",
+    "title": "Commercial shipping density (World Bank / IMF, 2015-2021)",
+    "description": "How much commercial shipping (cargo ships, tankers, tugs, supply vessels; no fishing vessels) passes through each area, from hourly AIS positions between January 2015 and February 2021.",
+    "category": "use",
+    "card": "use_pressure",
+    "v2_addition": true,
+    "source_id": "wb-shipdensity",
+    "source_url": "https://datacatalog.worldbank.org/search/dataset/0037580",
+    "version": "ShipDensity_Commercial1 (2021-03)",
+    "release_date": "2021-03-25",
+    "citation": "World Bank & IMF (2021) Global Shipping Traffic Density, commercial ships (dataset 0037580), from IMF World Seaborne Trade Monitoring System AIS data.",
+    "as_of": "2021-02",
+    "licence": "CC BY 4.0",
+    "permissions": {
+      "raw_download": "allowed",
+      "tiles": "allowed",
+      "derived": "allowed",
+      "commercial": "yes",
+      "attribution": "World Bank & IMF (2021) Global Shipping Traffic Density, commercial ships (dataset 0037580), from IMF World Seaborne Trade Monitoring System AIS data."
+    },
+    "status": "available",
+    "raw_count": 202600751,
+    "kept_count": 202600751,
+    "quarantined_count": 0,
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [],
+    "caveats": [
+      "shipping_window",
+      "shipping_ais_only",
+      "shipping_no_fishing",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/shipping.json",
+    "cells": "build-cache v2/shipping/shipping_cells.parquet"
+  },
+  {
+    "dataset_id": "ports",
+    "title": "World Port Index (NGA Pub. 150)",
+    "description": "Commercial ports of the world from the US National Geospatial-Intelligence Agency, used to compute the over-water distance to the nearest port.",
+    "category": "use",
+    "card": "use_pressure",
+    "v2_addition": true,
+    "source_id": "nga-wpi",
+    "source_url": "https://msi.nga.mil/Publications/WPI",
+    "version": "Pub. 150 (HDX copy)",
+    "release_date": "2019",
+    "citation": "National Geospatial-Intelligence Agency (NGA), World Port Index (Pub. 150).",
+    "as_of": "2019",
+    "licence": "Public domain (US Government work)",
+    "permissions": {
+      "raw_download": "allowed",
+      "tiles": "allowed",
+      "derived": "allowed",
+      "commercial": "yes",
+      "attribution": "National Geospatial-Intelligence Agency (NGA), World Port Index (Pub. 150)."
+    },
+    "status": "available",
+    "raw_count": 3669,
+    "kept_count": 3669,
+    "quarantined_count": 0,
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 6,
+        "fixed": 0,
+        "flagged": 6,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [],
+    "caveats": [
+      "ports_commercial_only",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/ports.json",
+    "geometry_kinds": {
+      "point": 3669
+    },
+    "layer_counts": {
+      "None": 3669
+    },
+    "features_table": "tables/features_ports.parquet"
+  },
+  {
+    "dataset_id": "wgi",
+    "title": "Worldwide Governance Indicators (World Bank, 2026)",
+    "description": "Six dimensions of national governance, 1996-2025, each an estimate with a standard error. Shown as separate values, never combined.",
+    "category": "context",
+    "card": "governance",
+    "v2_addition": true,
+    "source_id": "wgi",
+    "source_url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+    "version": "2026 release (1996-2025)",
+    "release_date": "2026",
+    "citation": "Kaufmann, D. & Kraay, A. (2026) Worldwide Governance Indicators, 2026 update. World Bank, www.govindicators.org.",
+    "as_of": "2025",
+    "licence": "CC BY 4.0",
+    "permissions": {
+      "raw_download": "allowed",
+      "tiles": "n/a",
+      "derived": "allowed",
+      "commercial": "yes",
+      "attribution": "Kaufmann, D. & Kraay, A. (2026) Worldwide Governance Indicators, 2026 update. World Bank, www.govindicators.org."
+    },
+    "status": "available",
+    "raw_count": 33682,
+    "kept_count": 33682,
+    "quarantined_count": 0,
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 2,
+        "fixed": 0,
+        "flagged": 2,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [],
+    "caveats": [
+      "wgi_uncertainty",
+      "country_metric_high_seas",
+      "territory_inherits_sovereign",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/wgi.json",
+    "context_table": "tables/context_wgi.parquet"
+  },
+  {
+    "dataset_id": "iuu-index",
+    "title": "IUU Fishing Risk Index (2025 update)",
+    "description": "Risk of illegal, unreported and unregulated fishing for 152 coastal states, from 40 indicators (1 = best, 5 = worst). We show the mean scores for coastal-state duties and for response (compliance and enforcement), each on its own.",
+    "category": "context",
+    "card": "governance",
+    "v2_addition": true,
+    "source_id": "iuu-index",
+    "source_url": "https://www.iuufishingindex.net/",
+    "version": "2025 update (2019, 2021, 2023, 2025)",
+    "release_date": "2025",
+    "citation": "Kellen, V., Macfadyen, G. and Hosch, G. 2023. The IUU Fishing Risk Index: 2025 Update. Poseidon Aquatic Resource Management Limited and the Global Initiative Against Transnational Organized Crime (www.iuufishingindex.net).",
+    "as_of": "2025",
+    "licence": "Public information service, 'as is', citation required",
+    "permissions": {
+      "raw_download": "blocked",
+      "tiles": "n/a",
+      "derived": "allowed",
+      "commercial": "unknown",
+      "attribution": "Kellen, V., Macfadyen, G. and Hosch, G. 2023. The IUU Fishing Risk Index: 2025 Update. Poseidon Aquatic Resource Management Limited and the Global Initiative Against Transnational Organized Crime (www.iuufishingindex.net)."
+    },
+    "status": "available",
+    "raw_count": 24320,
+    "kept_count": 24320,
+    "quarantined_count": 0,
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [],
+    "caveats": [
+      "iuu_derived_means",
+      "iuu_raw_not_redistributed",
+      "country_metric_high_seas",
+      "territory_inherits_sovereign",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/iuu-index.json",
+    "context_table": "tables/context_iuu-index.parquet"
+  },
+  {
+    "dataset_id": "dark-sar",
+    "title": "Dark fishing exposure per EEZ (Sentinel-1 SAR, 2017-2025)",
+    "description": "How much of the fishing seen by satellite radar in each EEZ is missing from public AIS vessel tracking: a surveillance blind spot, not proof of illegal fishing.",
+    "category": "context",
+    "card": "governance",
+    "v2_addition": true,
+    "source_id": "zenodo-23488899",
+    "source_url": "https://doi.org/10.5281/zenodo.23488899",
+    "version": "Zenodo 23488899 (2026)",
+    "release_date": "2026",
+    "citation": "ul Abidin, R.Z. et al. (2026) AIS-unmatched fishing exposure across national EEZs (2017-2025). Zenodo, doi:10.5281/zenodo.23488899. Derived from Global Fishing Watch Sentinel-1 SAR detections (Paolo et al. 2024).",
+    "as_of": "2025",
+    "licence": "CC BY 4.0 (Zenodo), upstream GFW SAR CC BY-NC 4.0: treated as non-commercial",
+    "permissions": {
+      "raw_download": "blocked",
+      "tiles": "n/a",
+      "derived": "allowed_nc",
+      "commercial": "no",
+      "attribution": "ul Abidin, R.Z. et al. (2026) AIS-unmatched fishing exposure across national EEZs (2017-2025). Zenodo, doi:10.5281/zenodo.23488899. Derived from Global Fishing Watch Sentinel-1 SAR detections (Paolo et al. 2024)."
+    },
+    "status": "available",
+    "raw_count": 2767,
+    "kept_count": 2767,
+    "quarantined_count": 0,
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [],
+    "caveats": [
+      "dark_sar_regime_break",
+      "dark_sar_not_illegal",
+      "dark_sar_peer_review",
+      "licence_nc_upstream",
+      "country_metric_high_seas",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/dark-sar.json",
+    "context_table": "tables/context_dark-sar.parquet"
+  },
+  {
+    "dataset_id": "ohi",
+    "title": "Ocean Health Index (global assessment 2025)",
+    "description": "Scores from 0 to 100 for how well each country's ocean delivers benefits people want, per goal, 2012-2025. Includes artisanal fishing opportunities, food provision and coastal livelihoods.",
+    "category": "context",
+    "card": "use_pressure",
+    "v2_addition": true,
+    "source_id": "ohi",
+    "source_url": "https://github.com/OHI-Science/ohi-global",
+    "version": "global2025 (2025-12-03)",
+    "release_date": "2025-12-03",
+    "citation": "Ocean Health Index (2025) Global assessment scores 2012-2025. NCEAS / OHI-Science.",
+    "as_of": "2025",
+    "licence": "CC BY 4.0",
+    "permissions": {
+      "raw_download": "allowed",
+      "tiles": "n/a",
+      "derived": "allowed",
+      "commercial": "yes",
+      "attribution": "Ocean Health Index (2025) Global assessment scores 2012-2025. NCEAS / OHI-Science."
+    },
+    "status": "available",
+    "raw_count": 341124,
+    "kept_count": 55188,
+    "quarantined_count": 0,
+    "quality": {
+      "uniqueness": {
+        "count": 1,
+        "fixed": 0,
+        "flagged": 1,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 33,
+        "fixed": 0,
+        "flagged": 33,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [],
+    "caveats": [
+      "ohi_region_match",
+      "country_metric_high_seas",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/ohi.json",
+    "context_table": "tables/context_ohi.parquet"
+  },
+  {
+    "dataset_id": "wdi",
+    "title": "World Development Indicators: maritime economy (World Bank)",
+    "description": "GDP per capita, population, capture fisheries and aquaculture production, and the World Bank's own marine protected area share, per country and year.",
+    "category": "context",
+    "card": "use_pressure",
+    "v2_addition": true,
+    "source_id": "wdi",
+    "source_url": "https://data.worldbank.org",
+    "version": "bulk download 2026-12-11",
+    "release_date": "2026",
+    "citation": "World Bank (2026) World Development Indicators.",
+    "as_of": "2025",
+    "licence": "CC BY 4.0",
+    "permissions": {
+      "raw_download": "allowed",
+      "tiles": "n/a",
+      "derived": "allowed",
+      "commercial": "yes",
+      "attribution": "World Bank (2026) World Development Indicators."
+    },
+    "status": "available",
+    "raw_count": 1330,
+    "kept_count": 1075,
+    "quarantined_count": 0,
+    "quality": {
+      "uniqueness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "completeness": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "referential_consistency": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      },
+      "outliers": {
+        "count": 0,
+        "fixed": 0,
+        "flagged": 0,
+        "quarantined": 0
+      }
+    },
+    "layers": [],
+    "caveats": [
+      "wdi_latest_year_varies",
+      "country_metric_high_seas",
+      "territory_inherits_sovereign",
+      "v2_our_addition"
+    ],
+    "quality_report": "quality/wdi.json",
+    "context_table": "tables/context_wdi.parquet"
+  }
+]

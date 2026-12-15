@@ -1,0 +1,101 @@
+{
+  "dataset_id": "ports",
+  "checked": 3669,
+  "generated_at": "2026-12-15T03:45:06+00:00",
+  "adapter_version": "1.0.0",
+  "categories": {
+    "uniqueness": {
+      "count": 0,
+      "by_check": {
+        "duplicate_feature_id": 0,
+        "exact_duplicate": 0,
+        "near_duplicate": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "completeness": {
+      "count": 0,
+      "by_check": {
+        "missing_geometry": 0,
+        "missing_name": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "referential_consistency": {
+      "count": 6,
+      "by_check": {
+        "invalid_iso3": 6
+      },
+      "fixed": 0,
+      "flagged": 6,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "ports:56325",
+          "defect_type": "invalid_iso3",
+          "action": "flagged",
+          "detail": "XU"
+        },
+        {
+          "feature_id": "ports:56328",
+          "defect_type": "invalid_iso3",
+          "action": "flagged",
+          "detail": "QM"
+        },
+        {
+          "feature_id": "ports:56330",
+          "defect_type": "invalid_iso3",
+          "action": "flagged",
+          "detail": "QW"
+        },
+        {
+          "feature_id": "ports:20560",
+          "defect_type": "invalid_iso3",
+          "action": "flagged",
+          "detail": "XR"
+        },
+        {
+          "feature_id": "ports:20570",
+          "defect_type": "invalid_iso3",
+          "action": "flagged",
+          "detail": "XR"
+        }
+      ],
+      "by_type": {
+        "invalid_iso3": {
+          "count": 6,
+          "fixed": 0,
+          "flagged": 6,
+          "quarantined": 0
+        }
+      }
+    },
+    "outliers": {
+      "count": 0,
+      "by_check": {
+        "coordinates_out_of_range": 0,
+        "invalid_geometry": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    }
+  },
+  "notes": [
+    "WPI.shp: 3669 ports"
+  ],
+  "raw_count": 3669,
+  "kept_count": 3669,
+  "quarantined_count": 0,
+  "quarantine_file": null
+}

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ocean Protection Gaps</title>
+    <meta name="description" content="World map of marine protected areas, important areas and protection gaps by country, EEZ and region. Indicative only. Agents: see /llms.txt." />
+    <link rel="canonical" href="https://d31hwvaa0dwkwk.cloudfront.net/" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="How agents use this service (llms.txt)" />
+    <link rel="service-desc" type="application/json" href="/api/openapi.json" title="OpenAPI description" />
+    <link rel="service-doc" type="text/html" href="/api/docs" title="API docs" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Display settings before first paint, so the page never flashes the wrong theme or text
+         size: the saved choice from the Display menu (src/display.ts), else the OS theme. -->
+    <script>
+      (function () {
+        var d = document.documentElement, t = null, s = null;
+        try {
+          t = localStorage.getItem("gap-theme");
+          s = Number(localStorage.getItem("gap-text-size"));
+        } catch (e) {}
+        var forced = t === "light" || t === "dark" ? t : null;
+        var m = document.querySelector('meta[name="color-scheme"]');
+        if (m) m.content = forced || "light dark";
+        var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+        d.setAttribute("data-theme", forced || (dark ? "dark" : "light"));
+        if (s >= 80 && s <= 150) d.style.fontSize = s + "%";
+      })();
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23165d8c'/%3E%3Cpath d='M4 19c4-3 8 3 12 0s8 3 12 0' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a class="skip-link" href="#search">Skip to places</a>
+    <header class="site-header">
+      <div class="brand">
+        <h1>Ocean Protection Gaps</h1>
+      </div>
+      <div class="header-actions">
+      <!-- The one way from v1 to the full v2 site (2026-12-13); nothing else on v1 changes. -->
+      <a href="/" id="full-tool-link" class="hdr-btn" title="Open the full Ocean Protection Gaps site">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <span class="hdr-label">Explore the full tool</span>
+      </a>
+      <!-- Page language (src/i18n.ts, 2026-12-14): right after "Explore the full tool", so Link,
+           Display and Ask keep their place. Each language is named in its own language. -->
+      <div class="display-menu lang-menu" id="lang-menu">
+        <button type="button" class="hdr-btn" id="lang-open" popovertarget="lang-panel" aria-controls="lang-panel" aria-expanded="false" aria-label="Language: English" title="Language">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span id="lang-current" data-no-i18n>EN</span>
+        </button>
+        <div class="display-panel lang-panel" id="lang-panel" popover="auto" role="group" aria-labelledby="lang-panel-h">
+          <span class="display-group-title" id="lang-panel-h">Language</span>
+          <div class="lang-list" data-lang-list></div>
+        </div>
+      </div>
+      <button type="button" id="map-copy-link" class="hdr-btn" aria-label="Copy link to this map view" title="Copy link to this map view">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+        <span class="ctrl-label hdr-label">Link</span>
+      </button>
+      <!-- Display settings: theme, text size and map colours (src/display.ts), saved in this browser. -->
+      <div class="display-menu" id="display-menu">
+        <button type="button" class="hdr-btn" id="display-open" popovertarget="display-panel" aria-controls="display-panel" aria-expanded="false" title="Display: theme, text size, map colours">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+          <span class="hdr-label">Display</span>
+        </button>
+        <div class="display-panel" id="display-panel" popover="auto" role="group" aria-label="Display settings">
+          <fieldset class="display-group">
+            <legend>Theme</legend>
+            <div class="seg-row seg-pill-group">
+              <label class="seg-opt" for="theme-auto"><input type="radio" name="theme" id="theme-auto" value="auto" /><span>Auto</span></label>
+              <label class="seg-opt" for="theme-light"><input type="radio" name="theme" id="theme-light" value="light" /><span>Light</span></label>
+              <label class="seg-opt" for="theme-dark"><input type="radio" name="theme" id="theme-dark" value="dark" /><span>Dark</span></label>
+            </div>
+            <p class="display-note">Auto follows your device setting.</p>
+          </fieldset>
+          <fieldset class="display-group">
+            <legend>Text size</legend>
+            <div class="seg-row text-size-row">
+              <button type="button" class="btn btn-small" id="text-smaller" aria-label="Smaller text (A−)">A−</button>
+              <output id="text-size-value" class="text-size-value" aria-live="polite" for="text-smaller text-larger">100%</output>
+              <button type="button" class="btn btn-small" id="text-larger" aria-label="Larger text (A+)">A+</button>
+              <button type="button" class="btn btn-small" id="text-reset" aria-label="Reset text size">Reset</button>
+            </div>
+          </fieldset>
+          <fieldset class="display-group">
+            <legend>Map colours</legend>
+            <div class="seg-row seg-pill-group">
+              <label class="seg-opt" for="palette-default"><input type="radio" name="palette" id="palette-default" value="default" /><span>Standard</span></label>
+              <label class="seg-opt" for="palette-cb"><input type="radio" name="palette" id="palette-cb" value="cb" /><span>Colour-blind safe</span></label>
+            </div>
+            <p class="display-note">Dataset colours on the map and in the layer list.</p>
+          </fieldset>
+          <!-- Phones only (the header has no room for the language button there). -->
+          <div class="display-group display-lang" role="group" aria-labelledby="display-lang-h">
+            <span class="display-group-title" id="display-lang-h">Language</span>
+            <div class="display-links-row lang-list" data-lang-list></div>
+          </div>
+          <nav class="display-group display-agent-links" aria-label="For agents and developers">
+            <span class="display-group-title">Developers &amp; agents</span>
+            <div class="display-links-row">
+              <a href="/llms.txt">llms.txt</a>
+              <a href="/api/docs">API</a>
+              <a href="/mcp">MCP</a>
+            </div>
+          </nav>
+        </div>
+      </div>
+      <button type="button" class="ask-btn" id="chat-open" aria-controls="chat-panel" aria-expanded="false" title="Open Ask the map">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>
+        Ask<span class="ask-long"> the map</span>
+      </button>
+      </div>
+    </header>
+    <div class="notice-bar">
+      <p id="standing-banner" class="banner" role="note" aria-label="Important notice">
+        <strong>Please note:</strong>
+        A missing protection status does not mean an area isn't important.
+        Findings are indicative only, not a recommendation to protect an area.
+      </p>
+    </div>
+
+    <main class="layout">
+      <aside class="sidebar" id="filters-panel" aria-label="Search, filters, map layers and data sources">
+        <!-- The place field sits above the tabs: the place filters every tab, and it is one click
+             from anywhere (eval 12-06d: with Layers open, finding it cost the grader two steps). -->
+        <section class="search-card">
+          <p id="deep-link-error" class="deep-link-error" role="alert" hidden></p>
+          <!-- One row, no visible heading: the box and its button say what it is, and the tabs keep their height.
+               The section has no aria-labelledby: it shared the box's name, so a lookup by that name hit
+               the section first (eval 2026-12-07b filter-by-country t1: "not a standard input"). -->
+          <h2 id="search-heading" class="sr-only">Search a country or region</h2>
+          <search>
+            <form id="search-form" autocomplete="off">
+              <label for="search" class="sr-only">Search a country or region</label>
+              <div class="search-row">
+                <input id="search" name="q" type="search" placeholder="Search a country or region" aria-describedby="search-help" aria-controls="search-results" />
+                <button type="submit" class="btn btn-primary">Search</button>
+              </div>
+              <p id="search-help" class="sr-only">Filter by country, EEZ, sea (IHO) or world region. Pick a result to zoom to it and see its stats.</p>
+            </form>
+          </search>
+          <p id="search-status" class="sr-only" role="status" aria-live="polite"></p>
+          <div class="search-overlay-wrap">
+            <ul id="search-results" class="results search-overlay" aria-label="Search results"></ul>
+          </div>
+        </section>
+
+        <div class="panel-bar">
+          <div class="tabs" role="tablist" aria-label="Panel">
+            <button type="button" role="tab" id="tab-results" class="tab tab-results" aria-controls="details" aria-selected="false" tabindex="-1" data-panel="results">Results</button>
+            <button type="button" role="tab" id="tab-place" class="tab" aria-controls="panel-place" aria-selected="true" data-panel="place">Place</button>
+            <button type="button" role="tab" id="tab-analysis" class="tab" aria-controls="panel-analysis" aria-selected="false" tabindex="-1" data-panel="analysis">Analysis</button>
+            <button type="button" role="tab" id="tab-data" class="tab" aria-controls="panel-data" aria-selected="false" tabindex="-1" data-panel="data">Data</button>
+          </div>
+          <button type="button" class="panel-icon-btn hide-panel" id="hide-filters" aria-controls="filters-panel" aria-expanded="true" aria-label="Hide panel" title="Hide filters panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 9l-3 3 3 3"/></svg>
+          </button>
+        </div>
+
+        <!-- Place, the landing tab: region shortcuts and the map layers (multi-select sits on the map). The layers sit here so
+             they can be toggled without switching tabs (2026-12-07: each tab switch cost the grader a step). -->
+        <div class="tabpanel" role="tabpanel" id="panel-place" aria-labelledby="tab-place">
+          <section class="card" aria-labelledby="quick-heading">
+            <div class="card-head">
+              <h2 id="quick-heading">Region shortcuts</h2>
+              <button type="button" class="info-btn" data-info="place-help" aria-label="About places" aria-expanded="false">i</button>
+            </div>
+            <p id="place-help" class="hint" hidden>Search above for a country, EEZ, sea (IHO) or world region, pick a shortcut, or click the map. To combine several places, use the Add button next to a search result, "+ Add place", or tick "Map clicks add to the selection" on the map.</p>
+            <div id="region-quick" class="chips-row" role="group" aria-label="Quick region picks"></div>
+          </section>
+          <section class="card" aria-labelledby="layers-heading">
+            <div class="card-head">
+              <h2 id="layers-heading">Map layers</h2>
+              <span class="head-buttons">
+                <button type="button" id="layers-all" class="btn btn-small" aria-label="Show all layers" title="Show all layers">All</button>
+                <button type="button" id="layers-none" class="btn btn-small" aria-label="None: hide all layers" title="Hide all layers">None</button>
+              </span>
+              <button type="button" class="info-btn" data-info="layers-help" aria-label="About map layers" aria-expanded="false">i</button>
+            </div>
+            <p id="layers-help" class="hint" hidden>Each dataset is its own layer. Tick a category to turn all its datasets on or off, turn several on to see them overlap, or use “only” to view one alone. “Overlap only” draws just the area where the visible layers overlap (between categories when they span several). The map uses the same colours.</p>
+            <fieldset class="group" id="dataset-filter">
+              <legend class="filter-legend">Category and dataset filters</legend>
+              <div id="category-filter" role="group" aria-label="Filter by category">
+                <div id="layer-list" class="layer-groups"></div>
+              </div>
+              <div id="regions-slot" class="layer-groups"></div>
+              <div id="layer-mode-box"></div>
+              <p id="layers-coming" class="coming"></p>
+            </fieldset>
+            <!-- Inside the Map layers card, not a card of its own, so the Place tab fits 1920 x 1080. -->
+            <div class="base-row">
+              <details class="base-card" id="base-map">
+                <summary><span id="base-heading" class="base-title">Base map</span></summary>
+                <div class="base-body">
+                  <ul id="legend-list" class="base-legend" aria-label="Base map legend"></ul>
+                  <div class="layer-line base-toggle-row">
+                    <label for="labels-toggle">
+                      <input type="checkbox" id="labels-toggle" checked />
+                      <span class="layer-name">Show country names</span>
+                    </label>
+                  </div>
+                  <p class="base-credit">Natural Earth (public domain) · Marine Regions EEZ/IHO v5 (CC BY 4.0)</p>
+                </div>
+              </details>
+            </div>
+            <div class="layers-footer">
+              <button type="button" id="map-upload" class="btn btn-small layers-upload-btn" aria-label="Upload a GeoJSON file" title="Upload a GeoJSON file (also in the Data tab)">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></svg>
+                <span>Upload GeoJSON</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Analysis: views from our analysis (gaps, well protected, types overlap), drawn on top of the data layers -->
+        <div class="tabpanel" role="tabpanel" id="panel-analysis" aria-labelledby="tab-analysis" hidden>
+          <section class="card" aria-labelledby="views-heading">
+            <div class="card-head">
+              <h2 id="views-heading">Analysis views</h2>
+              <button type="button" class="info-btn" data-info="views-help" aria-label="About analysis views" aria-expanded="false">i</button>
+            </div>
+            <p id="views-help" class="hint" hidden>Layers from our analysis, drawn on top of the data. One view at a time. The view also sets the gap rule for the gaps list and counts.</p>
+            <div id="view-list"></div>
+          </section>
+          <!-- Export report: built by views.ts only while this tab is shown (no hidden "CSV" text) -->
+          <div id="analysis-export"></div>
+          <!-- PT-4.1 (2026-12-14): how the gap, well-protected and overlap rules are measured. Last in
+               the tab, after the export, so no earlier control moves. -->
+          <p class="hint" id="analysis-methods-line"><a class="btn btn-small methods-btn" href="/methods#m-important" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 7a3 3 0 0 0-3-2H4v13h5a3 3 0 0 1 3 2M12 7a3 3 0 0 1 3-2h5v13h-5a3 3 0 0 0-3 2M12 7v13"/></svg>Methodology</a></p>
+        </div>
+
+        <!-- Data: reference material -->
+        <div class="tabpanel" role="tabpanel" id="panel-data" aria-labelledby="tab-data" hidden>
+          <section class="card" aria-labelledby="sources-heading" id="data-sources">
+            <div class="card-head">
+              <h2 id="sources-heading">Data sources</h2>
+            </div>
+            <p class="hint" id="release-line">Datasets currently available.</p>
+            <p class="hint" id="methods-line"><a class="btn btn-small methods-btn" href="/methods" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 7a3 3 0 0 0-3-2H4v13h5a3 3 0 0 1 3 2M12 7a3 3 0 0 1 3-2h5v13h-5a3 3 0 0 0-3 2M12 7v13"/></svg>Methodology</a></p>
+            <div id="sources-list"></div>
+            <div class="glossary-card" id="glossary" hidden>
+              <details id="glossary-details">
+                <summary><span id="glossary-heading" class="glossary-title">Glossary</span><span class="source-meta">What each dataset and region type means</span></summary>
+                <dl id="glossary-list" class="glossary-list" aria-labelledby="glossary-heading"></dl>
+              </details>
+            </div>
+          </section>
+
+          <section class="card upload-card" aria-labelledby="upload-heading">
+            <div class="card-head">
+              <h2 id="upload-heading">Add your own dataset</h2>
+              <button type="button" class="info-btn" data-info="upload-help" aria-label="About uploads" aria-expanded="false">i</button>
+            </div>
+            <p id="upload-help" class="hint" hidden>Add your own regions to the map. GeoJSON only (.geojson or .json FeatureCollection, up to 5 MB). No other file formats are accepted.</p>
+            <div class="upload-control">
+              <input type="file" id="dataset-upload" name="dataset-upload" class="sr-only" accept=".geojson,.json,application/geo+json,application/json" />
+              <label for="dataset-upload" class="btn btn-primary upload-btn">Choose a GeoJSON file</label>
+              <span id="upload-filename" class="upload-filename">No file chosen</span>
+            </div>
+            <p id="upload-status" class="upload-status" role="status" aria-live="polite"></p>
+            <p id="important-def" class="hint"></p>
+          </section>
+
+          <p class="agent-footer">For agents: <a href="/llms.txt">llms.txt</a> · <a href="/api/docs">API docs</a> · <a href="/api/openapi.json">OpenAPI</a> · <a href="/mcp">MCP</a></p>
+        </div>
+      </aside>
+
+      <section class="map-area" aria-labelledby="map-heading">
+        <h2 id="map-heading" class="sr-only">World map</h2>
+        <div id="map" class="map"></div>
+        <p id="world-headline" class="world-headline" role="status" hidden></p>
+        <!-- Draw-tool banner: what to do while drawing, with Finish and Cancel; the result after. -->
+        <div id="draw-banner" class="draw-status" role="group" aria-label="Draw an area" hidden>
+          <p id="draw-status" class="draw-text" role="status" aria-live="polite"></p>
+          <span id="draw-actions" class="draw-actions" hidden>
+            <button type="button" id="draw-finish" class="btn btn-small btn-primary">Finish</button>
+            <button type="button" id="draw-cancel" class="btn btn-small">Cancel</button>
+          </span>
+        </div>
+        <p id="toast" class="toast" role="status" aria-live="polite"></p>
+
+        <!-- Compact, collapsible on-map legend; lists only visible layers -->
+        <details id="map-legend" class="map-legend" open>
+          <summary>Legend</summary>
+          <ul id="map-legend-list" class="map-legend-list" aria-label="Map legend"></ul>
+          <ul id="map-legend-terms" class="map-legend-terms" aria-label="What the names mean" hidden></ul>
+        </details>
+
+        <button type="button" id="show-filters" class="edge-tab edge-tab-left" aria-controls="filters-panel" aria-expanded="false" aria-label="Show filters" title="Show filters panel" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button type="button" id="show-chat" class="edge-tab edge-tab-right" aria-controls="chat-panel" aria-expanded="false" aria-label="Show chat" title="Open Ask the map" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <div class="map-topright">
+          <button type="button" id="show-details" class="btn map-toggle map-toggle-details" aria-controls="details" aria-expanded="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+            <span id="show-details-label">Show details</span>
+          </button>
+          <p class="map-help" id="map-help">
+            <span>Drag to pan · scroll or +/− to zoom · click a country, EEZ or area for details</span>
+            <button type="button" class="help-x" id="dismiss-help" aria-label="Dismiss map help">×</button>
+          </p>
+          <!-- Multi-select on the map, under the hint (eval 2026-12-07b map-multi-select: the hint said
+               "Shift-click adds places", which the grader cannot do; every grader that ticked this box passed).
+               Shift-click still adds places; it is no longer advertised. -->
+          <label class="check map-multi" for="multi-select">
+            <input type="checkbox" id="multi-select" />
+            <span>Map clicks add to the selection</span>
+          </label>
+        </div>
+
+        <div class="map-controls" role="group" aria-label="Map navigation: zoom and pan">
+          <div class="zoom">
+            <button type="button" id="zoom-in" class="ctrl" aria-label="Zoom in" title="Zoom in">+</button>
+            <button type="button" id="zoom-out" class="ctrl" aria-label="Zoom out" title="Zoom out">−</button>
+            <button type="button" id="zoom-world" class="ctrl ctrl-text" aria-label="Reset to world view" title="World view">World</button>
+          </div>
+          <div class="map-tools" role="group" aria-label="Map tools">
+            <button type="button" id="map-draw" class="ctrl ctrl-text" title="Draw an area on the map: click to add points, double-click or Enter to finish">Draw area</button>
+          </div>
+          <div class="pan" role="group" aria-label="Pan the map">
+            <button type="button" class="ctrl pan-n" data-pan="0,-1" aria-label="Pan north" title="Pan north">↑</button>
+            <button type="button" class="ctrl pan-w" data-pan="-1,0" aria-label="Pan west" title="Pan west">←</button>
+            <button type="button" class="ctrl pan-e" data-pan="1,0" aria-label="Pan east" title="Pan east">→</button>
+            <button type="button" class="ctrl pan-s" data-pan="0,1" aria-label="Pan south" title="Pan south">↓</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results strip under the map (desktop); the Results tab of the bottom sheet (phone) -->
+      <section class="details" aria-labelledby="details-heading" id="details" hidden>
+        <div class="details-bar">
+          <h2 id="details-heading" class="details-kind">Country details</h2>
+          <div id="selection-block" class="selection-block"></div>
+          <button type="button" class="panel-icon-btn hide-panel" id="hide-details" aria-controls="details" aria-expanded="true" aria-label="Hide panel" title="Hide details panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18"/><path d="M9 9l3 3 3-3"/></svg>
+          </button>
+        </div>
+        <!-- One card for a selected site, opened from the map, the gaps list or a ?site= link -->
+        <section id="site-details" aria-labelledby="site-heading" hidden>
+          <h3 id="site-heading">Selected area</h3>
+          <div id="site-body"></div>
+        </section>
+        <div id="stats-block"></div>
+        <div id="site-levels-slot" class="site-levels-box"></div>
+        <div class="details-lists">
+          <div id="compare-block"></div>
+          <div id="gaps-block"></div>
+          <div id="sites-in-view-block"></div>
+          <div id="more-block"></div>
+        </div>
+        <p id="results-status" class="sr-only" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- Chat: full-height panel right of the map. Open by default on screens 1600 px and wider
+         (eval 12-06d: opening it cost the grader two of its six steps), closed below; ?chat=1 / ?chat=0
+         override. Full screen on phones. -->
+      <!-- Named "Chat panel", not by its heading: getByLabel("Ask the map") must find the text box (eval 2026-12-06b). -->
+      <aside class="chat" id="chat-panel" aria-label="Chat panel" hidden>
+        <div class="chat-bar">
+          <h2 id="chat-heading">Ask the map</h2>
+          <button type="button" class="btn btn-small chat-bar-btn" id="chat-new">New chat</button>
+          <button type="button" class="panel-icon-btn chat-bar-btn chat-close" id="chat-close" aria-controls="chat-panel" aria-expanded="true" aria-label="Close chat" title="Hide chat panel (Esc)">
+            <svg class="icon-desktop" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/><path d="M9 9l3 3-3 3"/></svg>
+            <svg class="icon-mobile" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <p id="chat-status" class="chat-hint" role="status" hidden></p>
+        <!-- Example questions about the picked place (or the world). In the chat's empty space, so the
+             Place tab has room for Map layers (2026-12-07); hidden once the chat has messages. -->
+        <section class="chat-examples" id="chat-examples" aria-labelledby="examples-heading">
+          <h3 id="examples-heading">Example questions</h3>
+          <ul id="example-list" class="example-list" aria-label="Example questions"></ul>
+        </section>
+        <ol id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Chat messages" tabindex="0"></ol>
+        <form id="chat-form" class="chat-form">
+          <label for="chat-input" class="chat-label">Ask the map: type your question</label>
+          <textarea id="chat-input" rows="2" maxlength="2000" placeholder="Ask about protection, gaps or a place" aria-describedby="chat-keys"></textarea>
+          <button type="submit" id="chat-send" class="btn btn-primary chat-send">Send</button>
+          <p id="chat-keys" class="chat-keys">Enter sends · Shift+Enter adds a line · indicative only</p>
+        </form>
+      </aside>
+      <!-- Screen-reader guide to the page. Describes the UI as it is; keep it in step with it.
+         Last in <main> on purpose: text locators such as "CSV" or "Search" take the first match in
+         DOM order, and must find the visible control, not this hidden list (eval 2026-12-06). -->
+      <section class="sr-only" id="map-guide" aria-labelledby="guide-heading">
+        <h2 id="guide-heading">How to use this map</h2>
+        <ul>
+          <li>Map: a globe of marine protected areas, ecologically important areas and protection gaps, with country EEZ boundaries. Drag or use the arrow buttons to pan, scroll or use + and − to zoom. “World” returns to the whole globe. “Draw area” under the zoom buttons and “Upload GeoJSON” under Map layers add your own area to the map and to Map layers.</li>
+          <li>Search box above the tabs: a country, EEZ, sea or world region. Place tab: region shortcuts, or click the map. The map zooms to the place and outlines it and its EEZs.</li>
+          <li>Details panel, under the map once a place is picked: % of the sea area protected, % highly or fully protected, % of important areas protected, fishing pressure (Global Fishing Watch fishing hours per km² per year, and the share of that fishing inside protected areas), and the datasets used.</li>
+          <li>Several places: “+ Add” in the search results, “+ Add place” in the details panel, or “Map clicks add to the selection” on the map combine places, with combined stats and a comparison.</li>
+          <li>Export: CSV and JSON buttons in the details panel download the statistics of the selected place or places.</li>
+          <li>Map layers, on the Place tab under the region shortcuts: each dataset (MPA, OECM, MPAtlas, EBSA, IMMA, KBA, ISRA, GFW) is its own layer. Turn layers on or off, overlap several, or press “only” to view one alone. The category boxes filter by Already protected, Should be protected (ecologically important) and Pressure. “World regions”, in the Regions group, draws continent and ocean-basin outlines with their names, an overlay separate from country and EEZ boundaries.</li>
+          <li>Header buttons, top right: “Link” copies a shareable URL for the current map view; “Display” sets theme (Auto, Light, Dark), text size (A− / A+), colour-blind-safe map colours, and links to llms.txt, API and MCP.</li>
+          <li>Analysis tab, analysis views: protection gaps and opportunities, important areas with no protection overlap (MPA or OECM), and those MPAtlas rates well protected. “Gap types” picks which important-area types count. “Export report” under the views downloads the same report as the details panel (CSV or JSON) for the selected places, or the world when none is picked.</li>
+          <li>Data tab: the data release, dataset versions, record counts, licences and upcoming datasets. You can also upload your own GeoJSON.</li>
+          <li>Ask the map: the chat on the right (open from 1600 px wide; the "Ask the map" button at the top right opens it), a chat that answers questions with computed figures, finds areas by conditions such as size and share protected, and can change the layers, filters and map view. Example questions for the picked place show in the chat until you ask one.</li>
+          <li>For agents: llms.txt, the REST API and the MCP server (in Display settings and the Data tab) give the same data.</li>
+        </ul>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

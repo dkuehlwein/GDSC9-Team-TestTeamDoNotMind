@@ -1,0 +1,84 @@
+{
+  "dataset_id": "vents",
+  "checked": 721,
+  "generated_at": "2026-12-15T03:43:11+00:00",
+  "adapter_version": "1.0.0",
+  "categories": {
+    "uniqueness": {
+      "count": 0,
+      "by_check": {
+        "duplicate_feature_id": 0,
+        "exact_duplicate": 0,
+        "near_duplicate": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "completeness": {
+      "count": 0,
+      "by_check": {
+        "missing_geometry": 0,
+        "missing_name": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "referential_consistency": {
+      "count": 2,
+      "by_check": {
+        "invalid_iso3": 0,
+        "unmatched_jurisdiction": 2
+      },
+      "fixed": 0,
+      "flagged": 2,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "vents:okinawa-trough-site-es1",
+          "defect_type": "unmatched_jurisdiction",
+          "action": "flagged",
+          "detail": "Joint Regime: Japan - Korea"
+        },
+        {
+          "feature_id": "vents:nereus-deep",
+          "defect_type": "unmatched_jurisdiction",
+          "action": "flagged",
+          "detail": "Disputed : Sudan/Egypt"
+        }
+      ],
+      "by_type": {
+        "unmatched_jurisdiction": {
+          "count": 2,
+          "fixed": 0,
+          "flagged": 2,
+          "quarantined": 0
+        }
+      }
+    },
+    "outliers": {
+      "count": 0,
+      "by_check": {
+        "coordinates_out_of_range": 0,
+        "invalid_geometry": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    }
+  },
+  "notes": [
+    "vent_fields_all_20200325cleansorted.csv: 721 vent fields, activity {'active, inferred': 362, 'active, confirmed': 304, 'inactive': 55}"
+  ],
+  "raw_count": 721,
+  "kept_count": 721,
+  "quarantined_count": 0,
+  "quarantine_file": null
+}

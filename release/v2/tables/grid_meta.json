@@ -1,0 +1,166 @@
+{
+  "cell_deg": 0.1,
+  "cell_convention": "ix = floor((lon + 180) / 0.1), iy = floor((lat + 90) / 0.1)",
+  "sea_cells": 4403165,
+  "generated_at": "2026-12-15T04:22:59+00:00",
+  "shipping": {
+    "status": "built",
+    "window": [
+      "2015-01",
+      "2021-02"
+    ],
+    "years": 6.1667,
+    "metric": "commercial AIS positions per km2 per year (about vessel-hours)",
+    "positions_per_year_source": 105741783033184.9,
+    "positions_per_year_assigned": 103472278546850.9,
+    "share_assigned": 0.978537
+  },
+  "port_distance": {
+    "status": "built",
+    "label": "distance to nearest port",
+    "method": "over-water Dijkstra on 0.1 degree sea cells, 8 neighbours",
+    "ports": 3669,
+    "ports_not_near_sea": 255,
+    "port_cells": 3188,
+    "sea_cells": 4403165,
+    "unreachable_cells": 0,
+    "median_km": 904.7,
+    "max_km": 5167.8
+  },
+  "area_tables": {
+    "row_group": 50000,
+    "sort": [
+      "iy",
+      "ix"
+    ],
+    "grid_cells": {
+      "rows": 4903001,
+      "bytes": 10047640
+    },
+    "grid_values": {
+      "rows": 4403165,
+      "bytes": 49632510
+    },
+    "values_built": {
+      "fishing_hours": true,
+      "shipping_per_year": true,
+      "port_km": true,
+      "coral_km2": true,
+      "meow_id": true,
+      "ppow_id": true
+    },
+    "site_cells": {
+      "rows": 2002248,
+      "bytes": 3672704
+    },
+    "grid_cells_v2": {
+      "rows": 169198,
+      "bytes": 878211
+    },
+    "grid_points": {
+      "rows": 10672
+    },
+    "status": "built"
+  },
+  "species_site_cells": {
+    "status": "built",
+    "rows": 815597,
+    "sites": 28676,
+    "wdpa-mpa": {
+      "sites": 17716,
+      "polygons": 17667,
+      "points": 49
+    },
+    "wdpa-oecm": {
+      "sites": 288,
+      "polygons": 266,
+      "points": 22
+    },
+    "seamounts": {
+      "sites": 9951,
+      "polygons": 9951,
+      "points": 0
+    },
+    "vents": {
+      "sites": 721,
+      "polygons": 0,
+      "points": 721
+    }
+  },
+  "unit_neighbours": {
+    "status": "built",
+    "rows": 1589
+  },
+  "progress": {
+    "status": "built",
+    "rows": 5319,
+    "built_at": "2026-12-15T04:39:15+00:00",
+    "method": "0.1 degree cells, overlaps counted once in the earliest year",
+    "protected": {
+      "status": "built",
+      "wdpa-mpa": {
+        "features": 17456,
+        "points_left_out": 41,
+        "no_year": 1263
+      },
+      "wdpa-oecm": {
+        "features": 266,
+        "points_left_out": 22,
+        "no_year": 69
+      },
+      "area_km2": 36165825.6,
+      "no_year_share": 0.025166
+    },
+    "highly": {
+      "status": "built",
+      "mpatlas": {
+        "features": 548,
+        "points_left_out": 0,
+        "no_year": 71
+      },
+      "area_km2": 12874111.5,
+      "no_year_share": 0.012835
+    }
+  },
+  "site_pieces": {
+    "built_at": "2026-12-15T04:44:20Z",
+    "method": "v1 faces split by each important-site polygon; pieces merged per (unit, protected, site set)",
+    "protected_layers": [
+      "wdpa.mpa.designated",
+      "wdpa.oecm"
+    ],
+    "faces_split": 6784,
+    "pieces": 22501,
+    "index_rows": 48023,
+    "sites_with_pieces": 4817,
+    "sites_without_pieces": [
+      "ebsa:BSCS_18",
+      "ebsa:BSCS_19",
+      "ebsa:BSCS_20",
+      "ebsa:BSCS_21",
+      "ebsa:BSCS_22",
+      "ebsa:BSCS_23",
+      "ebsa:BSCS_24",
+      "ebsa:BSCS_25",
+      "ebsa:BSCS_26",
+      "ebsa:BSCS_27",
+      "ebsa:BSCS_28",
+      "ebsa:BSCS_29",
+      "ebsa:BSCS_30",
+      "ebsa:BSCS_31",
+      "ebsa:BSCS_32",
+      "ebsa:BSCS_33",
+      "imma:02BSCSEA212121IMMA",
+      "imma:03BSCSEA212121IMMA",
+      "imma:04BSCSEA212121IMMA",
+      "imma:07NIOSEA181919IMMA"
+    ],
+    "sites_gain_off_by_over_1pct_of_area": 127,
+    "max_gain_error_share_of_area": 1.0,
+    "seconds": 303.8,
+    "sizes_bytes": {
+      "site_pieces.parquet": 309064,
+      "site_piece_index.parquet": 204318
+    }
+  }
+}

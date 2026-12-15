@@ -1,0 +1,98 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-page); }
+    #com-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .page { position: absolute; top: 110px; width: 496px; height: 700px; background: #ffffff;
+      border: 1px solid var(--color-line); border-radius: 6px; box-shadow: 0 20px 50px rgba(20,36,51,0.18);
+      padding: 34px 34px 0; overflow: hidden; }
+    #com-p1 { left: 300px; } #com-p2 { left: 712px; } #com-p3 { left: 1124px; }
+    .pg-k { font-weight: 700; font-size: 17px; letter-spacing: 0.1em; color: var(--color-accent); }
+    .pg-h { margin-top: 8px; font-weight: 700; font-size: 40px; letter-spacing: -0.01em; color: var(--color-heading); }
+    .pg-h2 { margin-top: 18px; font-weight: 700; font-size: 24px; color: var(--color-heading); }
+    .pg-map { margin-top: 16px; width: 428px; height: 250px; border-radius: 6px; overflow: hidden; position: relative; }
+    .pg-map img { position: absolute; left: -746px; top: -415px; width: 1920px; height: 1080px; }
+    .pg-row { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--color-line); font-size: 21px; color: var(--color-ink); }
+    .pg-row b { font-size: 26px; }
+    .pg-flag { padding: 2px 10px; border-radius: 6px; font-weight: 700; font-size: 17px; background: #fde9e3; color: #a3321b; }
+    .pg-p { margin-top: 12px; font-size: 20px; line-height: 1.4; color: var(--color-ink-2); }
+    .pg-foot { position: absolute; left: 34px; right: 34px; bottom: 22px; font-size: 16px; color: var(--color-ink-2); }
+    #com-cite { position: relative; margin-top: 14px; padding: 12px 14px; font-size: 21px; line-height: 1.4; color: var(--color-ink); border-radius: 6px; }
+    #com-hl { position: absolute; inset: 0; background: #e3f0f8; border-left: 5px solid var(--color-accent); border-radius: 6px; transform-origin: 0 50%; }
+    #com-cite span { position: relative; }
+    #com-stamp { position: absolute; left: 775px; top: 750px; padding: 12px 20px; border: 2px solid var(--color-heading);
+      border-radius: 10px; font-weight: 700; font-size: 30px; color: var(--color-heading); background: #ffffff; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="communicate" data-width="1920" data-height="1080">
+    <div id="com-cam" data-layout-allow-overflow data-layout-allow-overlap>
+      <div class="page" id="com-p1" data-layout-allow-overlap>
+        <div class="pg-k">COUNTRY BRIEFING · 1 / 3</div>
+        <div class="pg-h">Fiji</div>
+        <div class="pg-map" id="com-map"><img src="assets/map/fiji-gaps.png" alt="" /></div>
+        <div class="pg-h2">Key figures</div>
+        <div class="pg-row"><span>Protected on paper</span><b id="com-f1"></b></div>
+        <div class="pg-row"><span>Strictly protected</span><b id="com-f2"></b></div>
+        <div class="pg-row"><span>Wildlife areas covered</span><b id="com-f3"></b></div>
+        <div class="pg-foot" id="com-foot1" data-layout-ignore></div>
+      </div>
+      <div class="page" id="com-p2" data-layout-allow-overlap>
+        <div class="pg-k">COUNTRY BRIEFING · 2 / 3</div>
+        <div class="pg-h">Neighbours</div>
+        <div class="pg-h2">Protected on paper</div>
+        <div id="com-nb"></div>
+        <div class="pg-h2">Screening checks (our thresholds)</div>
+        <div class="pg-row"><span>Protected area below 30%</span><span class="pg-flag">Flagged</span></div>
+        <div class="pg-row"><span>Little strict protection</span><span class="pg-flag">Flagged</span></div>
+        <div class="pg-row"><span>Wildlife areas left unprotected</span><span class="pg-flag">Flagged</span></div>
+      </div>
+      <div class="page" id="com-p3" data-layout-allow-overlap>
+        <div class="pg-k">COUNTRY BRIEFING · 3 / 3</div>
+        <div class="pg-h">Data and limits</div>
+        <div class="pg-p" id="com-src"></div>
+        <div class="pg-p">Indicative global data only, not a recommendation to protect any specific site.</div>
+        <div class="pg-h2">Cite as</div>
+        <div id="com-cite"><div id="com-hl"></div><span id="com-cite-t"></span></div>
+        <div class="pg-foot" id="com-foot3" data-layout-ignore></div>
+      </div>
+    </div>
+    <div id="com-stamp"></div>
+  </div>
+  <script>
+    (function () {
+      const D = window.FILM_DATA, F = D.fiji;
+      const pct = (v) => (v < 0.001 ? "<0.1%" : (v * 100).toFixed(1) + "%");
+      document.getElementById("com-f1").textContent = pct(F.protected);
+      document.getElementById("com-f2").textContent = (F.strong * 100).toFixed(1) + "%";
+      document.getElementById("com-f3").textContent = pct(F.wildlifeCovered);
+      document.getElementById("com-nb").innerHTML = D.neighbours.map((n) => `<div class="pg-row"><span>${n.name}</span><b>${pct(n.protected)}</b></div>`).join("");
+      document.getElementById("com-src").textContent = `${D.sourceCount} sources · ${D.datasetCount} datasets, each with its date and licence.`;
+      document.getElementById("com-cite-t").textContent = `Ocean Protection Gaps, …/methods (accessed ${D.fetched}). Original datasets and licences: …/data.`;
+      document.getElementById("com-stamp").textContent = "Every figure names its source";
+      document.getElementById("com-foot1").textContent = "Ocean Protection Gaps · page 1";
+      document.getElementById("com-foot3").textContent = "Ocean Protection Gaps · page 3";
+
+      const tl = gsap.timeline({ paused: true });
+      const focus = (cx, cy, s, t, dur, ease = "power2.inOut") => tl.to("#com-cam", { x: 960 - s * cx, y: 540 - s * cy, scale: s, duration: dur, ease }, t);
+      tl.set("#com-cam", { transformOrigin: "0 0", x: 0, y: 0, scale: 1 }, 0);
+      tl.set("#com-hl", { scaleX: 0 }, 0);
+      // The stamp from the last scene becomes page 2's foot; the pages rise from it and fan out.
+      tl.fromTo("#com-p2", { y: 260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, 0.1);
+      tl.to("#com-stamp", { opacity: 0, duration: 0.3 }, 0.55);
+      tl.fromTo("#com-p1", { x: 412, rotation: 0, opacity: 0 }, { x: 0, rotation: -4, opacity: 1, duration: 0.8, ease: "expo.out" }, 0.6);
+      tl.fromTo("#com-p3", { x: -412, rotation: 0, opacity: 0 }, { x: 0, rotation: 4, opacity: 1, duration: 0.8, ease: "expo.out" }, 0.68);
+      // The camera reads the briefing: page 1, then 2, then the citation on page 3.
+      focus(548, 400, 1.55, 2.0, 1.1);
+      tl.to("#com-p1", { rotation: 0, duration: 1.1, ease: "power2.inOut" }, 2.0);
+      focus(960, 420, 1.55, 4.6, 1.0);
+      tl.to("#com-p1", { rotation: -4, duration: 1.0, ease: "power2.inOut" }, 4.6);
+      focus(1372, 470, 1.6, 7.0, 1.0);
+      tl.to("#com-p3", { rotation: 0, duration: 1.0, ease: "power2.inOut" }, 7.0);
+      tl.to("#com-hl", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 8.3);
+      // Hand-off: back to page 1's map, then through it into the next world.
+      focus(548, 358, 1.6, 9.8, 0.9);
+      tl.to("#com-p3", { rotation: 4, duration: 0.9, ease: "power2.inOut" }, 9.8);
+      tl.to("#com-p1", { rotation: 0, duration: 0.9, ease: "power2.inOut" }, 9.8);
+      focus(548, 358, 7.5, 11.0, 0.95, "power3.in");
+      window.__timelines["communicate"] = tl;
+    })();
+  </script>
+</template>

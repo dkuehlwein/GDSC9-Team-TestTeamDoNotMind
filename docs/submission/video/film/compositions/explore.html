@@ -1,0 +1,129 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground); }
+    .exp-full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #exp-dive-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .card {
+      position: absolute; background: #ffffff; border: 1px solid var(--color-line);
+      border-radius: 16px; box-shadow: 0 18px 48px rgba(20, 36, 51, 0.14);
+    }
+    #exp-head { left: 192px; top: 132px; width: 600px; padding: 30px 36px; }
+    #exp-name { font-weight: 700; font-size: 84px; line-height: 1; letter-spacing: -0.02em; color: var(--color-heading); }
+    #exp-meta { margin-top: 12px; font-size: 30px; color: var(--color-ink-2); }
+    #exp-fig { margin-top: 22px; display: flex; align-items: baseline; gap: 16px; }
+    #exp-fig b { font-size: 64px; color: var(--color-mpa); }
+    #exp-fig > span { font-size: 32px; font-weight: 500; }
+    .pillar { left: 1232px; width: 496px; padding: 24px 30px 24px 40px; overflow: hidden; }
+    .pillar::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--stripe); }
+    .p-title { font-weight: 700; font-size: 36px; color: var(--color-heading); }
+    .p-num { margin-top: 8px; font-weight: 700; font-size: 58px; line-height: 1.05; color: var(--color-ink); }
+    .p-num small { font-size: 30px; font-weight: 500; color: var(--color-ink-2); }
+    .p-sub { margin-top: 8px; font-size: 28px; line-height: 1.3; color: var(--color-ink-2); }
+    #exp-p1 { top: 120px; height: 250px; --stripe: #2f63c9; }
+    #exp-p2 { top: 400px; height: 250px; --stripe: #8a6d3b; }
+    #exp-p3 { top: 680px; height: 250px; --stripe: #3a78b8; }
+    #exp-flood { position: absolute; inset: 0; background: var(--color-page); }
+    .exp-credit { position: absolute; right: 24px; bottom: 16px; font-size: 20px; color: #44566a;
+      background: rgba(255,255,255,0.75); padding: 2px 8px; border-radius: 4px; }
+  </style>
+  <div id="root" data-composition-id="explore" data-width="1920" data-height="1080">
+    <!-- Fiji stills (the dive's last frame first), then the layers for each pillar -->
+    <img id="exp-gaps" class="clip exp-full" src="assets/map/fiji-gaps.png" data-start="3.8" data-duration="10.2" data-track-index="0" alt="" />
+    <img id="exp-wild" class="clip exp-full" src="assets/map/fiji-wildlife.png" data-start="3.8" data-duration="10.2" data-track-index="1" alt="" />
+    <img id="exp-fish" class="clip exp-full" src="assets/map/fiji-fishing.png" data-start="3.8" data-duration="10.2" data-track-index="2" alt="" />
+    <img id="exp-gov" class="clip exp-full" src="assets/map/fiji-governance.png" data-start="3.8" data-duration="10.2" data-track-index="3" alt="" />
+    <!-- The dive itself: the globe is right of centre at the start, as in the last scene -->
+    <div id="exp-dive-stage">
+      <video id="exp-dive" class="clip exp-full" src="assets/map/dive.mp4" data-start="0" data-duration="4" data-track-index="4" muted playsinline></video>
+    </div>
+
+    <!-- The Fiji circle from the last scene, carried into the dive: it grows with the camera -->
+    <svg id="exp-ring" viewBox="0 0 1920 1080" style="position:absolute; inset:0; width:1920px; height:1080px" data-layout-ignore>
+      <circle id="exp-fiji-ring" cx="1220" cy="540" r="58" fill="none" stroke="#e2562b" stroke-width="7" />
+    </svg>
+    <div class="card" id="exp-head">
+      <div id="exp-name">Fiji</div>
+      <div id="exp-meta">Country · <span id="exp-area"></span> of sea</div>
+      <div id="exp-fig"><b><span id="exp-pct"></span>%</b><span>protected on paper</span></div>
+    </div>
+    <div class="card pillar" id="exp-p1">
+      <div class="p-title">Wildlife value</div>
+      <div class="p-num"><span id="exp-wild-v"></span>% <small>wildlife areas</small></div>
+      <div class="p-sub">inside protected areas · <span id="exp-sea"></span> seamounts</div>
+    </div>
+    <div class="card pillar" id="exp-p2">
+      <div class="p-title">Human use</div>
+      <div class="p-num"><span id="exp-fishv"></span> <small>h/km²/yr</small></div>
+      <div class="p-sub">Tracked industrial fishing (Global Fishing Watch)</div>
+    </div>
+    <div class="card pillar" id="exp-p3">
+      <div class="p-title">Governance</div>
+      <div class="p-num"><span id="exp-rol"></span> <small>± <span id="exp-rol-se"></span></small></div>
+      <div class="p-sub">Rule of law, <span id="exp-rol-y"></span> (World Bank, −2.5 to +2.5)</div>
+    </div>
+    <div class="exp-credit" data-layout-ignore>Map: Ocean Protection Gaps · basemap © OpenStreetMap</div>
+    <div id="exp-flood"></div>
+  </div>
+  <script>
+    (function () {
+      const D = window.FILM_DATA, F = D.fiji;
+      const fmt = (n, d = 0) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+      document.getElementById("exp-area").textContent = (D.shortlist.seaKm2 / 1e6).toFixed(1) + "M km²";
+      document.getElementById("exp-pct").textContent = (F.protected * 100).toFixed(1);
+      document.getElementById("exp-wild-v").textContent = (F.wildlifeCovered * 100).toFixed(1);
+      document.getElementById("exp-sea").textContent = F.seamounts;
+      document.getElementById("exp-fishv").textContent = F.fishing.toFixed(2);
+      document.getElementById("exp-rol").textContent = (F.ruleOfLaw.value >= 0 ? "+" : "") + F.ruleOfLaw.value.toFixed(2);
+      document.getElementById("exp-rol-se").textContent = F.ruleOfLaw.se.toFixed(2);
+      document.getElementById("exp-rol-y").textContent = F.ruleOfLaw.year;
+
+      const tl = gsap.timeline({ paused: true });
+      // The dive: the globe slides to the centre while the camera falls toward Fiji.
+      tl.fromTo("#exp-dive-stage", { x: 260 }, { x: 0, duration: 3.6, ease: "power2.inOut" }, 0.2);
+      gsap.set(["#exp-wild", "#exp-fish", "#exp-gov"], { opacity: 0 });
+      gsap.set("#exp-flood", { opacity: 0, clipPath: "circle(0px at 1480px 520px)" });
+
+      // The circle follows the camera: the stage's slide and the bake's zoom curve
+      // (cubic in-out from zoom 2.6 to 5.0, so the scale is 2^(2.4 * eased t)).
+      const ring = { t: 0 };
+      const cubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const slide = gsap.parseEase("power2.inOut");
+      const ringEl = document.getElementById("exp-fiji-ring");
+      tl.fromTo(ring, { t: 0 }, { t: 1, duration: 4, ease: "none", onUpdate: () => {
+        const s = Math.pow(2, 2.4 * cubic(ring.t));
+        const k = Math.min(1, Math.max(0, (ring.t * 4 - 0.2) / 3.6));
+        ringEl.setAttribute("cx", String(960 + 260 * (1 - slide(k))));
+        ringEl.setAttribute("r", String(58 * s));
+        ringEl.setAttribute("stroke-width", String(7 * Math.min(s, 1.6)));
+      } }, 0);
+      tl.to("#exp-ring", { opacity: 0, duration: 0.9, ease: "power2.in" }, 1.6);
+      // Fiji lands: the name card arrives.
+      tl.fromTo("#exp-head", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, 3.7);
+      // Each pillar arrives with its layer on the map.
+      const pillar = (card, plate, t) => {
+        // The fishing raster is busy; at 60 % it reads as a layer, not a texture.
+        tl.to(plate, { opacity: plate === "#exp-fish" ? 0.6 : 1, duration: 0.6, ease: "power1.inOut" }, t);
+        tl.fromTo(card, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, t + 0.15);
+      };
+      pillar("#exp-p1", "#exp-wild", 5.2);
+      tl.to("#exp-wild", { opacity: 0, duration: 0.5, ease: "power1.inOut" }, 7.6);
+      pillar("#exp-p2", "#exp-fish", 7.6);
+      tl.to("#exp-fish", { opacity: 0, duration: 0.5, ease: "power1.inOut" }, 10.0);
+      pillar("#exp-p3", "#exp-gov", 10.0);
+
+      // Hand-off: the page colour floods out from the pillar cards; the cards narrow into the
+      // three weight meters of the ranking.
+      tl.to("#exp-head", { opacity: 0, x: -30, duration: 0.35, ease: "power3.in" }, 12.4);
+      tl.to("#exp-flood", { opacity: 1, duration: 0.01 }, 12.6);
+      tl.to("#exp-flood", { clipPath: "circle(2300px at 1480px 520px)", duration: 0.9, ease: "power2.inOut" }, 12.6);
+      tl.to(["#exp-p1", "#exp-p2", "#exp-p3"], {
+        y: (i) => [-24, -232, -440][i], x: -100, scaleY: 0.42, scaleX: 1.2, transformOrigin: "0% 0%",
+        duration: 0.8, ease: "power3.inOut", stagger: 0.06,
+      }, 12.8);
+      tl.to(["#exp-p1 .p-num", "#exp-p1 .p-sub", "#exp-p2 .p-num", "#exp-p2 .p-sub", "#exp-p3 .p-num", "#exp-p3 .p-sub"],
+        { opacity: 0, duration: 0.25, ease: "power2.in" }, 12.7);
+      tl.to(["#exp-p1", "#exp-p2", "#exp-p3"], { opacity: 0, duration: 0.06, ease: "power2.in" }, 13.93);
+      window.__timelines["explore"] = tl;
+    })();
+  </script>
+</template>

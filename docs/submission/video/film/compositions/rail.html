@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #rail-card {
+      position: absolute; left: 192px; bottom: 108px;
+      padding: 20px 34px 22px 30px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--color-line);
+      border-radius: 16px;
+      box-shadow: 0 18px 48px rgba(20, 36, 51, 0.14);
+    }
+    #rail-dots { display: flex; gap: 10px; margin-bottom: 14px; }
+    .rail-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2px solid #93a6b8; background: #ffffff;
+    }
+    #rail-text { position: relative; width: 660px; height: 88px; }
+    .rail-step { position: absolute; left: 0; top: 0; width: 100%; }
+    .rail-word-wrap { height: 36px; overflow: hidden; }
+    .rail-word {
+      font-weight: 700; font-size: 30px; line-height: 36px; letter-spacing: 0.12em;
+      color: var(--color-accent);
+    }
+    .rail-num { color: var(--color-gap); margin-right: 14px; }
+    .rail-q { margin-top: 8px; font-weight: 500; font-size: 36px; line-height: 44px; color: var(--color-ink); }
+  </style>
+  <div id="root" data-composition-id="rail" data-width="1920" data-height="1080">
+    <div id="rail-card">
+      <div id="rail-dots">
+        <div class="rail-dot" id="rail-d0"></div><div class="rail-dot" id="rail-d1"></div>
+        <div class="rail-dot" id="rail-d2"></div><div class="rail-dot" id="rail-d3"></div>
+        <div class="rail-dot" id="rail-d4"></div><div class="rail-dot" id="rail-d5"></div>
+        <div class="rail-dot" id="rail-d6"></div><div class="rail-dot" id="rail-d7"></div>
+      </div>
+      <div id="rail-text">
+        <div class="rail-step" id="rail-s0"><div class="rail-word-wrap" data-layout-allow-overflow><div class="rail-word"><span class="rail-num">1</span>UNDERSTAND</div></div><div class="rail-q">Where are the gaps?</div></div>
+        <div class="rail-step" id="rail-s1"><div class="rail-word-wrap" data-layout-allow-overflow><div class="rail-word"><span class="rail-num">2</span>EXPLORE</div></div><div class="rail-q">What is happening there?</div></div>
+        <div class="rail-step" id="rail-s2"><div class="rail-word-wrap" data-layout-allow-overflow><div class="rail-word"><span class="rail-num">3</span>PRIORITISE</div></div><div class="rail-q">Where should we focus?</div></div>
+        <div class="rail-step" id="rail-s3"><div class="rail-word-wrap" data-layout-allow-overflow><div class="rail-word"><span class="rail-num">4</span>PLAN</div></div><div class="rail-q">What would protection achieve?</div></div>
+        <div class="rail-step" id="rail-s4"><div class="rail-word-wrap" data-layout-allow-overflow><div class="rail-word"><span class="rail-num">5</span>INVESTIGATE</div></div><div class="rail-q">What does the local evidence say?</div></div>
+        <div class="rail-step" id="rail-s5"><div class="rail-word-wrap" data-layout-allow-overflow><div class="rail-word"><span class="rail-num">6</span>VALIDATE</div></div><div class="rail-q">Can we defend our findings?</div></div>
+        <div class="rail-step" id="rail-s6"><div class="rail-word-wrap" data-layout-allow-overflow><div class="rail-word"><span class="rail-num">7</span>COMMUNICATE</div></div><div class="rail-q">How do we convince decision-makers?</div></div>
+        <div class="rail-step" id="rail-s7"><div class="rail-word-wrap" data-layout-allow-overflow><div class="rail-word"><span class="rail-num">8</span>EDUCATE</div></div><div class="rail-q">How do we bring others along?</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // Step starts in rail time (the rail starts at 8 s in the film).
+      const STARTS = [0, 14, 28, 42, 54, 66, 78, 90];
+      const END = 102;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#rail-card", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, 0.3);
+      STARTS.forEach((t0, i) => {
+        const s = `#rail-s${i}`;
+        const word = `${s} .rail-word`;
+        const q = `${s} .rail-q`;
+        const tIn = i === 0 ? 0.45 : t0 + 0.06;
+        // The word rolls up into place; the question blurs in a moment later.
+        tl.fromTo(word, { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out" }, tIn);
+        tl.fromTo(q, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, tIn + 0.12);
+        // The dot: current is gap orange and larger; done steps stay accent.
+        tl.fromTo(`#rail-d${i}`, { backgroundColor: "#ffffff", borderColor: "#93a6b8", scale: 1 },
+          { backgroundColor: "#e2562b", borderColor: "#e2562b", scale: 1.35, duration: 0.3, ease: "power2.out" }, tIn);
+        const next = STARTS[i + 1];
+        if (next !== undefined) {
+          tl.to(word, { yPercent: -110, duration: 0.3, ease: "power3.in" }, next - 0.12);
+          tl.to(q, { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, next - 0.04);
+          tl.to(`#rail-d${i}`, { backgroundColor: "#0b5f8f", borderColor: "#0b5f8f", scale: 1, duration: 0.3, ease: "power2.inOut" }, next);
+        }
+      });
+      // While the camera reads the briefing pages up close, the rail steps aside.
+      tl.to("#rail-card", { opacity: 0, x: -30, duration: 0.35, ease: "power3.in" }, 79.8);
+      tl.to("#rail-card", { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 89.75);
+      // All eight done together, then the rail leaves with the camera's pull-back.
+      tl.to(".rail-dot", { backgroundColor: "#0b5f8f", borderColor: "#0b5f8f", scale: 1, duration: 0.3, stagger: 0.05 }, END - 1.6);
+      tl.to("#rail-card", { opacity: 0, x: -30, duration: 0.4, ease: "power3.in" }, END - 0.6);
+      window.__timelines["rail"] = tl;
+    })();
+  </script>
+</template>

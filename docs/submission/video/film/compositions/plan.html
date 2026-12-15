@@ -1,0 +1,98 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-page); }
+    #pln-head { position: absolute; left: 192px; top: 150px; font-weight: 700; font-size: 60px; letter-spacing: -0.02em; color: var(--color-heading); }
+    #pln-nums { position: absolute; left: 192px; top: 250px; display: flex; align-items: baseline; gap: 26px; }
+    .pln-big { font-weight: 700; font-size: 120px; line-height: 1; letter-spacing: -0.02em; }
+    #pln-arrow { font-size: 80px; color: var(--color-ink-2); }
+    #pln-gain { position: absolute; left: 192px; top: 400px; font-weight: 500; font-size: 36px; color: var(--color-ink); }
+    #pln-bar { position: absolute; left: 192px; top: 620px; width: 1536px; height: 60px; border-radius: 12px; background: #dbe3ea; overflow: hidden; }
+    .seg { position: absolute; top: 0; bottom: 0; left: 0; transform-origin: 0 50%; }
+    #pln-now { background: var(--color-mpa); }
+    #pln-add { background: repeating-linear-gradient(135deg, #7cc49a 0 14px, #9fd4b3 14px 28px); }
+    #pln-mark { position: absolute; top: 590px; width: 0; height: 120px; border-left: 4px dashed var(--color-heading); }
+    #pln-mark-lab { position: absolute; top: 726px; font-weight: 700; font-size: 30px; color: var(--color-heading); white-space: nowrap; }
+    .pln-axis { position: absolute; top: 696px; font-size: 28px; color: var(--color-ink-2); }
+    #pln-note { position: absolute; left: 192px; top: 470px; width: 1300px; font-size: 28px; line-height: 1.35; color: var(--color-ink-2); }
+    .chip { position: absolute; top: 0; left: 0; height: 64px; display: flex; align-items: center; gap: 12px;
+      padding: 0 24px; border-radius: 32px; background: #ffffff; border: 2px solid var(--color-gap);
+      box-shadow: 0 12px 30px rgba(20,36,51,0.16); font-weight: 500; font-size: 30px; white-space: nowrap; }
+    .chip i { width: 18px; height: 18px; border-radius: 50%; background: var(--color-gap); flex: none; }
+    .chip span { max-width: 380px; overflow: hidden; text-overflow: ellipsis; }
+    .pop { position: absolute; top: 548px; font-weight: 700; font-size: 30px; color: var(--color-good); white-space: nowrap; }
+    #pln-door { position: absolute; left: 0; top: 0; background: #ffffff; border: 2px solid var(--color-gap);
+      box-shadow: 0 18px 48px rgba(20,36,51,0.14); }
+  </style>
+  <div id="root" data-composition-id="plan" data-width="1920" data-height="1080">
+    <div id="pln-head">Fiji, with the three sites designated</div>
+    <div id="pln-nums">
+      <div class="pln-big" style="color: var(--color-mpa)"><span id="pln-before"></span>%</div>
+      <div id="pln-arrow">→</div>
+      <div class="pln-big" style="color: #2b7a4b"><span id="pln-after">0.0</span>%</div>
+    </div>
+    <div id="pln-gain">of Fiji's waters protected on paper · <b id="pln-km2">+0</b> km²</div>
+    <div id="pln-note">On paper only: designation does not guarantee strong protection.</div>
+    <div id="pln-bar"><div class="seg" id="pln-add"></div><div class="seg" id="pln-now"></div></div>
+    <div id="pln-mark"></div><div id="pln-mark-lab">30% global benchmark</div>
+    <div class="pln-axis" style="left:192px">0%</div>
+    <div class="chip" id="pln-c0"><i></i><span></span></div>
+    <div class="chip" id="pln-c1"><i></i><span></span></div>
+    <div class="chip" id="pln-c2"><i></i><span></span></div>
+    <div class="pop" id="pln-p0"></div><div class="pop" id="pln-p1"></div><div class="pop" id="pln-p2"></div>
+    <div id="pln-door"></div>
+  </div>
+  <script>
+    (function () {
+      const D = window.FILM_DATA, S = D.shortlist;
+      const MAX = 0.35, X0 = 192, W = 1536;
+      const xAt = (share) => X0 + W * (share / MAX);
+      const fmt = (n) => Math.round(n).toLocaleString("en-US");
+      document.getElementById("pln-before").textContent = (S.before * 100).toFixed(1);
+      const markX = xAt(0.3);
+      document.getElementById("pln-mark").style.left = markX + "px";
+      document.getElementById("pln-mark-lab").style.left = markX - 160 + "px";
+      const top3 = D.rank.urgent_threats.slice(0, 3);
+      top3.forEach((r, j) => (document.getElementById("pln-c" + j).querySelector("span").textContent = r.name.split(":")[0]));
+
+      const tl = gsap.timeline({ paused: true });
+      // Chips start where the last scene left them.
+      [0, 1, 2].forEach((j) => tl.set(`#pln-c${j}`, { x: [192, 712, 1232][j], y: 520, opacity: 1, scale: 1 }, 0));
+      gsap.set("#pln-door", { opacity: 0 });
+      tl.fromTo("#pln-bar", { opacity: 0, scaleX: 0.96, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.1);
+      tl.fromTo("#pln-now", { width: 0 }, { width: W * (S.before / MAX), duration: 0.6, ease: "power2.out" }, 0.5);
+      tl.set("#pln-add", { width: W * (S.before / MAX) }, 0);
+      tl.fromTo(["#pln-mark", "#pln-mark-lab", ".pln-axis"], { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.08 }, 0.7);
+      tl.fromTo("#pln-head", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0.4);
+      tl.fromTo(["#pln-nums", "#pln-gain"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.1 }, 0.7);
+      // The chips wait where they landed, then drop one by one into the bar.
+      let share = S.before, km2 = 0;
+      const after = { v: S.before * 100 }, kk = { v: 0 };
+      const nAfter = document.getElementById("pln-after"), nKm2 = document.getElementById("pln-km2");
+      tl.set(nAfter, { textContent: (S.before * 100).toFixed(1) }, 0);
+      S.sites.forEach((s, j) => {
+        const t = 2.0 + j * 1.9;
+        const from = share;
+        share += s.gainKm2 / S.seaKm2;
+        km2 += s.gainKm2;
+        const x = xAt(from);
+        tl.to(`#pln-c${j}`, { x: x - 30, y: 620, scale: 0.5, duration: 0.7, ease: "power3.in" }, t);
+        tl.to(`#pln-c${j}`, { opacity: 0, duration: 0.15 }, t + 0.62);
+        tl.to("#pln-add", { width: W * (share / MAX), duration: 0.6, ease: "expo.out" }, t + 0.7);
+        tl.to(after, { v: share * 100, duration: 0.8, ease: "power2.out", onUpdate: () => (nAfter.textContent = after.v.toFixed(1)) }, t + 0.7);
+        tl.to(kk, { v: km2, duration: 0.8, ease: "power2.out", onUpdate: () => (nKm2.textContent = "+" + fmt(kk.v)) }, t + 0.7);
+        const pop = document.getElementById(`pln-p${j}`);
+        pop.textContent = `+${fmt(s.gainKm2)} km²`;
+        tl.set(pop, { x: Math.min(xAt(share) - 60, 1500), opacity: 0, y: 0 }, 0);
+        tl.to(pop, { opacity: 1, y: -14, duration: 0.4, ease: "expo.out" }, t + 0.75);
+        tl.to(pop, { opacity: 0, duration: 0.25, ease: "power2.in" }, t + 1.7);
+      });
+      tl.fromTo("#pln-note", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 5.9);
+      // Hand-off: one site lifts out of the bar and opens into the question about it.
+      tl.to(["#pln-head", "#pln-nums", "#pln-gain", "#pln-note", "#pln-bar", "#pln-mark", "#pln-mark-lab", ".pln-axis"],
+        { opacity: 0, duration: 0.4, ease: "power3.in" }, 10.7);
+      tl.set("#pln-door", { x: xAt(S.before) + 40, y: 620, width: 260, height: 60, borderRadius: 30, opacity: 1 }, 10.9);
+      tl.to("#pln-door", { x: 192, y: 150, width: 980, height: 300, borderRadius: 16, borderColor: "#dbe3ea", duration: 0.85, ease: "power3.inOut" }, 11.1);
+      window.__timelines["plan"] = tl;
+    })();
+  </script>
+</template>

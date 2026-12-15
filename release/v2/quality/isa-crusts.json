@@ -1,0 +1,97 @@
+{
+  "dataset_id": "isa-crusts",
+  "checked": 501,
+  "generated_at": "2026-12-15T03:43:11+00:00",
+  "adapter_version": "1.0.0",
+  "categories": {
+    "uniqueness": {
+      "count": 0,
+      "by_check": {
+        "duplicate_feature_id": 0,
+        "exact_duplicate": 0,
+        "near_duplicate": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "completeness": {
+      "count": 0,
+      "by_check": {
+        "missing_geometry": 0,
+        "missing_name": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    },
+    "referential_consistency": {
+      "count": 278,
+      "by_check": {
+        "invalid_iso3": 0,
+        "type_of_area_plural_normalised": 278
+      },
+      "fixed": 278,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [
+        {
+          "feature_id": "isa-crusts:301",
+          "defect_type": "type_of_area_plural_normalised",
+          "action": "fixed"
+        },
+        {
+          "feature_id": "isa-crusts:302",
+          "defect_type": "type_of_area_plural_normalised",
+          "action": "fixed"
+        },
+        {
+          "feature_id": "isa-crusts:304",
+          "defect_type": "type_of_area_plural_normalised",
+          "action": "fixed"
+        },
+        {
+          "feature_id": "isa-crusts:305",
+          "defect_type": "type_of_area_plural_normalised",
+          "action": "fixed"
+        },
+        {
+          "feature_id": "isa-crusts:306",
+          "defect_type": "type_of_area_plural_normalised",
+          "action": "fixed"
+        }
+      ],
+      "by_type": {
+        "type_of_area_plural_normalised": {
+          "count": 278,
+          "fixed": 278,
+          "flagged": 0,
+          "quarantined": 0
+        }
+      }
+    },
+    "outliers": {
+      "count": 0,
+      "by_check": {
+        "coordinates_out_of_range": 0,
+        "invalid_geometry": 0
+      },
+      "fixed": 0,
+      "flagged": 0,
+      "quarantined": 0,
+      "examples": [],
+      "by_type": {}
+    }
+  },
+  "notes": [
+    "isa_cobalt_crusts_2024.geojson: 501 features, as of 2024-07"
+  ],
+  "raw_count": 501,
+  "kept_count": 501,
+  "quarantined_count": 0,
+  "quarantine_file": null
+}

@@ -1,0 +1,50 @@
+{
+  "layers": [
+    {
+      "layer_id": "isa.nodules",
+      "dataset_id": "isa-nodules",
+      "category": "use",
+      "label": "ISA exploration contracts: polymetallic nodules (Feb 2022)",
+      "added_in": "2026-12-08.1",
+      "split": true
+    },
+    {
+      "layer_id": "isa.sulfides",
+      "dataset_id": "isa-sulfides",
+      "category": "use",
+      "label": "ISA exploration contracts: polymetallic sulphides (Jul 2024)",
+      "added_in": "2026-12-08.1",
+      "split": true
+    },
+    {
+      "layer_id": "isa.crusts",
+      "dataset_id": "isa-crusts",
+      "category": "use",
+      "label": "ISA exploration contracts: cobalt-rich crusts (Jul 2024)",
+      "added_in": "2026-12-08.1",
+      "split": true
+    },
+    {
+      "layer_id": "isa.apei",
+      "dataset_id": "isa-apei",
+      "category": "other_measure",
+      "label": "ISA Areas of Particular Environmental Interest (May 2022)",
+      "added_in": "2026-12-08.1",
+      "split": true
+    },
+    {
+      "layer_id": "seamounts",
+      "dataset_id": "seamounts",
+      "category": "habitat",
+      "label": "Seamounts (Harris et al. 2014)",
+      "added_in": "2026-12-08.1",
+      "split": true
+    }
+  ],
+  "categories": [
+    "use",
+    "other_measure",
+    "habitat"
+  ],
+  "joins": "faces_v2.(unit_id, combo_id) = faces.(unit_id, combo_id)"
+}
